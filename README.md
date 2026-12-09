@@ -8,7 +8,38 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 
 ## 🌐 Site
 
-**[jmarcelogomesparreira-ship-it.github.io/prova-real](https://jmarcelogomesparreira-ship-it.github.io/prova-real/)**: tudo em gráficos interativos, explicado para qualquer pessoa.
+**[jmarcelogomesparreira-ship-it.github.io/prova-real](https://jmarcelogomesparreira-ship-it.github.io/prova-real/)**: tudo em gráficos interativos, explicado para qualquer pessoa, no PC ou no celular.
+
+![Página inicial](docs/prints/inicio.jpg)
+
+| 🛒 Cesta básica | 🏙️ Qualquer cidade do Brasil |
+|---|---|
+| ![Cesta básica](docs/prints/cesta.jpg) | ![Cidade](docs/prints/cidade_iturama.jpg) |
+
+| 🧮 Em qual faixa de renda a sua casa está? | 📱 No celular |
+|---|---|
+| ![Faixa de renda](docs/prints/faixa_renda.jpg) ![Réguas de pobreza](docs/prints/reguas_pobreza.jpg) | ![Celular](docs/prints/celular_tour.jpg) |
+
+**O que tem no site:**
+- 7 abas: cesta básica, renda, cidades, benefícios, comida, pobreza e glossário
+- Busca dos 5.570 municípios (PIB, renda, empregos, benefícios)
+- Calculadoras: inflação ("quanto valeria hoje"), "em qual faixa você está", "crie sua própria linha de pobreza"
+- Caixas 📚 *Aprenda* (conceitos explicados), 🔍 *Prova real* (onde as fontes batem ou não) e ⚠️ *Cuidado*
+- Veredito geral em 6 frases, tour de boas-vindas e botão de compartilhar
+- Atualiza sozinho: os robôs regeneram `dados/site/` todo mês
+
+## 🧾 O veredito
+
+| | Pergunta | Resposta curta |
+|---|---|---|
+| ⚠️ | O salário compra mais comida? | Mais que em 1995 (1,02 → 1,78 cestas), menos que no pico de 2018 (2,14). Comida sobe mais que a inflação. |
+| ✅ | A renda está subindo? | Mediana +41% real (2012-2025), mas quase tudo depois de 2022. Pobres cresceram mais que ricos. |
+| ⚠️ | O PIB fica na cidade? | Só ~39% vira renda das famílias. Em Iturama, ~34% ("efeito usina" moderado). |
+| ℹ️ | Quem depende de benefício? | 18,8 milhões de famílias no Bolsa Família; benefícios = 6,4% da renda do país. |
+| ✅ | O povo come mais e melhor? | Fome no menor nível já medido (3,1% em 2024), mas ultraprocessados em alta. |
+| ⚠️ | Quantos são pobres? | De 3,6% a 62%, dependendo da régua. Pobreza caiu nas réguas fixas; desigualdade quase parada. |
+
+**E o governo fala a verdade?** Nas contas, sim: IBGE e Banco Central bateram com fontes independentes (DIEESE, Banco Mundial, Rede PENSSAN, Portal da Transparência) em todas as conferências. O que dá para discutir é **qual número se escolhe mostrar**.
 
 ## Perguntas
 
@@ -62,9 +93,13 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 Os dados são baixados por robôs no **GitHub Actions** (aba *Actions* do repositório), direto das fontes oficiais. Nada é digitado à mão.
 
 ```
-src/            scripts em Python
+index.html      o site (uma página só, lê dados/site/)
+src/            scripts em Python (passoNa = baixa, passoNb = analisa, site_dados = prepara o site)
 dados/brutos/   o que veio da fonte, sem mexer
-dados/          dados tratados
+dados/passoN/   dados tratados de cada passo
+dados/site/     arquivos leves que o site lê
+relatorios/     relatórios em texto de cada passo
+graficos/       gráficos dos relatórios
 .github/        robôs que baixam e atualizam
 ```
 

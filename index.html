@@ -111,6 +111,42 @@ details.caixa[open] summary::after{content:"－"}
 .fontes span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.8rem;color:var(--ink2)}
 footer{color:var(--ink3);font-size:.82rem;text-align:center;padding:30px 0 40px}
 .carregando{color:var(--ink3);padding:40px;text-align:center}
+/* glossário */
+.busca-g{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:6px 0 14px}
+.termo{background:var(--card);border-radius:16px;box-shadow:var(--sombra);padding:14px 16px}
+.termo h3{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.termo p{margin:4px 0;color:#2b3042;font-size:.93rem}
+.termo .ex{background:#f6f7fb;border-radius:10px;padding:7px 10px;font-size:.88rem;color:#3b4157}
+.termo .cat{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--violeta)}
+mark{background:#fde68a;border-radius:3px;padding:0 2px}
+/* botões flutuantes */
+.flutuantes{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:40}
+.flutuantes button,.flutuantes a{width:50px;height:50px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 16px rgba(30,40,90,.18);font-size:1.35rem;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s}
+.flutuantes button:hover,.flutuantes a:hover{transform:scale(1.08)}
+.flutuantes .principal{background:var(--grad);color:#fff}
+#topo-btn{opacity:0;pointer-events:none;transition:opacity .2s}
+#topo-btn.ver{opacity:1;pointer-events:auto}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1a1d29;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
+.aviso.ver{opacity:1}
+/* tour */
+.tour-fundo{position:fixed;inset:0;background:rgba(15,18,40,.55);backdrop-filter:blur(3px);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.tour-fundo.ver{display:flex;animation:entra .25s ease}
+.tour{background:#fff;border-radius:22px;max-width:460px;width:100%;padding:26px 24px 18px;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
+.tour .emo{font-size:3.2rem;line-height:1}
+.tour h2{margin:12px 0 6px}
+.tour p{color:var(--ink2);margin:0 0 6px}
+.tour .pontos{display:flex;gap:6px;justify-content:center;margin:16px 0}
+.tour .pontos i{width:8px;height:8px;border-radius:50%;background:#d5d9e4}
+.tour .pontos i.on{background:var(--violeta);width:22px;border-radius:6px}
+.tour .acoes{display:flex;justify-content:space-between;align-items:center}
+.tour button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 18px;cursor:pointer}
+.tour .pular{background:transparent;color:var(--ink3)}
+.tour .prox{background:var(--grad);color:#fff}
+/* veredito */
+.vered{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;box-shadow:var(--sombra);padding:14px 16px;text-decoration:none;color:inherit}
+.vered .sel{font-size:1.5rem;line-height:1.2}
+.vered b{display:block;margin-bottom:2px}
+.vered span{color:var(--ink2);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -126,6 +162,7 @@ footer{color:var(--ink3);font-size:.82rem;text-align:center;padding:30px 0 40px}
       <a href="#passo5">🤝 Benefícios</a>
       <a href="#passo6">🍽️ Comida</a>
       <a href="#passo7">📏 Pobreza</a>
+      <a href="#glossario">📖 Glossário</a>
     </nav>
   </div>
 </header>
@@ -148,6 +185,10 @@ footer{color:var(--ink3);font-size:.82rem;text-align:center;padding:30px 0 40px}
     <div class="card comoler"><div class="emo">📚</div><div><h3>Caixas "Aprenda"</h3><p class="sub" style="margin:0;font-size:.9rem">Explicam em português claro o que é inflação, mediana, salário real…</p></div></div>
     <div class="card comoler"><div class="emo">🔍</div><div><h3>Caixas "Prova real"</h3><p class="sub" style="margin:0;font-size:.9rem">Mostram onde as fontes batem e onde não batem, sem esconder nada.</p></div></div>
   </div>
+
+  <h2>🧾 O veredito, em 6 frases</h2>
+  <p class="sub">O resumo de tudo, para quem tem 1 minuto. Toque em cada frase para ver a análise.</p>
+  <div class="grade g2" id="veredito"></div>
 
   <h2>🗺️ As 6 perguntas</h2>
   <div class="grade g3" id="cards-passos"></div>
@@ -502,6 +543,15 @@ footer{color:var(--ink3);font-size:.82rem;text-align:center;padding:30px 0 40px}
   </div>
 </section>
 
+<!-- ===================== GLOSSÁRIO ===================== -->
+<section class="pagina" id="pg-glossario">
+  <h1>📖 Glossário</h1>
+  <p class="sub">Todo termo que aparece no site, explicado como se fosse para um amigo. Digite para buscar.</p>
+  <input class="busca-g" id="g-busca" placeholder="🔎 Buscar termo… (ex.: mediana, inflação, PIB)" autocomplete="off">
+  <div class="grade g2" id="g-lista"></div>
+  <p id="g-vazio" class="sub" style="display:none">Nenhum termo encontrado. 🤷</p>
+</section>
+
 <!-- ===================== PASSOS EM CONSTRUÇÃO ===================== -->
 <section class="pagina" id="pg-breve">
   <h1 id="breve-tit"></h1>
@@ -510,7 +560,22 @@ footer{color:var(--ink3);font-size:.82rem;text-align:center;padding:30px 0 40px}
 </section>
 
 </main>
-<footer>Prova Real · projeto pessoal de Marcelo Parreira · dados atualizados automaticamente por robôs no GitHub Actions · <a href="https://github.com/jmarcelogomesparreira-ship-it/prova-real">código aberto</a></footer>
+<div class="flutuantes">
+  <button id="topo-btn" title="Voltar ao topo" aria-label="Voltar ao topo">⬆️</button>
+  <a href="#glossario" title="Glossário" aria-label="Glossário">📖</a>
+  <button class="principal" id="compartilhar" title="Compartilhar esta página" aria-label="Compartilhar">📤</button>
+</div>
+<div class="aviso" id="aviso"></div>
+<div class="tour-fundo" id="tour" role="dialog" aria-modal="true">
+  <div class="tour">
+    <div class="emo" id="tour-emo"></div>
+    <h2 id="tour-tit"></h2>
+    <p id="tour-txt"></p>
+    <div class="pontos" id="tour-pontos"></div>
+    <div class="acoes"><button class="pular" id="tour-pular">Pular</button><button class="prox" id="tour-prox">Próximo →</button></div>
+  </div>
+</div>
+<footer>Prova Real · projeto pessoal de Marcelo Parreira · dados atualizados automaticamente por robôs no GitHub Actions · <a href="https://github.com/jmarcelogomesparreira-ship-it/prova-real">código aberto</a> · <a href="#" id="rever-tour">👋 rever o tour</a></footer>
 
 <script>
 /* ===================== utilidades ===================== */
@@ -1139,9 +1204,117 @@ async function passo7() {
     <p style="margin-top:10px">📌 <b>Lição:</b> o número de pobres muda vários pontos só de mudar a definição de renda, sem ninguém ganhar ou perder um real. Todo número de pobreza tem que vir com a régua e a definição junto. Se não vier, desconfie.</p>`;
 }
 
+
+/* ===================== VEREDITO ===================== */
+async function veredito() {
+  const [d2, d3, d4, d5, d6, d7] = await Promise.all(["passo2", "passo3", "passo4", "passo5", "passo6", "passo7"].map(dados));
+  const r3 = d3.resumo, s6 = d6.serie, L6 = s6.ano.length - 1, bm = d7.bm;
+  const iB = bm.ano.map((a, i) => bm.bm_830_bancomundial[i] != null ? i : -1).filter(i => i >= 0).slice(-1)[0];
+  const itens = [
+    ["⚠️", "passo2", "O salário compra mais comida que em 1995, mas menos que em 2018.", `${nf(d2.resumo.cestas_por_sm_1995, 2)} → ${nf(d2.resumo.cestas_por_sm_ultimo_ano, 2)} cestas por mínimo. Pico de ${nf(d2.resumo.melhor_ano.cestas, 2)} em ${d2.resumo.melhor_ano.ano}. Comida sobe mais que a inflação.`],
+    ["✅", "passo3", "A renda do brasileiro comum subiu de verdade, mas só depois de 2022.", `Mediana por pessoa ${brl(r3.mediana_ini)} → ${brl(r3.mediana_fim)} (+${nf((r3.mediana_fim / r3.mediana_ini - 1) * 100, 0)}% real). Até 2022 estava abaixo de 2014.`],
+    ["⚠️", "passo4", "O PIB cresce, mas só uma parte vira renda de quem mora na cidade.", `No Brasil, ~${nf(d4.resumo.brasil.renda_sobre_pib_pct, 0)}%. O interior melhorou mais que as capitais entre os Censos.`],
+    ["ℹ️", "passo5", "Mais de 1 em cada 5 lares recebe algum benefício.", `${nf(d5.brasil["Bolsa Família"].beneficiarios.slice(-1)[0] / 1e6, 1)} milhões de famílias no Bolsa Família. Benefícios = ${pct(d5.resumo.pct_beneficio_na_renda)} da renda do país; em vários estados do Norte e Nordeste, passam de 15%.`],
+    ["✅", "passo6", "A fome está no menor nível já medido, mas a comida piorou de qualidade.", `Fome grave em ${pct(s6.grave[L6])} (${s6.ano[L6]}). Ultraprocessados subindo há 20 anos.`],
+    ["⚠️", "passo7", "A pobreza caiu em todas as réguas fixas, mas a desigualdade quase não mudou.", `Banco Mundial (US$ 8,30): ${pct(bm.bm_830_bancomundial[0])} → ${pct(bm.bm_830_bancomundial[iB])}. Régua europeia parada perto de 29%.`],
+  ];
+  document.getElementById("veredito").innerHTML = itens.map(([e, id, t, x]) => `<a class="vered" href="#${id}"><div class="sel">${e}</div><div><b>${t}</b><span>${x}</span></div></a>`).join("") +
+    `<div class="caixa prova" style="grid-column:1/-1;margin:0"><h3>🔍 E o governo fala a verdade?</h3><p>Nas contas, sim: <b>em todas as conferências, IBGE e Banco Central bateram com fontes independentes</b> (DIEESE, Banco Mundial, Rede PENSSAN, Portal da Transparência). Onde dá para discutir é na <b>escolha de qual número mostrar</b>: média ou mediana, qual régua de pobreza, a partir de qual ano comparar. Escolhendo bem, dá para pintar o mesmo país de melhor ou de pior. Por isso aqui todos aparecem.</p></div>`;
+}
+
+/* ===================== GLOSSÁRIO ===================== */
+const GLOSSARIO = [
+  ["💸", "Inflação", "Preços", "É quando os preços, no geral, sobem. Com a mesma nota de R$ 100 você compra menos coisas que antes.", "Em 2010, R$ 100 enchiam um carrinho que hoje custa uns R$ 250."],
+  ["📊", "IPCA", "Preços", "O índice oficial de inflação do Brasil, calculado pelo IBGE todo mês. Ele acompanha os preços que as famílias pagam em alimentação, aluguel, transporte, saúde etc.", "\"IPCA de 0,4% em outubro\" = os preços subiram 0,4% no mês."],
+  ["🧾", "INPC", "Preços", "Outro índice de inflação do IBGE, focado em famílias com renda de 1 a 5 salários mínimos. É usado para reajustar o salário mínimo.", ""],
+  ["🔁", "Valor nominal × valor real", "Preços", "Nominal é o número escrito na nota. Real é esse número corrigido pela inflação, para comparar épocas diferentes na mesma régua.", "Salário mínimo de R$ 70 em 1995 equivale a uns R$ 600 de hoje: esse é o valor real."],
+  ["🧺", "Cesta básica", "Preços", "Lista de 13 alimentos definida por lei em 1938, em quantidade suficiente para um trabalhador adulto por um mês. O DIEESE pesquisa o preço dela todo mês nas capitais.", "Carne, leite, feijão, arroz, farinha, batata, tomate, pão, café, banana, açúcar, óleo e manteiga."],
+  ["👨‍👩‍👧‍👦", "Salário mínimo necessário", "Preços", "Cálculo do DIEESE de quanto o mínimo deveria ser para uma família de 4 cobrir comida, moradia, saúde, educação, transporte, lazer e previdência, como diz a Constituição.", ""],
+  ["⚖️", "Média", "Estatística", "Soma de todos os valores dividida pela quantidade. É puxada para cima por quem ganha muito.", "Num bar com 10 pessoas ganhando R$ 2 mil e um jogador ganhando R$ 2 milhões, a média passa de R$ 180 mil."],
+  ["🧍", "Mediana", "Estatística", "O valor de quem está exatamente no meio da fila: metade ganha menos, metade ganha mais. Mostra melhor o \"brasileiro comum\".", "No mesmo bar, a mediana continua R$ 2 mil."],
+  ["🪜", "Percentil / faixa", "Estatística", "Coloque todo mundo em fila do mais pobre ao mais rico e divida em 100 partes. Estar no percentil 90 quer dizer ganhar mais que 90% das pessoas.", "\"Os 5% mais pobres\" = os primeiros 5 lugares dessa fila de 100."],
+  ["📐", "Índice de Gini", "Estatística", "Mede a desigualdade de 0 (todos ganham igual) a 1 (uma pessoa tem tudo). O Brasil fica perto de 0,51, um dos mais desiguais do mundo.", "Noruega ≈ 0,25 · EUA ≈ 0,40 · Brasil ≈ 0,51."],
+  ["📏", "Ponto percentual × porcentagem", "Estatística", "Se algo vai de 10% para 12%, subiu 2 pontos percentuais, mas subiu 20% em relação ao que era. Muita manchete confunde os dois.", "Desemprego de 10% → 12% = +2 p.p. = +20%."],
+  ["🎯", "Amostra e margem de erro", "Estatística", "Pesquisas como a PNAD não entrevistam todo mundo, e sim uma amostra bem escolhida. Por isso todo número tem uma pequena margem de erro.", "Diferenças muito pequenas entre dois anos podem ser só ruído."],
+  ["🏭", "PIB", "Economia", "Produto Interno Bruto: o valor de tudo que é produzido num lugar em um ano. Mede a produção, não o dinheiro no bolso das pessoas.", ""],
+  ["👤", "PIB per capita", "Economia", "O PIB dividido pela população. Em cidade com usina, mina ou hidrelétrica, fica altíssimo mesmo que os moradores não sejam ricos.", ""],
+  ["🧩", "Valor adicionado", "Economia", "A parte do PIB gerada por cada setor: agropecuária, indústria, serviços e administração pública. Mostra \"do que vive\" a cidade.", ""],
+  ["🏠", "Renda domiciliar per capita", "Renda", "Toda a renda da casa (salários, bicos, aposentadorias, aluguéis, benefícios) dividida pelo número de moradores. É a medida usada para pobreza e para o Bolsa Família.", "Casa com R$ 3.000 e 3 pessoas = R$ 1.000 por pessoa."],
+  ["💼", "Emprego formal", "Renda", "Trabalho com carteira assinada ou vínculo registrado (CNPJ). Não inclui quem faz bico, trabalha sem carteira ou é MEI sozinho.", ""],
+  ["🌍", "PPP (paridade de poder de compra)", "Pobreza", "Uma conversão de moedas que leva em conta o custo de vida. US$ 1 PPP compra no Brasil o mesmo que US$ 1 compra nos EUA. Não é o dólar do câmbio.", "Em 2021, US$ 1 PPP ≈ R$ 2,45 (o câmbio estava perto de R$ 5,40)."],
+  ["📉", "Linha de pobreza absoluta", "Pobreza", "Um valor fixo (corrigido só pela inflação). Quem ganha menos que ele é pobre. Se todo mundo enriquece, a pobreza cai.", "Linhas do Banco Mundial: US$ 3,00, 4,20 e 8,30 por dia."],
+  ["🇪🇺", "Linha de pobreza relativa", "Pobreza", "Um valor que depende do próprio país, como 60% da renda mediana na União Europeia. Mede desigualdade: se todo mundo dobra de renda, ela não muda.", ""],
+  ["🆘", "Extrema pobreza", "Pobreza", "Para o Banco Mundial, viver com menos de US$ 3,00 PPP por dia (≈ R$ 280 por mês por pessoa no Brasil de 2025).", ""],
+  ["🍽️", "Insegurança alimentar (EBIA)", "Comida", "Escala de 8 perguntas que classifica a casa em segurança, insegurança leve (preocupação), moderada (adultos comendo menos) ou grave (fome).", ""],
+  ["🍟", "Ultraprocessado", "Comida", "Produto de fábrica com ingredientes que não existem na cozinha (corantes, aromatizantes, xaropes). Refrigerante, salgadinho, biscoito recheado, salsicha, macarrão instantâneo.", ""],
+  ["🥦", "In natura / minimamente processado", "Comida", "Comida como vem da natureza ou só limpa, cortada ou congelada: arroz, feijão, carne, ovo, leite, fruta, legume.", ""],
+  ["🧡", "Bolsa Família", "Benefícios", "Programa de transferência de renda para famílias com até R$ 218 por pessoa. Mínimo de R$ 600 por família, mais adicionais por criança. Exige escola e vacina.", ""],
+  ["💙", "BPC", "Benefícios", "Benefício de Prestação Continuada: 1 salário mínimo para idoso (65+) ou pessoa com deficiência de família com renda de até ¼ do mínimo por pessoa. Não exige contribuição ao INSS.", ""],
+  ["🗂️", "CadÚnico", "Benefícios", "Cadastro Único: a lista do governo com as famílias de baixa renda (até ½ salário mínimo por pessoa). É a porta de entrada para Bolsa Família, tarifa social de luz etc.", ""],
+  ["🧑‍🔬", "PNAD Contínua", "Fontes", "Pesquisa do IBGE que visita cerca de 200 mil casas por ano e pergunta sobre trabalho, renda, benefícios e fome. É a principal fonte de renda do país.", ""],
+  ["🏘️", "Censo", "Fontes", "Contagem de toda a população, feita pelo IBGE a cada ~10 anos (o último foi em 2022). Único dado que chega a todas as cidades com detalhe.", ""],
+  ["🛒", "POF", "Fontes", "Pesquisa de Orçamentos Familiares do IBGE: anota tudo o que as famílias gastam e compram, inclusive comida. A última é de 2017-18.", ""],
+  ["🤝", "DIEESE", "Fontes", "Departamento Intersindical de Estatística, ligado aos sindicatos, não ao governo. Pesquisa a cesta básica desde 1959. Fonte independente para conferir o governo.", ""],
+  ["🏦", "Banco Mundial", "Fontes", "Organismo internacional que mede a pobreza em todos os países com a mesma régua. Usa os dados do IBGE, mas faz as próprias contas.", ""],
+  ["🎓", "Rede PENSSAN", "Fontes", "Rede de pesquisadores de universidades que mediu a fome no Brasil em 2020 e 2022, quando o IBGE não mediu.", ""],
+  ["🔓", "Portal da Transparência", "Fontes", "Site da Controladoria-Geral da União que publica os gastos do governo federal, inclusive cada pagamento do Bolsa Família e do BPC.", ""],
+];
+function glossario() {
+  const lista = document.getElementById("g-lista"), busca = document.getElementById("g-busca");
+  const tira = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const desenha = () => {
+    const q = tira(busca.value.trim());
+    const ok = GLOSSARIO.filter(g => !q || tira(g.join(" ")).includes(q));
+    const marca = t => { if (!q) return t; const i = tira(t).indexOf(q); return i < 0 ? t : t.slice(0, i) + "<mark>" + t.slice(i, i + q.length) + "</mark>" + t.slice(i + q.length); };
+    lista.innerHTML = ok.map(([e, t, c, x, ex]) => `<div class="termo"><div class="cat">${c}</div><h3>${e} ${marca(t)}</h3><p>${marca(x)}</p>${ex ? `<div class="ex">💡 ${ex}</div>` : ""}</div>`).join("");
+    document.getElementById("g-vazio").style.display = ok.length ? "none" : "block";
+  };
+  busca.oninput = desenha; desenha();
+  return Promise.resolve();
+}
+
+/* ===================== COMPARTILHAR / TOPO / TOUR ===================== */
+function aviso(t) { const a = document.getElementById("aviso"); a.textContent = t; a.classList.add("ver"); setTimeout(() => a.classList.remove("ver"), 2200); }
+document.getElementById("compartilhar").onclick = async () => {
+  const titulo = document.querySelector(".pagina.ativa h1")?.textContent || "Prova Real";
+  const url = location.href;
+  const texto = `${titulo} 🔎 Dados públicos conferidos com fontes independentes:`;
+  if (navigator.share) { try { await navigator.share({title: "Prova Real", text: texto, url}); return; } catch (e) { if (e.name === "AbortError") return; } }
+  window.open(`https://wa.me/?text=${encodeURIComponent(texto + " " + url)}`, "_blank");
+  try { await navigator.clipboard.writeText(url); aviso("🔗 Link copiado!"); } catch (e) {}
+};
+const topoBtn = document.getElementById("topo-btn");
+window.addEventListener("scroll", () => topoBtn.classList.toggle("ver", window.scrollY > 700), {passive: true});
+topoBtn.onclick = () => window.scrollTo({top: 0, behavior: "smooth"});
+
+const TOUR = [
+  ["🔎", "Bem-vindo ao Prova Real!", "Aqui a gente confere, com dados, se o brasileiro está vivendo melhor ou pior. Sem achismo: cada número vem com a fonte."],
+  ["🤖", "Dados direto da fonte", "Robôs baixam todo mês os dados do IBGE, do DIEESE, do Banco Central, do Banco Mundial e do Portal da Transparência, e refazem todas as contas."],
+  ["👆", "Toque, arraste, descubra", "Passe o dedo nos gráficos para ver os valores. Procure a sua cidade. Descubra em que faixa de renda a sua casa está. Crie a sua própria linha de pobreza."],
+  ["📚", "Ninguém precisa ser economista", "As caixas azuis 📚 explicam os termos, e as verdes 🔍 mostram onde as fontes batem ou não. Ficou com dúvida? O botão 📖 abre o glossário."],
+];
+let tourI = 0;
+function tourMostra() {
+  const [e, t, x] = TOUR[tourI];
+  document.getElementById("tour-emo").textContent = e;
+  document.getElementById("tour-tit").textContent = t;
+  document.getElementById("tour-txt").textContent = x;
+  document.getElementById("tour-pontos").innerHTML = TOUR.map((_, i) => `<i class="${i === tourI ? "on" : ""}"></i>`).join("");
+  document.getElementById("tour-prox").textContent = tourI === TOUR.length - 1 ? "Começar 🚀" : "Próximo →";
+}
+function tourAbre() { tourI = 0; tourMostra(); document.getElementById("tour").classList.add("ver"); }
+function tourFecha() { document.getElementById("tour").classList.remove("ver"); try { localStorage.setItem("tour-visto", "1"); } catch (e) {} }
+document.getElementById("tour-prox").onclick = () => { if (tourI < TOUR.length - 1) { tourI++; tourMostra(); } else tourFecha(); };
+document.getElementById("tour-pular").onclick = tourFecha;
+document.getElementById("tour").onclick = e => { if (e.target.id === "tour") tourFecha(); };
+document.getElementById("rever-tour").onclick = e => { e.preventDefault(); tourAbre(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") tourFecha(); });
+let tourVisto = false; try { tourVisto = !!localStorage.getItem("tour-visto"); } catch (e) {}
+if (!tourVisto && !/[?&]sem-tour/.test(location.search)) setTimeout(tourAbre, 600);
+
 /* ===================== rotas ===================== */
 const FEITO = {};
-const RENDER = {inicio, passo2, passo3, passo4, passo5, passo6, passo7};
+const RENDER = {inicio: async () => { await inicio(); await veredito(); }, passo2, passo3, passo4, passo5, passo6, passo7, glossario};
 function rota() {
   const id = (location.hash || "#inicio").slice(1);
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + id));
