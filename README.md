@@ -19,13 +19,19 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 
 | Passo | O quê | Situação |
 |---|---|---|
-| 1 | Estrutura + sonda das fontes (o que dá pra baixar) | em andamento |
-| 2 | Cesta básica × salário mínimo × IPCA | a fazer |
+| 1 | Estrutura + sonda das fontes (o que dá pra baixar) | feito |
+| 2 | [Cesta básica × salário mínimo × IPCA](relatorios/passo2.md) | feito |
 | 3 | Renda real (PNAD) | a fazer |
 | 4 | Cidades: PIB, renda, empregos | a fazer |
 | 5 | Benefícios sociais | a fazer |
 | 6 | Comida: quantidade e qualidade | a fazer |
 | 7 | Linhas de pobreza internacionais | a fazer |
+
+## Resultados
+
+- **[Passo 2 · O salário compra mais ou menos comida?](relatorios/passo2.md)**
+
+![Cestas por salário](graficos/passo2_cestas_por_salario.png)
 
 ## Como funciona
 
