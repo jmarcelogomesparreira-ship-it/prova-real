@@ -21,7 +21,7 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 |---|---|---|
 | 1 | Estrutura + sonda das fontes (o que dá pra baixar) | feito |
 | 2 | [Cesta básica × salário mínimo × IPCA](relatorios/passo2.md) | feito |
-| 3 | Renda real (PNAD) | a fazer |
+| 3 | [Renda real (PNAD)](relatorios/passo3.md) | feito |
 | 4 | Cidades: PIB, renda, empregos | a fazer |
 | 5 | Benefícios sociais | a fazer |
 | 6 | Comida: quantidade e qualidade | a fazer |
@@ -32,6 +32,10 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 - **[Passo 2 · O salário compra mais ou menos comida?](relatorios/passo2.md)**
 
 ![Cestas por salário](graficos/passo2_cestas_por_salario.png)
+
+- **[Passo 3 · A renda real do brasileiro está subindo?](relatorios/passo3.md)**
+
+![Quem ganhou mais](graficos/passo3_crescimento_faixas.png)
 
 ## Como funciona
 

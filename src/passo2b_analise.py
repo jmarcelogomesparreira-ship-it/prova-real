@@ -193,7 +193,7 @@ cap = cap.sort_values("cesta", ascending=False)
 cap.to_csv(SAIDA / "capitais_ultimo_mes.csv", index=False)
 
 # ---------- 8. Gráficos ----------
-plt.rcParams.update({"figure.dpi": 130, "font.size": 9, "axes.spines.top": False,
+plt.rcParams.update({"text.parse_math": False, "figure.dpi": 130, "font.size": 9, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True, "grid.alpha": .25})
 AZUL, LARANJA, CINZA = "#2563eb", "#ea580c", "#6b7280"
 anual = base.assign(ano=base["data"].str[:4]).groupby("ano").mean(numeric_only=True).reset_index()

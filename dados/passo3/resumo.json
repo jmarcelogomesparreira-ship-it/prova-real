@@ -1,0 +1,27 @@
+{
+  "anos": [
+    2012,
+    2025
+  ],
+  "media_ini": 1782.0,
+  "media_fim": 2264.0,
+  "mediana_ini": 1056.0,
+  "mediana_fim": 1490.0,
+  "mediana_minimo": {
+    "ano": 2021,
+    "valor": 1013.0
+  },
+  "gini_ini": 0.54,
+  "gini_fim": 0.511,
+  "gini_menor": {
+    "ano": 2024,
+    "valor": 0.504
+  },
+  "bf_pct_ini": 16.6,
+  "bf_pct_fim": 17.2,
+  "algum_programa_pct_fim": 22.7,
+  "prova_real": {
+    "anos": 14,
+    "maior_dif_pct": 0.5
+  }
+}
