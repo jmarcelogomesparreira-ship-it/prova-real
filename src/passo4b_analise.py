@@ -347,9 +347,9 @@ São cidades de mineração, petróleo, hidrelétrica ou grande indústria: prod
 IBGE/SIDRA: PIB dos Municípios (tabela 5938), Estimativas de População (6579), Censo 2010 (3578) e 2022 (10295, 10296, 9605), Cadastro Central de Empresas (1685). IPCA: tabela 1737.
 """
 import re as _re  # noqa: E402
-rel = _re.sub(r"(?<=\d),(?=\d{3}\b)", "#", rel)          # 6,037 -> 6#037
+rel = _re.sub(r"(?<=\d),(?=\d{3}\b)", "\u0000", rel)     # 6,037 -> 6.037
 rel = _re.sub(r"(?<=\d)\.(?=\d%)", ",", rel)             # 16.8% -> 16,8%
-rel = rel.replace("#", ".")
+rel = rel.replace("\u0000", ".")
 (REL / "passo4.md").write_text(rel, encoding="utf-8")
 print(json.dumps(resumo["brasil"], indent=2))
 print(viz[["municipio", "pib_pc_2022", "renda_pc_media_2022", "renda_familias_sobre_pib_pct",

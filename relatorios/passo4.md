@@ -1,8 +1,8 @@
-. Passo 4 · Quanto cada cidade movimenta, e quanto fica no bolso do povo?
+# Passo 4 · Quanto cada cidade movimenta, e quanto fica no bolso do povo?
 
 *Gerado automaticamente. PIB dos Municípios (IBGE, 2002–2023), Censos 2010 e 2022, Cadastro Central de Empresas (2006–2021). A tabela completa dos 5.570 municípios está em [`dados/passo4/municipios.csv`](../dados/passo4/municipios.csv).*
 
-.. Resposta curta
+## Resposta curta
 
 - No Brasil todo, a renda que as famílias declararam no Censo 2022 equivale a **39% do PIB**. O resto é lucro de empresas, impostos, depreciação e renda que sai da cidade.
 - Entre os Censos de 2010 e 2022, a renda real por pessoa **subiu em 5.062 de 5.570 municípios**, onde moram **63%** dos brasileiros.
@@ -11,7 +11,7 @@
 
 ![PIB x renda](../graficos/passo4_pib_x_renda.png)
 
-.. Iturama
+## Iturama
 
 - **PIB 2023: R$ 2,86 bilhões**, ou **R$ 6.234 por habitante por mês**.
 - Mas a **renda das famílias por pessoa (Censo 2022) foi de R$ 1.765/mês** (mediana R$ 1.212). Cerca de **34%** do PIB vira renda de quem mora na cidade (Brasil: 39%).
@@ -38,7 +38,7 @@
 
 ![Iturama série](../graficos/passo4_iturama_serie.png)
 
-.. Onde o PIB menos vira renda (cidades com 10 mil habitantes ou mais)
+## Onde o PIB menos vira renda (cidades com 10 mil habitantes ou mais)
 
 São cidades de mineração, petróleo, hidrelétrica ou grande indústria: produzem muito, mas o dinheiro não fica nas casas.
 
@@ -55,16 +55,16 @@ São cidades de mineração, petróleo, hidrelétrica ou grande indústria: prod
 | Vitória do Xingu | PA | R$ 21.821 | R$ 838 | 4% | industria (92%) |
 | Santo Antônio dos Lopes | MA | R$ 18.162 | R$ 718 | 4% | industria (93%) |
 
-.. A renda melhorou entre os Censos?
+## A renda melhorou entre os Censos?
 
 ![Renda 2010-2022](../graficos/passo4_renda_2010_2022.png)
 
-.. Cuidados
+## Cuidados
 
 - "Renda ÷ PIB" é aproximado: o Censo pergunta a renda de um mês típico (sem 13º, por exemplo) e o PIB é anual. Serve para comparar cidades entre si, não como número exato.
 - O PIB por município de 2023 já saiu, mas a divisão por setor só vai até 2021.
 - O Cadastro Central de Empresas conta empregos de empresas sediadas na cidade; não inclui informal nem MEI sem empregado.
 
-.. Fontes
+## Fontes
 
 IBGE/SIDRA: PIB dos Municípios (tabela 5938), Estimativas de População (6579), Censo 2010 (3578) e 2022 (10295, 10296, 9605), Cadastro Central de Empresas (1685). IPCA: tabela 1737.
