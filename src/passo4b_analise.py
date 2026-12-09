@@ -208,10 +208,7 @@ fig, ax = plt.subplots(figsize=(9, 5))
 v = t.dropna(subset=["pib_pc_2022", "renda_pc_media_2022"])
 ax.scatter(v["pib_pc_2022"] / 12, v["renda_pc_media_2022"], s=4, color=CINZA, alpha=.35, lw=0, label="outros municípios")
 vv = v.loc[v.index.intersection(list(VIZINHOS))]
-ax.scatter(vv["pib_pc_2022"] / 12, vv["renda_pc_media_2022"], s=25, color=AZUL, label="vizinhos")
-for c, r in vv.iterrows():
-    ax.annotate(r["municipio"], (r["pib_pc_2022"] / 12, r["renda_pc_media_2022"]), fontsize=6.5,
-                xytext=(4, 2), textcoords="offset points", color=AZUL)
+ax.scatter(vv["pib_pc_2022"] / 12, vv["renda_pc_media_2022"], s=25, color=AZUL, label="vizinhos (ver gráfico abaixo)")
 ax.scatter([it["pib_pc_2022"] / 12], [it["renda_pc_media_2022"]], s=70, color=LARANJA, zorder=5, label="Iturama")
 ax.annotate("Iturama", (it["pib_pc_2022"] / 12, it["renda_pc_media_2022"]), xytext=(6, -10),
             textcoords="offset points", color=LARANJA, fontweight="bold")
@@ -315,10 +312,11 @@ rel = f"""# Passo 4 · Quanto cada cidade movimenta, e quanto fica no bolso do p
 ## Iturama
 
 - **PIB {ANO_PIB}: {brl(it[f'pib_{ANO_PIB}'] / 1e9, 2)} bilhões**, ou **{brl(it[f'pib_pc_{ANO_PIB}'] / 12)} por habitante por mês**.
-- Mas a **renda das famílias por pessoa (Censo 2022) foi de {brl(it['renda_pc_media_2022'])}/mês** (mediana {brl(it['renda_pc_mediana_2022'])}). Só **{it['renda_familias_sobre_pib_pct']:.0f}%** do PIB vira renda de quem mora na cidade (Brasil: {br_ratio:.0f}%).
-- A indústria respondia por **{it[f'pct_industria_{ANO_VAB}']:.0f}%** do valor adicionado em {ANO_VAB}. Esse é o efeito usina: o PIB é alto porque a produção é contada onde a usina está, mas o lucro vai para a empresa, os impostos para o governo e boa parte das compras para fora.
+- Mas a **renda das famílias por pessoa (Censo 2022) foi de {brl(it['renda_pc_media_2022'])}/mês** (mediana {brl(it['renda_pc_mediana_2022'])}). Cerca de **{it['renda_familias_sobre_pib_pct']:.0f}%** do PIB vira renda de quem mora na cidade (Brasil: {br_ratio:.0f}%).
+- A indústria respondia por **{it[f'pct_industria_{ANO_VAB}']:.0f}%** do valor adicionado em {ANO_VAB}. É o efeito usina: a produção é contada onde a usina está, mas parte do valor vira lucro da empresa, impostos e compras de fora. Em Iturama o efeito existe, mas é moderado: a cidade fica um pouco abaixo da média do país, bem longe dos casos extremos lá embaixo.
 - Ranking em Minas ({len(mg)} cidades): **{rank_mg_pib}º em PIB por habitante**, mas **{rank_mg_renda}º em renda das famílias por pessoa**.
 - Renda real por pessoa entre 2010 e 2022: **{it['renda_pc_real_var_2010_2022_pct']:+.0f}%** (mediana: {it['mediana_real_var_2010_2022_pct']:+.0f}%). Moradores com até ½ salário mínimo por pessoa: **{it['pct_ate_1_2_sm_2010']:.1f}% em 2010 → {it['pct_ate_1_2_sm_2022']:.1f}% em 2022**.
+- PIB por habitante real: chegou a {brl(it_pib['pib_pc_real'].max() / 12)}/mês em {int(it_pib['pib_pc_real'].idxmax())} e está em {brl(it_pib['pib_pc_real'].iloc[-1] / 12)} em {ANO_PIB} (corrigido pelo IPCA; preço do açúcar e do etanol mexe muito nesse número).
 - Empregos formais (assalariados): **{e0['assalariados']:,.0f}** em {ANO_EMP_INI} → **{e1['assalariados']:,.0f}** em {ANO_EMP}. Salário médio real: **{(e1['salario_real'] / e0['salario_real'] - 1) * 100:+.0f}%** no período.
 - Pretos e pardos: **{it['pct_pretos_pardos_2022']:.0f}%** da população. Renda por pessoa em 2022: brancos {brl(it['renda_pc_branca_2022'])}, pardos {brl(it['renda_pc_parda_2022'])}, pretos {brl(it['renda_pc_preta_2022'])}.
 
@@ -348,6 +346,10 @@ São cidades de mineração, petróleo, hidrelétrica ou grande indústria: prod
 
 IBGE/SIDRA: PIB dos Municípios (tabela 5938), Estimativas de População (6579), Censo 2010 (3578) e 2022 (10295, 10296, 9605), Cadastro Central de Empresas (1685). IPCA: tabela 1737.
 """
+import re as _re  # noqa: E402
+rel = _re.sub(r"(?<=\d),(?=\d{3}\b)", "#", rel)          # 6,037 -> 6#037
+rel = _re.sub(r"(?<=\d)\.(?=\d%)", ",", rel)             # 16.8% -> 16,8%
+rel = rel.replace("#", ".")
 (REL / "passo4.md").write_text(rel, encoding="utf-8")
 print(json.dumps(resumo["brasil"], indent=2))
 print(viz[["municipio", "pib_pc_2022", "renda_pc_media_2022", "renda_familias_sobre_pib_pct",

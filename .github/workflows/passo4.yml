@@ -30,6 +30,7 @@ jobs:
       - name: Instalar bibliotecas
         run: pip install -r requirements.txt
       - name: Baixar dados brutos
+        if: github.event_name != 'push'
         run: python -u src/passo4a_baixar.py ${{ inputs.tabelas }}
       - name: Montar análise
         run: |
