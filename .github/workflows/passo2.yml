@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - "src/passo2*.py"
+      - "requirements.txt"
       - ".github/workflows/passo2.yml"
 
 permissions:
@@ -20,6 +21,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Instalar bibliotecas
+        run: pip install -r requirements.txt
       - name: Baixar dados brutos
         run: python src/passo2a_baixar.py
       - name: Montar análise
