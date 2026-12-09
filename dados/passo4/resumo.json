@@ -1,0 +1,48 @@
+{
+  "brasil": {
+    "renda_sobre_pib_pct": 39.4,
+    "pct_pop_cidades_renda_subiu": 28.8,
+    "municipios_renda_subiu": 3656,
+    "pct_ate_1_4_sm": 10.4,
+    "pct_ate_1_2_sm": 28.9
+  },
+  "iturama": {
+    "municipio": "Iturama",
+    "uf": "MG",
+    "microrregiao": "Frutal",
+    "regiao_imediata": "Iturama",
+    "populacao_2022": 38295.0,
+    "populacao_2010": 34456.0,
+    "pib_2023": 2864935000.0,
+    "pib_pc_2023": 74812.25,
+    "pib_pc_2022": 62767.28,
+    "pib_pc_real_var_2002_2023_pct": 0.44,
+    "pct_agro_2021": 8.98,
+    "pct_industria_2021": 43.44,
+    "pct_servicos_2021": 36.24,
+    "pct_adm_publica_2021": 11.34,
+    "renda_pc_media_2022": 1765.14,
+    "renda_pc_mediana_2022": 1212.0,
+    "renda_pc_media_2010": 815.21,
+    "renda_pc_mediana_2010": 510.0,
+    "renda_pc_real_var_2010_2022_pct": 5.06,
+    "mediana_real_var_2010_2022_pct": 15.31,
+    "renda_familias_sobre_pib_pct": 33.58,
+    "pct_ate_1_4_sm_2022": 2.25,
+    "pct_ate_1_2_sm_2022": 14.56,
+    "pct_pretos_pardos_2022": 52.47,
+    "renda_pc_branca_2022": 2152.43,
+    "renda_pc_preta_2022": 1350.64,
+    "renda_pc_parda_2022": 1410.29,
+    "assalariados_2021": 10077.0,
+    "assalariados_2006": 6037.0,
+    "assalariados_por_100_hab_2021": 25.13,
+    "salario_medio_2021": 2573.99,
+    "salario_real_var_2006_2021_pct": 25.24
+  },
+  "iturama_rank_mg": {
+    "renda_pc": 31,
+    "pib_pc": 75,
+    "de": 853
+  }
+}

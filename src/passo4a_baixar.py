@@ -31,8 +31,8 @@ TABELAS = {
             {2: "6794", 58: "95253"}),
     10296: ("Censo 2022: moradores por faixa de renda por pessoa (em salários mínimos)", [13604],
             {2: "6794", 86: "95251"}),
-    3563: ("Censo 2010: renda média e mediana por pessoa", [2010, 2011],
-           {1: "6795", 386: "9680"}),
+    3578: ("Censo 2010: renda média e mediana por pessoa e moradores por faixa de renda",
+           [2035, 2012, 2013], {1: "6795"}),
     9605: ("população por cor ou raça (Censos)", [93], {}),
 }
 
