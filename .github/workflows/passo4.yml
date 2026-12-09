@@ -6,7 +6,7 @@ on:
     - cron: "0 14 1 2 *"   # 1º de fevereiro (PIB e CEMPRE saem uma vez por ano)
   push:
     paths:
-      - "src/passo4[ab]*.py"
+      - "src/passo4b*.py"
       - "requirements.txt"
       - ".github/workflows/passo4.yml"
 
@@ -25,10 +25,10 @@ jobs:
       - name: Instalar bibliotecas
         run: pip install -r requirements.txt
       - name: Baixar dados brutos
-        run: python src/passo4a_baixar.py
+        run: python -u src/passo4a_baixar.py
       - name: Montar análise
         run: |
-          if [ -f src/passo4b_analise.py ]; then python src/passo4b_analise.py; fi
+          if [ -f src/passo4b_analise.py ]; then python -u src/passo4b_analise.py; fi
       - name: Salvar no repositório
         run: |
           git config user.name "github-actions[bot]"

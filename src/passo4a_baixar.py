@@ -5,6 +5,7 @@ variável por variável, e quebra os anos em pedaços quando precisa.
 Salva um CSV compactado por tabela em dados/brutos/municipios/.
 """
 import csv
+import sys
 import gzip
 import json
 import time
@@ -50,6 +51,13 @@ for tab, desc in TABELAS.items():
         per = get(f"https://servicodados.ibge.gov.br/api/v3/agregados/{tab}/periodos")
         periodos = [p["id"] for p in per]
         variaveis = [v["id"] for v in meta["variaveis"]]
+        if "--meta" in sys.argv:
+            print("  periodos:", periodos)
+            for v in meta["variaveis"]:
+                print("  var", v["id"], v["nome"][:120])
+            for c in meta["classificacoes"]:
+                print("  class", c["id"], c["nome"], [(k["id"], k["nome"][:40]) for k in c["categorias"]][:30])
+            continue
         cats = 1
         for c in meta["classificacoes"]:
             cats *= max(1, len(c["categorias"]))
