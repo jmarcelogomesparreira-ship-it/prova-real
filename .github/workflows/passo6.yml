@@ -1,0 +1,40 @@
+name: Passo 6 - Comida
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 16 1 */3 *"   # a cada 3 meses (pesquisas saem raramente)
+  push:
+    paths:
+      - "src/passo6b*.py"
+      - "requirements.txt"
+      - ".github/workflows/passo6.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar bibliotecas
+        run: pip install -r requirements.txt
+      - name: Baixar dados brutos
+        if: github.event_name != 'push'
+        run: python -u src/passo6a_baixar.py
+      - name: Montar análise
+        run: |
+          if [ -f src/passo6b_analise.py ]; then python src/passo6b_analise.py; fi
+      - name: Salvar no repositório
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados graficos relatorios
+          git diff --cached --quiet || git commit -m "Passo 6: dados atualizados"
+          git pull --rebase -q
+          git push
