@@ -2,6 +2,11 @@ name: Passo 4 - Cidades (PIB, renda, empregos)
 
 on:
   workflow_dispatch:
+    inputs:
+      tabelas:
+        description: "só estas tabelas (vazio = todas)"
+        required: false
+        default: ""
   schedule:
     - cron: "0 14 1 2 *"   # 1º de fevereiro (PIB e CEMPRE saem uma vez por ano)
   push:
@@ -25,7 +30,7 @@ jobs:
       - name: Instalar bibliotecas
         run: pip install -r requirements.txt
       - name: Baixar dados brutos
-        run: python -u src/passo4a_baixar.py
+        run: python -u src/passo4a_baixar.py ${{ inputs.tabelas }}
       - name: Montar análise
         run: |
           if [ -f src/passo4b_analise.py ]; then python -u src/passo4b_analise.py; fi

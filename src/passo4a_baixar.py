@@ -27,9 +27,12 @@ TABELAS = {
     6579: ("população residente estimada", [9324], {}),
     1685: ("Cadastro Central de Empresas: empresas, pessoal ocupado, salários",
            [367, 707, 708, 1606, 10143], {}),
-    10315: ("Censo 2022: renda média e mediana por pessoa", [13431, 13534],
-            {2: "6794", 2096: "48017"}),
-    10301: ("Censo 2022: Gini da renda por pessoa", None, {}),
+    10295: ("Censo 2022: renda média e mediana por pessoa, por cor ou raça", [13431, 13534],
+            {2: "6794", 58: "95253"}),
+    10296: ("Censo 2022: moradores por faixa de renda por pessoa (em salários mínimos)", [13604],
+            {2: "6794", 86: "95251"}),
+    3563: ("Censo 2010: renda média e mediana por pessoa", [2010, 2011],
+           {1: "6795", 386: "9680"}),
     9605: ("população por cor ou raça (Censos)", [93], {}),
 }
 
@@ -46,15 +49,19 @@ def get(url):
     raise RuntimeError(url)
 
 
+# python passo4a_baixar.py 10295 3563  -> baixa só essas tabelas
+escolhidas = {int(a) for a in sys.argv[1:] if a.isdigit()}
 resumo = {}
 for tab, (desc, vars_escolhidas, filtro) in TABELAS.items():
+    if escolhidas and tab not in escolhidas:
+        continue
     print(f"\n{tab} - {desc}")
     try:
         meta = get(f"https://servicodados.ibge.gov.br/api/v3/agregados/{tab}/metadados")
         (OUT / f"{tab}_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
         per = get(f"https://servicodados.ibge.gov.br/api/v3/agregados/{tab}/periodos")
         periodos = [p["id"] for p in per]
-        variaveis = [v["id"] for v in meta["variaveis"]]
+        variaveis = [str(v["id"]) for v in meta["variaveis"]]
         if "--meta" in sys.argv:
             print("  periodos:", periodos)
             for v in meta["variaveis"]:
