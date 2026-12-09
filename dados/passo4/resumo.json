@@ -1,10 +1,15 @@
 {
   "brasil": {
     "renda_sobre_pib_pct": 39.4,
-    "pct_pop_cidades_renda_subiu": 28.8,
-    "municipios_renda_subiu": 3656,
+    "pct_pop_cidades_renda_subiu": 63.4,
+    "municipios_renda_subiu": 5062,
     "pct_ate_1_4_sm": 10.4,
-    "pct_ate_1_2_sm": 28.9
+    "pct_ate_1_2_sm": 28.9,
+    "pct_ate_1_4_sm_2010": 12.5,
+    "pct_ate_1_2_sm_2010": 30.9,
+    "renda_pc_2010": 767,
+    "renda_pc_2022": 1638,
+    "renda_pc_real_var_pct": 3.6
   },
   "iturama": {
     "municipio": "Iturama",
@@ -23,13 +28,15 @@
     "pct_adm_publica_2021": 11.34,
     "renda_pc_media_2022": 1765.14,
     "renda_pc_mediana_2022": 1212.0,
-    "renda_pc_media_2010": 815.21,
-    "renda_pc_mediana_2010": 510.0,
-    "renda_pc_real_var_2010_2022_pct": 5.06,
-    "mediana_real_var_2010_2022_pct": 15.31,
+    "renda_pc_media_2010": 745.89,
+    "renda_pc_mediana_2010": 507.0,
+    "renda_pc_real_var_2010_2022_pct": 14.82,
+    "mediana_real_var_2010_2022_pct": 15.99,
     "renda_familias_sobre_pib_pct": 33.58,
     "pct_ate_1_4_sm_2022": 2.25,
     "pct_ate_1_2_sm_2022": 14.56,
+    "pct_ate_1_4_sm_2010": 3.12,
+    "pct_ate_1_2_sm_2010": 16.77,
     "pct_pretos_pardos_2022": 52.47,
     "renda_pc_branca_2022": 2152.43,
     "renda_pc_preta_2022": 1350.64,

@@ -5,8 +5,9 @@
 ## Resposta curta
 
 - No Brasil todo, a renda que as famílias declararam no Censo 2022 equivale a **39% do PIB**. O resto é lucro de empresas, impostos, depreciação e renda que sai da cidade.
-- Entre os Censos de 2010 e 2022, a renda real por pessoa **subiu em 3,656 de 5,570 municípios**, onde moram **29%** dos brasileiros.
-- Em 2022, **10.4%** dos brasileiros viviam com até ¼ de salário mínimo por pessoa (R$ 303) e **28.9%** com até ½ salário mínimo (R$ 606).
+- Entre os Censos de 2010 e 2022, a renda real por pessoa **subiu em 5,062 de 5,570 municípios**, onde moram **63%** dos brasileiros.
+- Renda média por pessoa no Brasil (Censo): R$ 767 em 2010 → R$ 1.638 em 2022, ou **+4% acima da inflação**.
+- Moradores com até ¼ de salário mínimo por pessoa: **12.5% em 2010 → 10.4% em 2022**. Até ½ salário mínimo: **30.9% → 28.9%**. Cuidado: o salário mínimo também subiu acima da inflação no período, então a régua ficou mais alta.
 
 ![PIB x renda](../graficos/passo4_pib_x_renda.png)
 
@@ -16,7 +17,7 @@
 - Mas a **renda das famílias por pessoa (Censo 2022) foi de R$ 1.765/mês** (mediana R$ 1.212). Só **34%** do PIB vira renda de quem mora na cidade (Brasil: 39%).
 - A indústria respondia por **43%** do valor adicionado em 2021. Esse é o efeito usina: o PIB é alto porque a produção é contada onde a usina está, mas o lucro vai para a empresa, os impostos para o governo e boa parte das compras para fora.
 - Ranking em Minas (853 cidades): **75º em PIB por habitante**, mas **31º em renda das famílias por pessoa**.
-- Renda real por pessoa entre 2010 e 2022: **+5%**. Moradores com até ½ salário mínimo por pessoa: **14.6%**.
+- Renda real por pessoa entre 2010 e 2022: **+15%** (mediana: +16%). Moradores com até ½ salário mínimo por pessoa: **16.8% em 2010 → 14.6% em 2022**.
 - Empregos formais (assalariados): **6,037** em 2006 → **10,077** em 2021. Salário médio real: **+25%** no período.
 - Pretos e pardos: **52%** da população. Renda por pessoa em 2022: brancos R$ 2.152, pardos R$ 1.410, pretos R$ 1.351.
 
@@ -24,15 +25,15 @@
 
 | Cidade | População | PIB/hab/mês | Renda/pessoa/mês | Renda ÷ PIB | Renda real 2010→22 | Até ½ SM | Indústria no PIB |
 |---|---|---|---|---|---|---|---|
-| Frutal | 58.588 | R$ 4.388 | R$ 1.600 | 36% | -7% | 17.5% | 17% |
-| **Iturama** | 38.295 | R$ 5.231 | R$ 1.765 | 34% | +5% | 14.6% | 43% |
-| Campina Verde | 18.011 | R$ 2.729 | R$ 1.558 | 57% | +7% | 18.1% | 6% |
-| Fronteira | 14.540 | R$ 4.291 | R$ 1.355 | 32% | -5% | 23.9% | 73% |
-| Itapagipe | 13.690 | R$ 3.352 | R$ 1.635 | 48% | +4% | 19.4% | 18% |
-| Carneirinho | 9.422 | R$ 3.984 | R$ 1.589 | 40% | -14% | 11.3% | 17% |
-| Limeira do Oeste | 8.687 | R$ 3.896 | R$ 1.567 | 40% | +12% | 12.7% | 32% |
-| São Francisco de Sales | 5.732 | R$ 2.812 | R$ 1.314 | 47% | -4% | 25.4% | 5% |
-| União de Minas | 3.828 | R$ 3.228 | R$ 1.279 | 40% | +3% | 24.3% | 4% |
+| Frutal | 58.588 | R$ 4.388 | R$ 1.600 | 36% | +5% | 17.5% | 17% |
+| **Iturama** | 38.295 | R$ 5.231 | R$ 1.765 | 34% | +15% | 14.6% | 43% |
+| Campina Verde | 18.011 | R$ 2.729 | R$ 1.558 | 57% | +19% | 18.1% | 6% |
+| Fronteira | 14.540 | R$ 4.291 | R$ 1.355 | 32% | +12% | 23.9% | 73% |
+| Itapagipe | 13.690 | R$ 3.352 | R$ 1.635 | 48% | +11% | 19.4% | 18% |
+| Carneirinho | 9.422 | R$ 3.984 | R$ 1.589 | 40% | +3% | 11.3% | 17% |
+| Limeira do Oeste | 8.687 | R$ 3.896 | R$ 1.567 | 40% | +33% | 12.7% | 32% |
+| São Francisco de Sales | 5.732 | R$ 2.812 | R$ 1.314 | 47% | +2% | 25.4% | 5% |
+| União de Minas | 3.828 | R$ 3.228 | R$ 1.279 | 40% | +22% | 24.3% | 4% |
 
 ![Iturama série](../graficos/passo4_iturama_serie.png)
 
@@ -65,4 +66,4 @@ São cidades de mineração, petróleo, hidrelétrica ou grande indústria: prod
 
 ## Fontes
 
-IBGE/SIDRA: PIB dos Municípios (tabela 5938), Estimativas de População (6579), Censo 2010 (3563) e 2022 (10295, 10296, 9605), Cadastro Central de Empresas (1685). IPCA: tabela 1737.
+IBGE/SIDRA: PIB dos Municípios (tabela 5938), Estimativas de População (6579), Censo 2010 (3578) e 2022 (10295, 10296, 9605), Cadastro Central de Empresas (1685). IPCA: tabela 1737.
