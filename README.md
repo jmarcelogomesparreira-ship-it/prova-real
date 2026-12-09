@@ -24,7 +24,7 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 | 3 | [Renda real (PNAD)](relatorios/passo3.md) | feito |
 | 4 | [Cidades: PIB, renda, empregos](relatorios/passo4.md) | feito |
 | 5 | [Benefícios sociais](relatorios/passo5.md) | feito |
-| 6 | Comida: quantidade e qualidade | a fazer |
+| 6 | [Comida: quantidade e qualidade](relatorios/passo6.md) | feito |
 | 7 | Linhas de pobreza internacionais | a fazer |
 
 ## Resultados
@@ -44,6 +44,10 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 - **[Passo 5 · Quem depende de benefício?](relatorios/passo5.md)**
 
 ![Benefícios por estado](graficos/passo5_estados.png)
+
+- **[Passo 6 · O povo está comendo mais e melhor?](relatorios/passo6.md)**
+
+![Insegurança alimentar](graficos/passo6_inseguranca_serie.png)
 
 ## Como funciona
 
