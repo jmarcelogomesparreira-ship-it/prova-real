@@ -1,0 +1,29 @@
+name: Passo 1 - Sonda das fontes
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/passo1_sonda.py"
+      - ".github/workflows/sonda.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testar fontes e baixar dados brutos
+        run: python src/passo1_sonda.py
+      - name: Salvar resultado no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados
+          git diff --cached --quiet || git commit -m "Sonda: dados brutos e relatório"
+          git push
