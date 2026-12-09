@@ -117,6 +117,13 @@ for k, (_, v) in LINHAS.items():
 res["ue_60"] = [abaixo("Brasil", a, 0.6 * mediana[("Brasil", a)]) for a in anos]
 res["linha_ue_reais"] = [0.6 * mediana[("Brasil", a)] for a in anos]
 res.round(2).to_csv(SAIDA / "pobreza_brasil_por_linha.csv")
+(SAIDA / "linhas.json").write_text(json.dumps({
+    "ano": int(ANO_FIM),
+    "linhas": {k: {"nome": n, "valor": round(float(v), 2)} for k, (n, v) in LINHAS.items()},
+    "ue_60_valor": round(float(res.loc[ANO_FIM, "linha_ue_reais"]), 2),
+    "ppp_2021": PPP_2021, "ppp_ultimo": PPP_ULT, "cesta_media": round(float(cesta_media), 2),
+    "eua_familia_4": EUA_FAMILIA_4,
+}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 # população (para transformar % em pessoas): moradores em domicílios, PNAD Contínua (passo 6)
 _m = pd.DataFrame(json.loads((BRU / "comida" / "9552.json").read_text(encoding="utf-8"))[1:])

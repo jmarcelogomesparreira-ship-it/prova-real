@@ -1,0 +1,42 @@
+{
+ "ano": 2025,
+ "linhas": {
+  "bm_300": {
+   "nome": "Banco Mundial US$ 3,00/dia (extrema pobreza, países pobres)",
+   "valor": 280.06
+  },
+  "bm_420": {
+   "nome": "Banco Mundial US$ 4,20/dia (países de renda média-baixa)",
+   "valor": 392.08
+  },
+  "bm_830": {
+   "nome": "Banco Mundial US$ 8,30/dia (países de renda média-alta, como o Brasil)",
+   "valor": 774.82
+  },
+  "bf": {
+   "nome": "Bolsa Família (R$ 218 por pessoa)",
+   "valor": 218.0
+  },
+  "sm_14": {
+   "nome": "¼ de salário mínimo por pessoa",
+   "valor": 379.5
+  },
+  "sm_12": {
+   "nome": "½ salário mínimo por pessoa (baixa renda no CadÚnico)",
+   "valor": 759.0
+  },
+  "eua_comida": {
+   "nome": "Lógica original dos EUA: comida × 3 (cesta DIEESE)",
+   "valor": 1594.82
+  },
+  "eua_oficial": {
+   "nome": "Linha oficial dos EUA convertida por PPP",
+   "valor": 1774.77
+  }
+ },
+ "ue_60_valor": 894.0,
+ "ppp_2021": 2.44986319541931,
+ "ppp_ultimo": 2.58149013637328,
+ "cesta_media": 708.81,
+ "eua_familia_4": 33000
+}

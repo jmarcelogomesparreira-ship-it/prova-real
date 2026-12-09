@@ -153,7 +153,109 @@ def passo4():
     print("ok municipios/", len(list(pasta.glob("*.json"))), "estados")
 
 
+# ---------- Passo 5: benefícios ----------
+def passo5():
+    p = RAIZ / "dados" / "passo5"
+    if not (p / "municipios_beneficios.csv").exists():
+        return
+    br = pd.read_csv(p / "brasil_por_mes.csv", dtype={"mes": str})
+    est = pd.read_csv(p / "estados.csv")
+    t = pd.read_csv(p / "municipios_beneficios.csv")
+    serie = pd.read_csv(p / "beneficios_por_municipio.csv.gz", dtype={"mes": str})
+    meses = sorted(br["mes"].unique())
+    bf_serie = serie[serie["programa"] == "Bolsa Família"].pivot_table(index="cod", columns="mes", values="beneficiarios")
+    bf_serie = bf_serie.reindex(columns=meses)
+    tot_renda = t["renda_familias_mes"].sum()
+    resumo = {
+        "mes_fim": meses[-1],
+        "pct_beneficio_na_renda": r(t["valor_mensal_total"].sum() / tot_renda * 100, 1),
+        "familias_bf_por_100": r(t["beneficiarios_bf"].sum() / t["populacao_2022"].sum() * 100, 1),
+        "municipios_mais_10": int((t["pct_beneficio_na_renda"] >= 10).sum()),
+        "pop_mais_10_pct": r(t.loc[t["pct_beneficio_na_renda"] >= 10, "populacao_2022"].sum() / t["populacao_2022"].sum() * 100, 0),
+    }
+    # PNAD: domicílios com Bolsa Família (para comparar com o Portal)
+    pn = pd.DataFrame(json.loads((RAIZ / "dados" / "brutos" / "pnad" / "7457.json").read_text(encoding="utf-8"))[1:])
+    pn = pn[(pn["D1N"] == "Brasil") & (pn["D2N"] == "Domicílios") & pd.to_numeric(pn["V"], errors="coerce").notna()]
+    pnad = {"ano": sorted(pn["D3N"].unique().tolist())}
+    pnad["bf"] = [r(float(pn[(pn["D3N"] == a) & (pn["D4N"] == "Recebe Bolsa Família")]["V"].iloc[0]) * 1000, 0) for a in pnad["ano"]]
+    cols = ["cod", "municipio", "uf", "populacao_2022", "renda_pc_media_2022", "beneficiarios_bf", "beneficiarios_bpc",
+            "valor_bf", "valor_bpc", "valor_mensal_total", "familias_bf_por_100_hab", "pct_beneficio_na_renda", "pct_bf_na_renda"]
+    linhas = []
+    for _, row in t[cols].iterrows():
+        cod = int(row["cod"])
+        s_bf = [None if pd.isna(v) else int(v) for v in bf_serie.loc[cod]] if cod in bf_serie.index else []
+        linhas.append([row[c] if isinstance(row[c], str) else r(row[c], 1 if "pct" in c or "por_100" in c else 0) for c in cols] + [s_bf])
+    salvar("passo5.json", {
+        "resumo": resumo,
+        "brasil": {prog: {"mes": g["mes"].tolist(), "beneficiarios": g["beneficiarios"].tolist(),
+                          "valor": [r(v, 0) for v in g["valor"]], "media_real": [r(v, 0) for v in g["media_real"]]}
+                   for prog, g in br.groupby("programa")},
+        "estados": est.round(2).to_dict(orient="list"),
+        "pnad": pnad,
+        "tabela": {"colunas": cols + ["serie_bf"], "meses": meses, "linhas": linhas},
+    })
+
+
+# ---------- Passo 6: comida ----------
+def passo6():
+    p = RAIZ / "dados" / "passo6"
+    if not (p / "inseguranca_alimentar_brasil.csv").exists():
+        return
+    s = pd.read_csv(p / "inseguranca_alimentar_brasil.csv")
+    G, M, L, I = ("Com insegurança alimentar grave", "Com insegurança alimentar moderada",
+                  "Com insegurança alimentar leve", "Com insegurança alimentar")
+    cor = pd.read_csv(p / "inseguranca_por_cor.csv")
+    ren = pd.read_csv(p / "inseguranca_por_renda.csv")
+    est = [f for f in p.glob("inseguranca_por_estado_*.csv")][0]
+    ano_est = est.stem[-4:]
+    est = pd.read_csv(est).rename(columns={"D1N": "uf"})
+    est = est[~est["uf"].isin(["Brasil", "Norte", "Nordeste", "Sudeste", "Sul", "Centro-Oeste"])]
+    itens = pd.read_csv(p / "pof_itens_principais.csv")
+    ult = cor["D3N"].max()
+    cu, ru = cor[cor["D3N"] == ult], ren[ren["D3N"] == ult]
+    ORD_R = ["Até ¼ salário mínimo", "Mais de 1/4 a 1/2 do salário mínimo", "Mais de 1/2 a 1 salário mínimo",
+             "Mais de 1 a 2 salários mínimos", "Mais de 2 salários mínimos"]
+    ru = ru.set_index("D5N").reindex(ORD_R)
+    salvar("passo6.json", {
+        "serie": {"ano": s["ano"].tolist(), "leve": s[L].tolist(), "moderada": s[M].tolist(), "grave": s[G].tolist(),
+                  "total": s[I].tolist(), "pessoas_grave_mi": [r(v, 1) for v in s["pessoas_grave_mi"]]},
+        # Rede PENSSAN (VIGISAN): % da população com fome; 2022 = 33,1 milhões de pessoas
+        "penssan": {"ano": [2020, 2022], "grave": [9.0, 15.5]},
+        # IBGE, POF 2017-18, avaliação nutricional da disponibilidade domiciliar (abr/2020)
+        "ultraprocessados": {"periodo": ["2002-03", "2008-09", "2017-18"], "ultra": [12.6, 16.0, 18.4], "in_natura": [53.3, 50.4, 49.5]},
+        "cor": {"ano": int(ult), "grupo": cu["D5N"].tolist(), "inseg": [r(v, 1) for v in cu[I]], "grave": [r(v, 1) for v in cu[G]]},
+        "renda": {"faixa": ["Até ¼ SM", "¼ a ½ SM", "½ a 1 SM", "1 a 2 SM", "Mais de 2 SM"],
+                  "inseg": [r(v, 1) for v in ru[I]], "mod_grave": [r(v, 1) for v in ru["Com insegurança alimentar moderada ou grave"]]},
+        "estados": {"ano": ano_est, "uf": est["uf"].tolist(), "grave": [r(v, 1) for v in est[G]], "moderada": [r(v, 1) for v in est[M]],
+                    "mod_grave": [r(v, 1) for v in est["mod_grave"]]},
+        "pof": {"alimento": itens["alimento"].tolist(), "a2002": [r(v, 1) for v in itens["2002-03"]], "a2008": [r(v, 1) for v in itens["2008-09"]],
+                "a2018": [r(v, 1) for v in itens["2017-18"]], "var": [r(v, 0) for v in itens["var_pct"]]},
+        "pns_ultra_5mais": 14.3,  # PNS 2019 (IBGE, tabela 7710): % adultos com 5+ grupos de ultraprocessados no dia anterior
+    })
+
+
+# ---------- Passo 7: linhas de pobreza ----------
+def passo7():
+    p = RAIZ / "dados" / "passo7"
+    if not (p / "linhas.json").exists():
+        return
+    res = pd.read_csv(p / "pobreza_brasil_por_linha.csv").rename(columns={"Unnamed: 0": "ano"})
+    comp = pd.read_csv(p / "prova_real_banco_mundial.csv").rename(columns={"Unnamed: 0": "ano"})
+    est = [f for f in p.glob("pobreza_estados_*.csv")][0]
+    e = pd.read_csv(est).rename(columns={"Unnamed: 0": "uf"})
+    lin = json.loads((p / "linhas.json").read_text(encoding="utf-8"))
+    salvar("passo7.json", {
+        "linhas": lin,
+        "serie": {c: [r(v, 2) for v in res[c]] if c != "ano" else res[c].tolist() for c in res.columns},
+        "bm": {c: [r(v, 2) for v in comp[c]] if c != "ano" else comp[c].tolist() for c in comp.columns},
+        "estados": {"ano": est.stem[-4:], **{c: e[c].tolist() if c == "uf" else [r(v, 1) for v in e[c]] for c in e.columns}},
+    })
+
+
 if __name__ == "__main__":
     passo2()
     passo3()
     passo4()
+    passo5()
+    passo6()
+    passo7()

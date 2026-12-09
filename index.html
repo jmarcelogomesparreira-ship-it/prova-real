@@ -364,6 +364,144 @@ footer{color:var(--ink3);font-size:.82rem;text-align:center;padding:30px 0 40px}
   </div>
 </section>
 
+
+<!-- ===================== PASSO 5 ===================== -->
+<section class="pagina" id="pg-passo5">
+  <h1>🤝 Quem depende de benefício?</h1>
+  <p class="sub">Bolsa Família e BPC em cada cidade, somados a partir dos arquivos oficiais de pagamento do Portal da Transparência. Nenhum dado pessoal é guardado: o robô soma por cidade e descarta o resto.</p>
+  <div class="resposta" id="p5-resposta"><div class="carregando">carregando…</div></div>
+  <div class="grade g4" id="p5-kpis"></div>
+
+  <details class="caixa aprenda" open>
+    <summary>📚 Aprenda: o que é cada benefício?</summary>
+    <ul>
+      <li><b>🧡 Bolsa Família:</b> para famílias com renda de até <b>R$ 218 por pessoa</b> por mês. Paga no mínimo R$ 600 por família, mais adicionais por criança, gestante e adolescente. Exige criança na escola e vacina em dia.</li>
+      <li><b>💙 BPC (Benefício de Prestação Continuada):</b> <b>1 salário mínimo</b> por mês para idosos com 65 anos ou mais e pessoas com deficiência de famílias com renda de até ¼ de salário mínimo por pessoa. Não é aposentadoria: não precisa ter contribuído com o INSS.</li>
+    </ul>
+  </details>
+
+  <div class="grade g2">
+    <div class="card"><h3>👥 Beneficiários no Brasil</h3><p class="sub" style="font-size:.88rem;margin:2px 0 0">Dezembro de cada ano + mês mais recente.</p><div class="graf" id="g-p5-benef"></div></div>
+    <div class="card"><h3>💵 Valor médio por beneficiário</h3><p class="sub" style="font-size:.88rem;margin:2px 0 0">Em reais de hoje, já descontada a inflação.</p><div class="graf" id="g-p5-media"></div>
+      <div class="leitura">👉 O Bolsa Família quase triplicou de valor real depois de 2022. ¹ Os arquivos do Auxílio Brasil de dez/2021 e dez/2022 parecem não trazer o complemento extraordinário, então o valor desses dois meses está subestimado.</div></div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,#fff,#fff4ec)">
+    <h3>🔎 Benefícios na sua cidade</h3>
+    <div class="calc"><input id="p5-busca" list="p5-lista" placeholder="Digite o nome da cidade…" style="width:min(380px,100%)" autocomplete="off"><datalist id="p5-lista"></datalist></div>
+  </div>
+  <div id="p5-cidade"></div>
+
+  <div class="grade g2">
+    <div class="card"><h3>🗺️ Peso dos benefícios na renda, por estado</h3><div class="graf alto" id="g-p5-uf" style="height:600px"></div></div>
+    <div class="card rolar"><h3>📍 Onde o benefício mais pesa</h3><p class="sub" style="font-size:.88rem;margin:2px 0 8px">Cidades com 10 mil habitantes ou mais.</p><table class="tabela" id="p5-top"></table></div>
+  </div>
+
+  <div class="caixa prova" id="p5-prova"></div>
+  <div class="caixa" style="background:#f3f4f8;border-color:#c9cedb">
+    <h3>📦 Fontes</h3>
+    <p>Portal da Transparência (CGU): arquivos mensais do Bolsa Família, Auxílio Brasil, Novo Bolsa Família e BPC. IBGE: Censo 2022 e PNAD Contínua (tabela 7457). <a href="https://github.com/jmarcelogomesparreira-ship-it/prova-real/blob/main/relatorios/passo5.md" target="_blank">Relatório completo e código →</a></p>
+  </div>
+</section>
+
+<!-- ===================== PASSO 6 ===================== -->
+<section class="pagina" id="pg-passo6">
+  <h1>🍽️ O povo está comendo mais e melhor?</h1>
+  <p class="sub">Fome e qualidade da comida, medidas com a mesma régua desde 2004.</p>
+  <div class="resposta" id="p6-resposta"><div class="carregando">carregando…</div></div>
+  <div class="grade g4" id="p6-kpis"></div>
+
+  <div class="card">
+    <h3>📊 Insegurança alimentar no Brasil</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 0">% dos moradores. Barras cinzas listradas = Rede PENSSAN, uma pesquisa independente (só a fome grave).</p>
+    <div class="graf" id="g-p6-serie" style="height:400px"></div>
+  </div>
+
+  <details class="caixa aprenda" open>
+    <summary>📚 Aprenda: como se mede a fome (escala EBIA)</summary>
+    <p>O entrevistador faz 8 perguntas simples sobre os últimos 3 meses, como "faltou dinheiro para comprar comida?", "algum adulto pulou refeição?" e "alguém passou o dia inteiro sem comer?". Pelas respostas, a casa cai em um nível:</p>
+    <ul>
+      <li>🟢 <b>Segurança alimentar:</b> come bem e sem preocupação.</li>
+      <li>🟡 <b>Leve:</b> preocupação de que a comida acabe, ou come pior para render.</li>
+      <li>🟠 <b>Moderada:</b> os adultos já estão comendo menos do que precisam.</li>
+      <li>🔴 <b>Grave:</b> fome de verdade, inclusive das crianças.</li>
+    </ul>
+  </details>
+
+  <div class="grade g2">
+    <div class="card"><h3>🎨 Fome por cor ou raça do responsável</h3><div class="graf" id="g-p6-cor"></div></div>
+    <div class="card"><h3>💵 Insegurança por renda por pessoa</h3><div class="graf" id="g-p6-renda"></div></div>
+  </div>
+
+  <div class="card">
+    <h3>🛒 O que o brasileiro compra para comer em casa</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 0">kg por pessoa por ano, POF 2002-03 → 2017-18. Passe o dedo para ver os três anos.</p>
+    <div class="graf" id="g-p6-pof" style="height:460px"></div>
+  </div>
+  <div class="caixa cuidado">
+    <h3>⚠️ Comprar menos para casa ≠ comer menos</h3>
+    <p>A POF mede só o que se compra <b>para comer em casa</b>. Restaurante, marmita, lanchonete e refeitório da empresa ficam de fora, e cresceram muito nesses 15 anos. Por isso a queda do arroz e do feijão não quer dizer necessariamente que o povo come menos. A próxima POF vai mostrar o pós-pandemia.</p>
+  </div>
+
+  <div class="grade g2">
+    <div class="card"><h3>🍟 Ultraprocessados ganhando espaço</h3><p class="sub" style="font-size:.88rem;margin:2px 0 0">% das calorias compradas para casa (IBGE).</p><div class="graf" id="g-p6-ultra"></div></div>
+    <details class="caixa aprenda" open style="margin:14px 0">
+      <summary>📚 Aprenda: o que é ultraprocessado?</summary>
+      <p>É comida feita na fábrica com ingredientes que você não tem na cozinha: corante, aromatizante, xarope, gordura hidrogenada. Exemplos: refrigerante, salgadinho, biscoito recheado, macarrão instantâneo, salsicha, nuggets, achocolatado.</p>
+      <p>O contrário é a comida <b>in natura ou minimamente processada</b>: arroz, feijão, carne, ovo, leite, fruta, legume. O Guia Alimentar brasileiro, referência no mundo, recomenda basear a alimentação nela.</p>
+      <p id="p6-pns"></p>
+    </details>
+  </div>
+
+  <div class="card"><h3>🗺️ Insegurança moderada ou grave, por estado</h3><div class="graf alto" id="g-p6-uf" style="height:600px"></div></div>
+
+  <div class="caixa prova" id="p6-prova"></div>
+  <div class="caixa" style="background:#f3f4f8;border-color:#c9cedb">
+    <h3>📦 Fontes</h3>
+    <p>IBGE: série ODS 2.1.2 (tabela 6665), PNAD Contínua (9552, 9554, 9558), POF (2393 e nota técnica de abril/2020), PNS 2019 (7710). Rede PENSSAN: I e II VIGISAN. <a href="https://github.com/jmarcelogomesparreira-ship-it/prova-real/blob/main/relatorios/passo6.md" target="_blank">Relatório completo e código →</a></p>
+  </div>
+</section>
+
+<!-- ===================== PASSO 7 ===================== -->
+<section class="pagina" id="pg-passo7">
+  <h1>📏 Quantos brasileiros são pobres? Depende da régua</h1>
+  <p class="sub">Não existe "a" linha de pobreza. Cada país e cada organismo usa a sua. Aqui todas são aplicadas à mesma renda por pessoa do IBGE.</p>
+  <div class="resposta" id="p7-resposta"><div class="carregando">carregando…</div></div>
+  <div class="grade g4" id="p7-kpis"></div>
+
+  <div class="card">
+    <h3>📐 As réguas lado a lado</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 0" id="p7-sub-reguas"></p>
+    <div class="graf" id="g-p7-reguas" style="height:430px"></div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,#fff,#f3efff)">
+    <h3>🎚️ Crie a sua própria linha de pobreza</h3>
+    <p class="sub" style="font-size:.9rem;margin:4px 0 8px">Com quanto, por pessoa e por mês, alguém deixa de ser pobre para você? Arraste e veja quantos brasileiros ficam abaixo.</p>
+    <input type="range" id="p7-slider" min="100" max="5000" step="10" value="1000" style="width:100%;accent-color:#6a4ce2">
+    <div class="calc" style="margin-top:4px"><select id="p7-local"></select></div>
+    <div id="p7-res" style="margin-top:10px"></div>
+  </div>
+
+  <h2>🌍 Como cada um mede</h2>
+  <div class="grade g2" id="p7-como"></div>
+
+  <div class="card">
+    <h3>📉 A pobreza ao longo do tempo, em várias réguas</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 0">Os ✕ são os números oficiais calculados pelo Banco Mundial.</p>
+    <div class="graf" id="g-p7-serie" style="height:380px"></div>
+    <div class="leitura">👉 Nas réguas de valor fixo, a pobreza cai bastante depois de 2021. A régua europeia (azul) quase não se mexe: ela mede a distância até o meio, e essa distância mudou pouco.</div>
+  </div>
+
+  <div class="card"><h3>🗺️ Abaixo de US$ 8,30 por dia, por estado</h3><div class="graf alto" id="g-p7-uf" style="height:600px"></div></div>
+
+  <div class="caixa prova" id="p7-prova"></div>
+  <div class="caixa" style="background:#f3f4f8;border-color:#c9cedb">
+    <h3>📦 Fontes</h3>
+    <p>IBGE: PNAD Contínua (tabela 7526) e IPCA. Banco Mundial: Poverty and Inequality Platform e fator PPP (PA.NUS.PRVT.PP). EUA: HHS Poverty Guidelines 2026. UE: Eurostat. Cesta: DIEESE. <a href="https://github.com/jmarcelogomesparreira-ship-it/prova-real/blob/main/relatorios/passo7.md" target="_blank">Relatório completo e código →</a></p>
+  </div>
+</section>
+
 <!-- ===================== PASSOS EM CONSTRUÇÃO ===================== -->
 <section class="pagina" id="pg-breve">
   <h1 id="breve-tit"></h1>
@@ -433,7 +571,7 @@ const PASSOS = [
   {n: 6, emo: "🍽️", q: "O povo está comendo mais e melhor?", id: "passo6", a: "Fome em 3,1% em 2024, a menor da série. Ultraprocessados em alta."},
   {n: 7, emo: "📏", q: "Quantos são pobres? Depende da régua", id: "passo7", a: "De 3,6% (linha do Bolsa Família) a 62% (régua dos EUA)."},
 ];
-const PRONTOS = new Set(["passo2", "passo3", "passo4"]);
+const PRONTOS = new Set(["passo2", "passo3", "passo4", "passo5", "passo6", "passo7"]);
 async function inicio() {
   const d2 = await dados("passo2");
   const r = d2.resumo;
@@ -764,9 +902,246 @@ async function mostraCidade(l) {
       margin: {l: 78, b: 50}, hovermode: "closest", showlegend: false});
 }
 
+
+/* ===================== PASSO 5 ===================== */
+let P5 = null;
+async function passo5() {
+  const d = await dados("passo5");
+  const r = d.resumo, bf = d.brasil["Bolsa Família"], bpc = d.brasil["BPC"];
+  const L = bf.mes.length - 1, mesFim = bf.mes[L];
+  const mt = m => `${MESES[+m.slice(4) - 1]}/${m.slice(2, 4)}`;
+  document.getElementById("p5-resposta").innerHTML = `
+    <div class="rot">Resposta curta</div>
+    <p>🧡 <b>${nf(bf.beneficiarios[L] / 1e6, 1)} milhões de famílias</b> recebem Bolsa Família e <b>${nf(bpc.beneficiarios[L] / 1e6, 1)} milhões de pessoas</b> recebem BPC (${mt(mesFim)}).</p>
+    <p>💰 Os dois juntos equivalem a <b>${pct(r.pct_beneficio_na_renda)} de toda a renda das famílias</b> do país. Em ${nf(r.municipios_mais_10)} cidades, onde moram ${nf(r.pop_mais_10_pct)}% dos brasileiros, passam de 10%.</p>
+    <p>📈 O valor por família quase triplicou em termos reais depois de 2022, e o BPC não para de crescer: +${nf((bpc.beneficiarios[L] / bpc.beneficiarios[0] - 1) * 100, 0)}% desde 2019.</p>`;
+  document.getElementById("p5-kpis").innerHTML =
+    kpi("🧡", "Famílias no Bolsa Família", nf(bf.beneficiarios[L] / 1e6, 1) + " mi", `${brl(bf.valor[L] / 1e9, 1)} bi no mês`) +
+    kpi("💙", "Pessoas no BPC", nf(bpc.beneficiarios[L] / 1e6, 1) + " mi", `${brl(bpc.valor[L] / 1e9, 1)} bi no mês`) +
+    kpi("👨‍👩‍👧", "Famílias no BF a cada 100 habitantes", nf(r.familias_bf_por_100, 1), "Brasil") +
+    kpi("🥧", "Peso na renda das famílias", pct(r.pct_beneficio_na_renda), "Bolsa Família + BPC") +
+    kpi("💵", "Média por família (BF)", brl(bf.media_real[L]), `dez/2019: ${brl(bf.media_real[0])} (em reais de hoje)`);
+
+  const x = bf.mes.map(mt);
+  plot("g-p5-benef", [
+    {x, y: bf.beneficiarios, name: "🧡 Bolsa Família (famílias)", type: "bar", marker: {color: COR.laranja, cornerradius: 4}, hovertemplate: "%{y:,.0f}"},
+    {x, y: bpc.beneficiarios, name: "💙 BPC (pessoas)", type: "bar", marker: {color: COR.azul, cornerradius: 4}, hovertemplate: "%{y:,.0f}"},
+  ], {barmode: "group", yaxis: {tickformat: ".2s"}});
+  plot("g-p5-media", [
+    {x: x.map((v, i) => ["202112", "202212"].includes(bf.mes[i]) ? v + " ¹" : v), y: bf.media_real, name: "🧡 Bolsa Família", mode: "lines+markers", line: {color: COR.laranja, width: 2.5}, marker: {size: 7}, hovertemplate: "R$ %{y:,.0f}"},
+    {x: x.map((v, i) => ["202112", "202212"].includes(bf.mes[i]) ? v + " ¹" : v), y: bpc.media_real, name: "💙 BPC", mode: "lines+markers", line: {color: COR.azul, width: 2.5}, marker: {size: 7}, hovertemplate: "R$ %{y:,.0f}"},
+  ], {yaxis: {tickprefix: "R$ ", tickformat: ",.0f", rangemode: "tozero"}});
+
+  // cidades
+  const col = Object.fromEntries(d.tabela.colunas.map((c, i) => [c, i]));
+  P5 = {d, col, porNome: {}};
+  d.tabela.linhas.forEach(l => P5.porNome[`${l[col.municipio]} - ${l[col.uf]}`] = l);
+  document.getElementById("p5-lista").innerHTML = d.tabela.linhas.map(l => `<option value="${l[col.municipio]} - ${l[col.uf]}">`).join("");
+  const busca = document.getElementById("p5-busca");
+  busca.oninput = busca.onchange = () => { const l = P5.porNome[busca.value]; if (l) cidade5(l); };
+  let salva = null; try { salva = localStorage.getItem("p4-cidade"); } catch (e) {}
+  const ini = P5.porNome[salva] || P5.porNome["Iturama - MG"];
+  busca.value = `${ini[col.municipio]} - ${ini[col.uf]}`; cidade5(ini);
+
+  // estados
+  const e = d.estados;
+  const ord = e.uf.map((_, i) => i).sort((i, j) => e.pct_beneficio_na_renda[i] - e.pct_beneficio_na_renda[j]);
+  plot("g-p5-uf", [{y: ord.map(i => e.uf[i]), x: ord.map(i => e.pct_beneficio_na_renda[i]), type: "bar", orientation: "h",
+    marker: {color: ord.map(i => e.uf[i] === "MG" ? COR.laranja : COR.azul), cornerradius: 4}, customdata: ord.map(i => e.familias_bf_por_100[i]),
+    text: ord.map(i => pct(e.pct_beneficio_na_renda[i])), textposition: "outside", cliponaxis: false, textfont: {size: 10},
+    hovertemplate: "<b>%{y}</b><br>%{x:.1f}% da renda das famílias<br>%{customdata:.1f} famílias no BF por 100 hab.<extra></extra>"}],
+    {margin: {l: 40, r: 40, t: 10, b: 30}, xaxis: {ticksuffix: "%"}, hovermode: "closest", showlegend: false});
+
+  // top
+  const top = d.tabela.linhas.filter(l => l[col.populacao_2022] >= 10000 && l[col.pct_beneficio_na_renda] != null)
+    .sort((a, b) => b[col.pct_beneficio_na_renda] - a[col.pct_beneficio_na_renda]).slice(0, 12);
+  document.getElementById("p5-top").innerHTML = `<tr><th>Cidade</th><th class="n">Renda/pessoa</th><th class="n">% na renda</th></tr>` +
+    top.map(l => `<tr><td><b>${l[col.municipio]}</b> <span style="color:var(--ink3)">${l[col.uf]}</span></td><td class="n">${brl(l[col.renda_pc_media_2022])}</td><td class="n">${pct(l[col.pct_beneficio_na_renda])}</td></tr>`).join("");
+
+  // prova real
+  const anoP = d.pnad.ano[d.pnad.ano.length - 1], iDez = bf.mes.indexOf(anoP + "12");
+  const portal = iDez >= 0 ? bf.beneficiarios[iDez] : null, pn = d.pnad.bf[d.pnad.bf.length - 1];
+  document.getElementById("p5-prova").innerHTML = `<h3>🔍 Prova real: o governo paga para quantas famílias?</h3><ul>
+    ${portal ? `<li><b>Portal da Transparência (dez/${anoP}):</b> ${nf(portal)} famílias pagas. O informe oficial do MDS do mesmo mês fala em cerca de 18,70 milhões. <b>Bate.</b></li>
+    <li><b>PNAD do IBGE (${anoP}):</b> ${nf(pn)} domicílios com Bolsa Família. A diferença (${nf(portal / pn, 2)} famílias por casa) é esperada: uma casa pode ter mais de uma família no Cadastro Único (filho adulto morando com os pais, por exemplo), e as pessoas costumam declarar menos benefício em pesquisa.</li>` : ""}
+    <li>Para cruzar os dados, foi preciso casar o código de cidade do Portal (SIAFI) com o do IBGE. Um casamento automático errado jogou os benefícios de Açu (RN) em Macau. Corrigi à mão e coloquei uma trava para não repetir.</li></ul>`;
+}
+
+function cidade5(l) {
+  const {d, col} = P5;
+  const g = k => l[col[k]];
+  try { localStorage.setItem("p4-cidade", `${g("municipio")} - ${g("uf")}`); } catch (e) {}
+  const mesmoUF = d.tabela.linhas.filter(x => x[col.uf] === g("uf"));
+  const rank = 1 + mesmoUF.filter(x => x[col.pct_beneficio_na_renda] > g("pct_beneficio_na_renda")).length;
+  const br = d.resumo.pct_beneficio_na_renda;
+  document.getElementById("p5-cidade").innerHTML = `
+    <h2 style="margin-top:20px">📍 ${g("municipio")} <span style="color:var(--ink3);font-weight:600">· ${g("uf")}</span></h2>
+    <div class="grade g4">
+      ${kpi("🧡", "Famílias no Bolsa Família", nf(g("beneficiarios_bf")), `${nf(g("familias_bf_por_100_hab"), 1)} a cada 100 habitantes`)}
+      ${kpi("💙", "Pessoas no BPC", nf(g("beneficiarios_bpc")), "idosos e pessoas com deficiência")}
+      ${kpi("💸", "Entra na cidade por mês", brl(g("valor_mensal_total")), `${brl(g("valor_mensal_total") * 12 / 1e6, 1)} milhões por ano`)}
+      ${kpi("🥧", "Peso na renda das famílias", pct(g("pct_beneficio_na_renda")), `Brasil: ${pct(br)} · ${rank}º de ${mesmoUF.length} em ${g("uf")}`)}
+    </div>
+    <div class="card"><h3>🧡 Famílias no Bolsa Família ao longo do tempo</h3><div class="graf" id="g-p5-cid" style="height:280px"></div></div>`;
+  const ms = d.tabela.meses.map(m => `${MESES[+m.slice(4) - 1]}/${m.slice(2, 4)}`);
+  plot("g-p5-cid", [{x: ms, y: g("serie_bf"), type: "bar", marker: {color: COR.laranja, cornerradius: 4}, hovertemplate: "%{x}: <b>%{y:,.0f}</b> famílias<extra></extra>"}],
+    {hovermode: "closest", showlegend: false});
+}
+
+/* ===================== PASSO 6 ===================== */
+async function passo6() {
+  const d = await dados("passo6");
+  const s = d.serie, L = s.ano.length - 1;
+  const i13 = s.ano.indexOf(2013), i18 = s.ano.indexOf(2018);
+  document.getElementById("p6-resposta").innerHTML = `
+    <div class="rot">Resposta curta</div>
+    <p>📉 <b>A fome caiu para o menor nível já medido:</b> ${pct(s.grave[L])} dos brasileiros em ${s.ano[L]} (cerca de ${nf(s.pessoas_grave_mi[L], 1)} milhões de pessoas). Em ${s.ano[0]} eram ${pct(s.grave[0])}.</p>
+    <p>🎢 <b>Mas o caminho foi de montanha-russa:</b> a fome caiu até 2013 (${pct(s.grave[i13])}), voltou a subir até 2018, disparou na pandemia segundo a Rede PENSSAN (15,5% em 2022) e despencou de novo em 2023-24.</p>
+    <p>🍟 <b>A qualidade piorou:</b> ultraprocessados foram de 12,6% para 18,4% das calorias compradas para casa.</p>`;
+  document.getElementById("p6-kpis").innerHTML =
+    kpi("🔴", `Fome (grave) em ${s.ano[L]}`, pct(s.grave[L]), `≈ ${nf(s.pessoas_grave_mi[L], 1)} milhões de pessoas`) +
+    kpi("🟠", "Algum nível de insegurança", pct(s.total[L]), `2018: ${pct(s.total[i18])}`) +
+    kpi("📉", "Fome em 2004", pct(s.grave[0]), `≈ ${nf(s.pessoas_grave_mi[0], 1)} milhões`) +
+    kpi("🍟", "Ultraprocessados (2017-18)", "18,4%", "das calorias compradas para casa");
+
+  const cats = [...s.ano.map(String)];
+  const pos = ["2004", "2009", "2013", "2018", "2020", "2022", "2023", "2024"];
+  const ib = (arr) => pos.map(a => { const i = cats.indexOf(a); return i >= 0 ? arr[i] : null; });
+  const pe = pos.map(a => { const i = d.penssan.ano.indexOf(+a); return i >= 0 ? d.penssan.grave[i] : null; });
+  plot("g-p6-serie", [
+    {x: pos, y: ib(s.leve), name: "🟡 Leve", type: "bar", marker: {color: "#fcd34d"}, hovertemplate: "%{y:.1f}%"},
+    {x: pos, y: ib(s.moderada), name: "🟠 Moderada", type: "bar", marker: {color: COR.laranja}, hovertemplate: "%{y:.1f}%"},
+    {x: pos, y: ib(s.grave), name: "🔴 Grave (fome)", type: "bar", marker: {color: COR.vermelho}, hovertemplate: "%{y:.1f}%",
+     text: ib(s.grave).map(v => v == null ? "" : pct(v)), textposition: "inside", textfont: {color: "#fff", size: 10}},
+    {x: pos, y: pe, name: "Fome segundo a Rede PENSSAN", type: "bar", marker: {color: "#b7bccb", pattern: {shape: "/", fgcolor: "#ffffff", bgcolor: "#b7bccb", fillmode: "overlay", size: 8, solidity: .25}}, hovertemplate: "%{y:.1f}%",
+     text: pe.map(v => v == null ? "" : pct(v)), textposition: "outside", textfont: {size: 10}},
+  ], {barmode: "stack", xaxis: {type: "category"}, yaxis: {ticksuffix: "%", range: [0, 48]}});
+
+  plot("g-p6-cor", [{x: d.cor.grupo, y: d.cor.grave, type: "bar", marker: {color: d.cor.grupo.map(g => g === "Total" ? COR.cinza : COR.vermelho), cornerradius: 4},
+    text: d.cor.grave.map(v => pct(v)), textposition: "outside", cliponaxis: false, hovertemplate: "%{x}: <b>%{y:.1f}%</b> dos domicílios com fome<extra></extra>"}],
+    {yaxis: {ticksuffix: "%", rangemode: "tozero"}, hovermode: "closest", showlegend: false});
+  plot("g-p6-renda", [
+    {x: d.renda.faixa, y: d.renda.inseg, name: "Qualquer nível", type: "bar", marker: {color: "#fcd34d", cornerradius: 4}, hovertemplate: "%{y:.1f}%"},
+    {x: d.renda.faixa, y: d.renda.mod_grave, name: "Moderada ou grave", type: "bar", marker: {color: COR.vermelho, cornerradius: 4}, hovertemplate: "%{y:.1f}%"},
+  ], {barmode: "group", yaxis: {ticksuffix: "%"}});
+
+  const pf = d.pof;
+  const ord = pf.alimento.map((_, i) => i).sort((i, j) => pf.var[i] - pf.var[j]);
+  plot("g-p6-pof", [{y: ord.map(i => pf.alimento[i]), x: ord.map(i => pf.var[i]), type: "bar", orientation: "h",
+    marker: {color: ord.map(i => pf.var[i] >= 0 ? COR.verde : COR.vermelho), cornerradius: 4},
+    customdata: ord.map(i => [pf.a2002[i], pf.a2008[i], pf.a2018[i]]),
+    text: ord.map(i => (pf.var[i] >= 0 ? "+" : "") + pf.var[i] + "%"), textposition: "outside", cliponaxis: false,
+    hovertemplate: "<b>%{y}</b><br>2002-03: %{customdata[0]:.1f} kg<br>2008-09: %{customdata[1]:.1f} kg<br>2017-18: %{customdata[2]:.1f} kg<extra></extra>"}],
+    {margin: {l: 140, r: 40, t: 10, b: 30}, xaxis: {ticksuffix: "%", zeroline: true, zerolinecolor: "#8a90a2"}, hovermode: "closest", showlegend: false});
+
+  const u = d.ultraprocessados;
+  plot("g-p6-ultra", [
+    {x: u.periodo, y: u.in_natura, name: "🥦 In natura / minimamente processados", mode: "lines+markers+text", text: u.in_natura.map(v => pct(v)), textposition: "top center", line: {color: COR.verde, width: 2.5}, marker: {size: 8}, hovertemplate: "%{y:.1f}%"},
+    {x: u.periodo, y: u.ultra, name: "🍟 Ultraprocessados", mode: "lines+markers+text", text: u.ultra.map(v => pct(v)), textposition: "top center", line: {color: COR.vermelho, width: 2.5}, marker: {size: 8}, hovertemplate: "%{y:.1f}%"},
+  ], {yaxis: {ticksuffix: "%", range: [0, 65]}, xaxis: {type: "category"}});
+  document.getElementById("p6-pns").innerHTML = `📊 Na Pesquisa Nacional de Saúde de 2019, <b>${pct(d.pns_ultra_5mais)} dos adultos</b> tinham comido 5 ou mais tipos de ultraprocessados no dia anterior.`;
+
+  const e = d.estados;
+  const o2 = e.uf.map((_, i) => i).sort((i, j) => e.mod_grave[i] - e.mod_grave[j]);
+  plot("g-p6-uf", [
+    {y: o2.map(i => e.uf[i]), x: o2.map(i => e.grave[i]), name: "🔴 Grave", type: "bar", orientation: "h", marker: {color: COR.vermelho}, hovertemplate: "%{x:.1f}%"},
+    {y: o2.map(i => e.uf[i]), x: o2.map(i => e.moderada[i]), name: "🟠 Moderada", type: "bar", orientation: "h", marker: {color: COR.laranja}, hovertemplate: "%{x:.1f}%",
+     text: o2.map(i => pct(e.mod_grave[i])), textposition: "outside", cliponaxis: false, textfont: {size: 10}},
+  ], {barmode: "stack", margin: {l: 130, r: 40, t: 10, b: 30}, xaxis: {ticksuffix: "%"}, hovermode: "y unified"});
+
+  document.getElementById("p6-prova").innerHTML = `<h3>🔍 Prova real: e entre 2018 e 2023?</h3>
+    <p>O IBGE não mediu a fome nesse período. Quem mediu foi a <b>Rede PENSSAN</b> (pesquisadores de universidades, com a mesma escala EBIA): 9,0% com fome no fim de 2020 e <b>15,5% (33,1 milhões de pessoas)</b> entre o fim de 2021 e o começo de 2022.</p>
+    <p>São pesquisas diferentes (amostra e época diferentes, auge da pandemia), então não dá para emendar uma na outra numa linha só. Mas <b>as duas contam a mesma história</b>: a fome subiu depois de 2013, disparou na pandemia e voltou a cair em 2023-24.</p>`;
+}
+
+/* ===================== PASSO 7 ===================== */
+async function passo7() {
+  const [d, d3, d6] = await Promise.all([dados("passo7"), dados("passo3"), dados("passo6")]);
+  const lin = d.linhas, s = d.serie, ano = lin.ano;
+  const iA = s.ano.indexOf(ano), bm = d.bm;
+  const anoBM = bm.ano.filter((a, i) => bm.bm_830_bancomundial[i] != null).slice(-1)[0], iB = bm.ano.indexOf(anoBM);
+  const L6 = d6.serie.ano.length - 1, POP = d6.serie.pessoas_grave_mi[L6] / d6.serie.grave[L6] * 100 * 1e6;
+  const val = {...Object.fromEntries(Object.entries(lin.linhas).map(([k, v]) => [k, v.valor])), ue_60: lin.ue_60_valor};
+  const nome = {...Object.fromEntries(Object.entries(lin.linhas).map(([k, v]) => [k, v.nome])), ue_60: "União Europeia: 60% da mediana do país"};
+  const EMO = {bf: "🇧🇷", sm_14: "🇧🇷", sm_12: "🇧🇷", bm_300: "🌍", bm_420: "🌍", bm_830: "🌍", ue_60: "🇪🇺", eua_comida: "🇺🇸", eua_oficial: "🇺🇸"};
+  document.getElementById("p7-resposta").innerHTML = `
+    <div class="rot">Resposta curta</div>
+    <p>📏 <b>Depende da régua:</b> em ${ano}, de <b>${pct(s.bf[iA])}</b> (linha do Bolsa Família) a <b>${pct(s.eua_oficial[iA])}</b> (régua dos EUA) dos brasileiros são pobres.</p>
+    <p>🌍 <b>Número oficial do Banco Mundial (${anoBM}):</b> ${pct(bm.bm_830_bancomundial[iB])} abaixo de US$ 8,30 por dia, a linha para países como o Brasil, e ${pct(bm.bm_300_bancomundial[iB])} na extrema pobreza (US$ 3,00/dia).</p>
+    <p>📉 <b>Em todas as réguas de valor fixo, a pobreza de ${ano} é a menor desde 2012.</b> Na régua europeia, que é relativa, quase não muda.</p>`;
+  document.getElementById("p7-kpis").innerHTML =
+    kpi("🌍", `Banco Mundial US$ 8,30/dia (${anoBM})`, pct(bm.bm_830_bancomundial[iB]), `oficial · 2012: ${pct(bm.bm_830_bancomundial[0])}`) +
+    kpi("🆘", `Extrema pobreza US$ 3,00 (${anoBM})`, pct(bm.bm_300_bancomundial[iB]), `oficial · 2012: ${pct(bm.bm_300_bancomundial[0])}`) +
+    kpi("🇪🇺", "Régua europeia", pct(s.ue_60[iA]), `linha: ${brl(val.ue_60)} por pessoa`) +
+    kpi("🇺🇸", "Régua dos EUA", pct(s.eua_oficial[iA]), `linha: ${brl(val.eua_oficial)} por pessoa`);
+
+  const ks = Object.keys(val).sort((a, b) => val[a] - val[b]);
+  document.getElementById("p7-sub-reguas").textContent = `% dos brasileiros abaixo de cada linha (${ano}, renda por pessoa do IBGE). Passe o dedo para ver quantas pessoas são.`;
+  const CURTO = {bf: "Linha do Bolsa Família", bm_300: "Banco Mundial US$ 3,00/dia", sm_14: "¼ salário mínimo", bm_420: "Banco Mundial US$ 4,20/dia",
+    sm_12: "½ salário mínimo", bm_830: "Banco Mundial US$ 8,30/dia", ue_60: "UE: 60% da mediana", eua_comida: "EUA: comida × 3", eua_oficial: "EUA: linha oficial"};
+  plot("g-p7-reguas", [{y: ks.map(k => `${EMO[k]} ${CURTO[k]}`), x: ks.map(k => s[k][iA]), type: "bar", orientation: "h",
+    marker: {color: ks.map(k => EMO[k] === "🌍" ? COR.vermelho : EMO[k] === "🇪🇺" ? COR.azul : EMO[k] === "🇺🇸" ? COR.violeta : COR.verde), cornerradius: 4},
+    customdata: ks.map(k => [val[k], s[k][iA] / 100 * POP / 1e6]),
+    text: ks.map(k => window.innerWidth < 600 ? pct(s[k][iA], 0) : `${pct(s[k][iA])} · ${brl(val[k])}/mês`), textposition: "outside", cliponaxis: false, textfont: {size: 10},
+    hovertemplate: "<b>%{y}</b><br>Linha: R$ %{customdata[0]:,.0f} por pessoa/mês<br>%{x:.1f}% ≈ %{customdata[1]:.0f} milhões de pessoas<extra></extra>"}],
+    {margin: {l: window.innerWidth < 600 ? 150 : 190, r: 30, t: 10, b: 30}, yaxis: {tickfont: {size: window.innerWidth < 600 ? 9.5 : 12}}, xaxis: {ticksuffix: "%", range: [0, window.innerWidth < 600 ? 80 : 100]}, hovermode: "closest", showlegend: false});
+
+  // slider
+  const sel = document.getElementById("p7-local");
+  const locais = Object.keys(d3.limites).sort((x, y) => x === "Brasil" ? -1 : y === "Brasil" ? 1 : x.localeCompare(y));
+  sel.innerHTML = locais.map(l => `<option ${l === "Brasil" ? "selected" : ""}>${l}</option>`).join("");
+  const abaixo = (lim, v) => { const ps = [0, ...lim.p], vs = [0, ...lim.v]; for (let i = 1; i < vs.length; i++) if (v <= vs[i]) return ps[i - 1] + (v - vs[i - 1]) / (vs[i] - vs[i - 1]) * (ps[i] - ps[i - 1]); return 99.5; };
+  const atual = () => {
+    const v = +document.getElementById("p7-slider").value, lim = d3.limites[sel.value], p = abaixo(lim, v);
+    const perto = ks.reduce((a, k) => Math.abs(val[k] - v) < Math.abs(val[a] - v) ? k : a, ks[0]);
+    document.getElementById("p7-res").innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:baseline">
+        <div><div style="color:var(--ink2);font-size:.85rem">Sua linha</div><div style="font-size:2rem;font-weight:900">${brl(v)}<span style="font-size:.9rem;color:var(--ink2);font-weight:600"> por pessoa/mês</span></div></div>
+        <div><div style="color:var(--ink2);font-size:.85rem">Abaixo dela (${sel.value})</div><div style="font-size:2rem;font-weight:900;color:var(--violeta)">${pct(p, 0)}</div></div>
+        ${sel.value === "Brasil" ? `<div><div style="color:var(--ink2);font-size:.85rem">Pessoas</div><div style="font-size:2rem;font-weight:900">≈ ${nf(p / 100 * POP / 1e6, 0)} mi</div></div>` : ""}
+      </div>
+      <div class="leitura">📌 A linha mais parecida com a sua é <b>${EMO[perto]} ${nome[perto]}</b> (${brl(val[perto])}). Para uma família de 4 pessoas, a sua linha equivale a <b>${brl(v * 4)}</b> por mês de renda da casa.</div>`;
+  };
+  document.getElementById("p7-slider").oninput = atual; sel.onchange = atual; atual();
+
+  // como cada um mede
+  document.getElementById("p7-como").innerHTML = [
+    ["🌍", "Banco Mundial", `Linhas fixas em dólar de <b>paridade de poder de compra</b> (o "dólar internacional", que já desconta o custo de vida de cada país). US$ 3,00/dia é a extrema pobreza do mundo. US$ 4,20 e US$ 8,30 valem para países de renda média, como o Brasil. Em reais de ${ano}: ${brl(val.bm_300)}, ${brl(val.bm_420)} e ${brl(val.bm_830)} por pessoa/mês.`],
+    ["🇪🇺", "União Europeia", `Pobreza <b>relativa</b>: é pobre quem tem menos de <b>60% da renda mediana</b> do próprio país. Mede desigualdade, não fome. Se todo mundo dobrar de renda, a pobreza relativa não muda. No Brasil de ${ano}, a linha dá ${brl(val.ue_60)} por pessoa.`],
+    ["🇺🇸", "Estados Unidos", `Criada em 1963 pela economista Mollie Orshansky: <b>custo de uma dieta mínima × 3</b>, porque as famílias gastavam um terço da renda com comida. Hoje (2026) é US$ ${nf(lin.eua_familia_4)} por ano para uma família de 4. Pelo poder de compra, dá ${brl(val.eua_oficial)} por pessoa/mês. Com a cesta do DIEESE na mesma lógica, ${brl(val.eua_comida)}.`],
+    ["🇧🇷", "Brasil", `<b>Não tem linha oficial de pobreza.</b> Cada programa usa a sua: o Bolsa Família atende quem tem até <b>R$ 218</b> por pessoa, e o CadÚnico considera baixa renda até <b>½ salário mínimo</b> (${brl(val.sm_12)}). O BPC usa ¼ de salário mínimo (${brl(val.sm_14)}).`],
+  ].map(([e, t, x]) => `<div class="card"><h3>${e} ${t}</h3><p style="margin:4px 0 0;color:#2b3042;font-size:.93rem">${x}</p></div>`).join("");
+
+  // série
+  plot("g-p7-serie", [
+    ...[["bm_830", "🌍 US$ 8,30/dia", COR.vermelho], ["ue_60", "🇪🇺 UE 60% da mediana", COR.azul], ["sm_12", "🇧🇷 ½ salário mínimo", COR.verde], ["bm_300", "🌍 US$ 3,00/dia", "#9b1c1c"], ["bf", "🇧🇷 Linha do Bolsa Família", COR.aqua]]
+      .map(([k, n, c]) => ({x: s.ano, y: s[k], name: n, mode: "lines+markers", line: {color: c, width: 2.3}, marker: {size: 5}, hovertemplate: "%{y:.1f}%"})),
+    {x: bm.ano, y: bm.bm_830_bancomundial, name: "✕ oficial Banco Mundial", mode: "markers", marker: {symbol: "x", size: 8, color: "#1a1d29"}, hovertemplate: "%{y:.1f}%"},
+    {x: bm.ano, y: bm.bm_300_bancomundial, name: "✕ oficial (US$ 3,00)", mode: "markers", marker: {symbol: "x", size: 8, color: "#1a1d29"}, hovertemplate: "%{y:.1f}%", showlegend: false},
+  ], {yaxis: {ticksuffix: "%", rangemode: "tozero"}, legend: {y: -0.22}});
+
+  // estados
+  const e = d.estados;
+  const o = e.uf.map((_, i) => i).sort((i, j) => e.bm_830[i] - e.bm_830[j]);
+  plot("g-p7-uf", [{y: o.map(i => e.uf[i]), x: o.map(i => e.bm_830[i]), type: "bar", orientation: "h",
+    marker: {color: o.map(i => e.uf[i] === "Minas Gerais" ? COR.laranja : COR.vermelho), cornerradius: 4},
+    customdata: o.map(i => [e.bm_300[i], e.ue_60[i]]), text: o.map(i => pct(e.bm_830[i])), textposition: "outside", cliponaxis: false, textfont: {size: 10},
+    hovertemplate: "<b>%{y}</b><br>Abaixo de US$ 8,30: %{x:.1f}%<br>Abaixo de US$ 3,00: %{customdata[0]:.1f}%<br>Régua europeia: %{customdata[1]:.1f}%<extra></extra>"}],
+    {margin: {l: 130, r: 40, t: 10, b: 30}, xaxis: {ticksuffix: "%"}, hovermode: "closest", showlegend: false});
+
+  // prova real
+  const linhasT = bm.ano.map((a, i) => bm.bm_830_bancomundial[i] == null ? "" :
+    `<tr><td>${a}</td><td class="n">${pct(bm.bm_830[i])}</td><td class="n">${pct(bm.bm_830_bancomundial[i])}</td><td class="n">${nf(bm.razao_medianas[i], 2)}</td></tr>`).join("");
+  const rz = bm.razao_medianas.filter(v => v != null);
+  document.getElementById("p7-prova").innerHTML = `<h3>🔍 Prova real: a nossa conta bate com a do Banco Mundial?</h3>
+    <p><b>Não bate exatamente, e o motivo ensina muito.</b> O Banco Mundial usa os mesmos dados da PNAD, mas mede a renda de um jeito mais amplo (entre outros ajustes, soma um aluguel estimado para quem mora em casa própria). A mediana dele fica <b>${nf((Math.min(...rz) - 1) * 100, 0)}% a ${nf((Math.max(...rz) - 1) * 100, 0)}% maior</b> que a do IBGE. Com renda maior, menos gente fica abaixo da linha.</p>
+    <div class="rolar"><table class="tabela" style="max-width:520px;background:#fff;border-radius:10px"><tr><th>Ano</th><th class="n">US$ 8,30: renda IBGE</th><th class="n">Banco Mundial</th><th class="n">Mediana BM ÷ IBGE</th></tr>${linhasT}</table></div>
+    <p style="margin-top:10px">📌 <b>Lição:</b> o número de pobres muda vários pontos só de mudar a definição de renda, sem ninguém ganhar ou perder um real. Todo número de pobreza tem que vir com a régua e a definição junto. Se não vier, desconfie.</p>`;
+}
+
 /* ===================== rotas ===================== */
 const FEITO = {};
-const RENDER = {inicio, passo2, passo3, passo4};
+const RENDER = {inicio, passo2, passo3, passo4, passo5, passo6, passo7};
 function rota() {
   const id = (location.hash || "#inicio").slice(1);
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + id));
