@@ -1,6 +1,6 @@
 # Sonda das fontes
 
-Rodado em 2026-12-09 13:55 UTC
+Rodado em 2026-12-09 17:24 UTC
 
 | Fonte | Resultado | Detalhe |
 |---|---|---|
