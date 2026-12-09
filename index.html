@@ -239,6 +239,131 @@ footer{color:var(--ink3);font-size:.82rem;text-align:center;padding:30px 0 40px}
   </div>
 </section>
 
+
+<!-- ===================== PASSO 3 ===================== -->
+<section class="pagina" id="pg-passo3">
+  <h1>💰 A renda real do brasileiro está subindo?</h1>
+  <p class="sub">Renda de toda a casa (trabalho, aposentadoria, aluguel, benefícios) dividida pelos moradores, já descontada a inflação. Fonte: PNAD Contínua do IBGE, que entrevista cerca de 200 mil casas por ano.</p>
+  <div class="resposta" id="p3-resposta"><div class="carregando">carregando…</div></div>
+  <div class="grade g4" id="p3-kpis"></div>
+
+  <div class="card">
+    <h3>📈 Renda por pessoa: média × mediana</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 0" id="p3-sub-renda"></p>
+    <div class="graf" id="g-p3-renda"></div>
+    <div class="leitura" id="p3-leitura-renda"></div>
+  </div>
+
+  <details class="caixa aprenda" open>
+    <summary>📚 Aprenda: por que a mediana é mais honesta que a média?</summary>
+    <p>Imagine um bar com 10 pessoas ganhando R$ 2.000 cada. A <b>média</b> é R$ 2.000. Aí entra um jogador de futebol que ganha R$ 2 milhões por mês. A média pula para mais de <b>R$ 180 mil</b>, e ninguém ali ficou mais rico.</p>
+    <p>A <b>mediana</b> é o valor de quem está bem no meio da fila: metade ganha menos, metade ganha mais. No bar, continua <b>R$ 2.000</b>. Por isso, para saber como vive o "brasileiro comum", a mediana é a régua certa. Quando alguém só mostra a média, desconfie.</p>
+  </details>
+
+  <div class="card" style="background:linear-gradient(135deg,#fff,#f7f3ff)">
+    <h3>🧮 Em qual faixa a sua casa está?</h3>
+    <p class="sub" style="font-size:.9rem;margin:4px 0 8px">Some tudo o que entra na casa por mês (salários, bicos, aposentadoria, benefícios) e diga quantas pessoas moram nela. Nada é enviado para lugar nenhum: a conta é feita no seu próprio celular.</p>
+    <div class="calc">
+      <span>💵 Renda da casa R$</span><input id="fx-renda" type="number" value="3000" min="0" step="100">
+      <span>👨‍👩‍👧 pessoas</span><input id="fx-pessoas" type="number" value="3" min="1" step="1" style="width:70px">
+      <select id="fx-local"></select>
+    </div>
+    <div id="fx-res" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <h3>🪜 Quem ganhou mais: variação da renda real por faixa</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 0" id="p3-sub-faixas"></p>
+    <div class="graf alto" id="g-p3-faixas" style="height:480px"></div>
+  </div>
+
+  <h2>🏛️ Por governo</h2>
+  <div class="card rolar"><table class="tabela" id="p3-gov"></table></div>
+  <div class="caixa cuidado">
+    <h3>⚠️ Pandemia e benefícios</h3>
+    <p>A PNAD conta benefício como renda. Em 2020-21 o <b>Auxílio Emergencial</b> mexeu muito na renda dos mais pobres. O aumento do Bolsa Família para R$ 600, desde agosto de 2022, também. Quando a renda dos 5% mais pobres pula, boa parte vem daí.</p>
+  </div>
+
+  <div class="grade g2">
+    <div class="card">
+      <h3>🎨 Renda do trabalho por cor ou raça</h3>
+      <div class="graf" id="g-p3-cor"></div>
+      <div class="leitura" id="p3-leitura-cor"></div>
+    </div>
+    <div class="card">
+      <h3>🎓 Renda do trabalho por escolaridade</h3>
+      <div class="graf" id="g-p3-ins"></div>
+      <div class="leitura" id="p3-leitura-ins"></div>
+    </div>
+  </div>
+
+  <div class="grade g2">
+    <div class="card">
+      <h3>⚖️ Desigualdade (índice de Gini)</h3>
+      <div class="graf" id="g-p3-gini"></div>
+      <div class="leitura">👉 O Gini vai de <b>0</b> (todo mundo ganha igual) a <b>1</b> (uma pessoa tem tudo). O Brasil está entre os países mais desiguais do mundo. Para comparar, a Noruega fica perto de 0,25.</div>
+    </div>
+    <div class="card">
+      <h3>🗺️ Renda mediana por estado</h3>
+      <div class="graf alto" id="g-p3-uf" style="height:560px"></div>
+    </div>
+  </div>
+
+  <div class="caixa prova" id="p3-prova"></div>
+  <div class="caixa" style="background:#f3f4f8;border-color:#c9cedb">
+    <h3>📦 Fontes</h3>
+    <p>IBGE, PNAD Contínua anual: tabelas 7533, 7526, 7438, 7435, 7441, 7443, 7444, 7457. <a href="https://github.com/jmarcelogomesparreira-ship-it/prova-real/blob/main/relatorios/passo3.md" target="_blank">Relatório completo e código →</a></p>
+  </div>
+</section>
+
+<!-- ===================== PASSO 4 ===================== -->
+<section class="pagina" id="pg-passo4">
+  <h1>🏙️ Quanto cada cidade movimenta, e quanto fica no bolso?</h1>
+  <p class="sub">PIB (a riqueza que a cidade produz) × renda das famílias que moram nela, para os 5.570 municípios do Brasil.</p>
+  <div class="resposta" id="p4-resposta"><div class="carregando">carregando…</div></div>
+
+  <div class="card" style="background:linear-gradient(135deg,#fff,#eef5ff)">
+    <h3>🔎 Escolha uma cidade</h3>
+    <div class="calc">
+      <input id="p4-busca" list="p4-lista" placeholder="Digite o nome da cidade…" style="width:min(380px,100%)" autocomplete="off">
+      <datalist id="p4-lista"></datalist>
+    </div>
+  </div>
+
+  <div id="p4-cidade"></div>
+
+  <details class="caixa aprenda" open>
+    <summary>📚 Aprenda: PIB não é dinheiro no bolso</summary>
+    <p><b>PIB</b> é o valor de tudo o que é produzido na cidade num ano. Quando uma usina, uma mineradora ou uma hidrelétrica fica num município, toda a produção dela entra no PIB dali, mesmo que o lucro vá para a sede da empresa, os impostos vão para Brasília e as máquinas sejam compradas em São Paulo.</p>
+    <p>Por isso uma cidade pode ter PIB por habitante altíssimo e moradores com renda comum. O indicador <b>"renda ÷ PIB"</b> mostra quanto da riqueza produzida vira renda de quem mora lá. No Brasil todo, fica perto de 40%.</p>
+  </details>
+
+  <div class="card">
+    <h3>🌌 Todas as cidades: PIB × renda que chega nas casas</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 0">Cada ponto é um município (2022). Quanto mais para a direita, maior o PIB. Quanto mais para cima, maior a renda das famílias. A cidade escolhida aparece em laranja.</p>
+    <div class="graf" id="g-p4-disp" style="height:420px"></div>
+  </div>
+
+  <div class="card rolar">
+    <h3>⛽ Onde o PIB menos vira renda (cidades com 10 mil habitantes ou mais)</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 8px">Petróleo, mineração, hidrelétrica e grande indústria: produzem muito, mas o dinheiro não fica nas casas.</p>
+    <table class="tabela" id="p4-menor"></table>
+  </div>
+
+  <div class="caixa cuidado">
+    <h3>⚠️ Cuidados</h3>
+    <ul>
+      <li>"Renda ÷ PIB" é aproximado: o Censo pergunta a renda de um mês típico (sem 13º) e o PIB é anual. Serve para comparar cidades entre si.</li>
+      <li>A renda é do Censo 2022. A divisão do PIB por setor vai até 2021, e o emprego formal por cidade até 2021.</li>
+      <li>Emprego formal = assalariados de empresas com CNPJ na cidade. Não conta informal nem MEI sem funcionário.</li>
+    </ul>
+  </div>
+  <div class="caixa" style="background:#f3f4f8;border-color:#c9cedb">
+    <h3>📦 Fontes</h3>
+    <p>IBGE: PIB dos Municípios (tabela 5938), Censos 2010 (3578) e 2022 (10295, 10296, 9605), Estimativas de População (6579), Cadastro Central de Empresas (1685). <a href="https://github.com/jmarcelogomesparreira-ship-it/prova-real/blob/main/relatorios/passo4.md" target="_blank">Relatório completo e código →</a></p>
+  </div>
+</section>
+
 <!-- ===================== PASSOS EM CONSTRUÇÃO ===================== -->
 <section class="pagina" id="pg-breve">
   <h1 id="breve-tit"></h1>
@@ -265,7 +390,7 @@ async function dados(nome) {
 const BASE = {
   font: {family: "system-ui,-apple-system,Segoe UI,Roboto,sans-serif", size: 12, color: "#1a1d29"},
   paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-  margin: {l: 52, r: 14, t: 26, b: 40}, separators: ",.",
+  margin: {l: 68, r: 14, t: 26, b: 40}, separators: ",.",
   hoverlabel: {bgcolor: "#fff", bordercolor: "#e6e9f2", font: {color: "#1a1d29", size: 12}},
   xaxis: {gridcolor: "#eef0f6", zeroline: false, linecolor: "#d5d9e4", tickfont: {color: "#5b6275"}},
   yaxis: {gridcolor: "#eef0f6", zeroline: false, linecolor: "#d5d9e4", tickfont: {color: "#5b6275"}},
@@ -308,7 +433,7 @@ const PASSOS = [
   {n: 6, emo: "🍽️", q: "O povo está comendo mais e melhor?", id: "passo6", a: "Fome em 3,1% em 2024, a menor da série. Ultraprocessados em alta."},
   {n: 7, emo: "📏", q: "Quantos são pobres? Depende da régua", id: "passo7", a: "De 3,6% (linha do Bolsa Família) a 62% (régua dos EUA)."},
 ];
-const PRONTOS = new Set(["passo2"]);
+const PRONTOS = new Set(["passo2", "passo3", "passo4"]);
 async function inicio() {
   const d2 = await dados("passo2");
   const r = d2.resumo;
@@ -434,9 +559,214 @@ document.querySelectorAll("#p2-modo button").forEach(b => b.onclick = async () =
   p2modo = b.dataset.m; desenhaCestas(await dados("passo2"));
 });
 
+
+/* ===================== PASSO 3 ===================== */
+async function passo3() {
+  const d = await dados("passo3");
+  const r = d.resumo, b = d.brasil, f = d.faixas;
+  const a0 = r.anos[0], a1 = r.anos[1];
+  const v = (x, y) => (y / x - 1) * 100;
+  const p5 = f.var[0], r1 = f.var[f.var.length - 1];
+  document.getElementById("p3-resposta").innerHTML = `
+    <div class="rot">Resposta curta</div>
+    <p>📈 <b>Sim, o brasileiro do meio ficou mais rico:</b> a mediana por pessoa foi de ${brl(r.mediana_ini)} (${a0}) para ${brl(r.mediana_fim)} (${a1}), +${nf(v(r.mediana_ini, r.mediana_fim), 0)}% acima da inflação.</p>
+    <p>⏳ <b>Mas quase tudo veio no fim:</b> em 2022 a renda ainda estava abaixo de 2014. O salto foi de 2023 em diante.</p>
+    <p>⚖️ <b>Os pobres cresceram mais que os ricos:</b> 5% mais pobres +${nf(p5, 0)}%, 1% mais rico +${nf(r1, 0)}%. A desigualdade caiu, mas continua enorme.</p>`;
+  document.getElementById("p3-kpis").innerHTML =
+    kpi("🧍", `Mediana por pessoa (${a1})`, brl(r.mediana_fim), `${a0}: ${brl(r.mediana_ini)}`) +
+    kpi("📊", `Média por pessoa (${a1})`, brl(r.media_fim), `${a0}: ${brl(r.media_ini)}`) +
+    kpi("🌱", "5% mais pobres", "+" + pct(p5, 0), `${brl(f.ini[0])} → ${brl(f.fim[0])} por pessoa`) +
+    kpi("💎", "1% mais rico", "+" + pct(r1, 0), `${brl(f.ini[f.ini.length - 1])} → ${brl(f.fim[f.fim.length - 1])}`) +
+    kpi("⚖️", "Desigualdade (Gini)", nf(r.gini_fim, 3), `${a0}: ${nf(r.gini_ini, 3)} · menor é melhor`);
+
+  document.getElementById("p3-sub-renda").textContent = `Em reais de ${a1}. A faixa cinza marca a pandemia.`;
+  plot("g-p3-renda", [
+    {x: b.ano, y: b.media, name: "📊 Média", mode: "lines+markers", line: {color: COR.azul, width: 2.5}, marker: {size: 6}, hovertemplate: "R$ %{y:,.0f}"},
+    {x: b.ano, y: b.mediana, name: "🧍 Mediana (o brasileiro do meio)", mode: "lines+markers", line: {color: COR.laranja, width: 2.5}, marker: {size: 6}, hovertemplate: "R$ %{y:,.0f}"},
+  ], {yaxis: {tickprefix: "R$ ", tickformat: ",.0f", rangemode: "tozero"},
+      shapes: [{type: "rect", xref: "x", yref: "paper", x0: 2019.5, x1: 2021.5, y0: 0, y1: 1, fillcolor: "rgba(138,144,162,.12)", line: {width: 0}, layer: "below"}]});
+  const i14 = b.ano.indexOf(2014), i22 = b.ano.indexOf(2022);
+  document.getElementById("p3-leitura-renda").innerHTML =
+    `👉 A média fica bem acima da mediana porque poucos ganham muito. Repare: em 2022 a mediana (${brl(b.mediana[i22])}) ainda estava abaixo de 2014 (${brl(b.mediana[i14])}). Foram 8 anos sem ganho para o brasileiro comum.`;
+
+  // faixas
+  document.getElementById("p3-sub-faixas").textContent = `De ${f.anos[0]} a ${f.anos[1]}, descontada a inflação. Passe o dedo para ver a renda de cada faixa.`;
+  plot("g-p3-faixas", [{
+    y: f.faixa, x: f.var, type: "bar", orientation: "h",
+    marker: {color: f.var.map(x => x >= 0 ? COR.verde : COR.vermelho), cornerradius: 4},
+    customdata: f.faixa.map((_, i) => [f.ini[i], f.fim[i]]),
+    text: f.var.map(x => (x >= 0 ? "+" : "") + nf(x, 0) + "%"), textposition: "outside", cliponaxis: false, textfont: {size: 11},
+    hovertemplate: "<b>%{y}</b><br>R$ %{customdata[0]:,.0f} → R$ %{customdata[1]:,.0f} por pessoa<br>%{x:+.0f}%<extra></extra>",
+  }], {yaxis: {autorange: "reversed"}, xaxis: {ticksuffix: "%", range: [0, Math.max(...f.var) * 1.2]}, margin: {l: 100, r: 30, t: 10, b: 30}, hovermode: "closest", showlegend: false});
+
+  // governos
+  const chip = x => `<span class="chip ${x >= 0 ? "sobe" : "desce"}">${x >= 0 ? "▲" : "▼"} ${nf(Math.abs(x), 1)}%</span>`;
+  document.getElementById("p3-gov").innerHTML = `<tr><th>Período</th><th class="n">🧍 Mediana</th><th class="n">📊 Média</th><th class="n">🌱 5% mais pobres</th><th class="n">💎 1% mais rico</th><th class="n">⚖️ Gini</th></tr>` +
+    d.governos.map(g => `<tr><td><b>${g.periodo}</b></td><td class="n">${chip(g.mediana_var_pct)}</td><td class="n">${chip(g.media_var_pct)}</td><td class="n">${chip(g.pobres_5_var_pct)}</td><td class="n">${chip(g.rico_1_var_pct)}</td><td class="n">${nf(g.gini_ini, 3)} → ${nf(g.gini_fim, 3)}</td></tr>`).join("") +
+    `<tr><td colspan="6" style="color:var(--ink3);font-size:.8rem">* A PNAD Contínua começa em 2012, então o primeiro período pega só parte do governo Dilma 1.</td></tr>`;
+
+  // cor
+  const c = d.cor;
+  plot("g-p3-cor", [["Branca", COR.azul], ["Parda", COR.laranja], ["Preta", COR.violeta]].map(([k, cor]) =>
+    ({x: c.ano, y: c[k], name: k, mode: "lines+markers", line: {color: cor, width: 2.5}, marker: {size: 5}, hovertemplate: "R$ %{y:,.0f}"})),
+    {yaxis: {tickprefix: "R$ ", tickformat: ",.0f", rangemode: "tozero"}});
+  const L = c.ano.length - 1;
+  document.getElementById("p3-leitura-cor").innerHTML = `👉 Em ${c.ano[L]}, pretos e pardos ganharam cerca de <b>${nf(c.Preta[L] / c.Branca[L] * 100, 0)}%</b> e <b>${nf(c.Parda[L] / c.Branca[L] * 100, 0)}%</b> do que ganham os brancos, fazendo trabalho com a mesma carga horária.`;
+
+  // instrução
+  const ins = d.instrucao;
+  plot("g-p3-ins", [
+    {x: ins.nivel, y: ins.ini, name: String(ins.anos[0]), type: "bar", marker: {color: "#b8cff5", cornerradius: 4}, hovertemplate: "R$ %{y:,.0f}"},
+    {x: ins.nivel, y: ins.fim, name: String(ins.anos[1]), type: "bar", marker: {color: COR.azul, cornerradius: 4}, hovertemplate: "R$ %{y:,.0f}"},
+  ], {barmode: "group", bargap: .25, bargroupgap: .08, yaxis: {tickprefix: "R$ ", tickformat: ",.0f"}, xaxis: {tickangle: -35, tickfont: {size: 10}}, margin: {b: 95, t: 30}, legend: {orientation: "h", y: 1.12, x: 0}});
+  const sup = ins.nivel.length - 1;
+  document.getElementById("p3-leitura-ins").innerHTML = `👉 Quem tem faculdade ganha <b>${nf(ins.fim[sup] / ins.fim[0], 1)}×</b> mais que quem não estudou. Mas esse prêmio diminuiu: o diploma vale ${nf(Math.abs(v(ins.ini[sup], ins.fim[sup])), 0)}% menos que em ${ins.anos[0]}, enquanto quem não estudou ganhou ${nf(v(ins.ini[0], ins.fim[0]), 0)}%.`;
+
+  // gini
+  plot("g-p3-gini", [{x: b.ano, y: b.gini, mode: "lines+markers", line: {color: COR.violeta, width: 2.5}, marker: {size: 6}, hovertemplate: "%{x}: <b>%{y:.3f}</b><extra></extra>"}],
+    {yaxis: {range: [0.45, 0.56], tickformat: ".2f"}, hovermode: "closest", showlegend: false});
+
+  // estados
+  const e = d.estados;
+  const ord = e.uf.map((_, i) => i).sort((i, j) => e.mediana[i] - e.mediana[j]);
+  plot("g-p3-uf", [{y: ord.map(i => e.uf[i]), x: ord.map(i => e.mediana[i]), type: "bar", orientation: "h",
+    marker: {color: ord.map(i => e.uf[i] === "Minas Gerais" ? COR.laranja : COR.azul), cornerradius: 4},
+    customdata: ord.map(i => e.var[i]),
+    hovertemplate: "<b>%{y}</b><br>Mediana: R$ %{x:,.0f} por pessoa<br>%{customdata:+.0f}% desde 2012<extra></extra>"}],
+    {margin: {l: 130, r: 20, t: 10, b: 30}, xaxis: {tickprefix: "R$ "}, hovermode: "closest", showlegend: false});
+
+  // prova real
+  const dmax = Math.max(...d.prova.dif.map(Math.abs));
+  document.getElementById("p3-prova").innerHTML = `<h3>🔍 Prova real: a correção pela inflação do IBGE está certa?</h3>
+    <p>O IBGE entrega os valores já corrigidos. Refiz a conta por conta própria: peguei a mediana em reais de cada ano e corrigi pelo IPCA. Em ${d.prova.ano.length} anos, a maior diferença para o número do IBGE foi de <b>${nf(dmax, 1)}%</b>. <b>A matemática do IBGE confere.</b></p>
+    <p>O limite da pesquisa: quem é muito rico costuma declarar menos do que ganha. Então o "1% mais rico" aqui é um piso. Dados do Imposto de Renda mostram o topo bem mais rico.</p>`;
+
+  // calculadora de faixa
+  const sel = document.getElementById("fx-local");
+  const locais = Object.keys(d.limites).sort((x, y) => x === "Brasil" ? -1 : y === "Brasil" ? 1 : x.localeCompare(y));
+  sel.innerHTML = locais.map(l => `<option ${l === "Brasil" ? "selected" : ""}>${l}</option>`).join("");
+  const faixa = () => {
+    const renda = +document.getElementById("fx-renda").value || 0, pes = Math.max(1, +document.getElementById("fx-pessoas").value || 1);
+    const pc = renda / pes, lim = d.limites[sel.value];
+    const ps = [0, ...lim.p], vs = [0, ...lim.v];
+    let pctl = 99.5;
+    for (let i = 1; i < vs.length; i++) if (pc <= vs[i]) { pctl = ps[i - 1] + (pc - vs[i - 1]) / (vs[i] - vs[i - 1]) * (ps[i] - ps[i - 1]); break; }
+    const acima = 100 - pctl;
+    const emo = pctl < 20 ? "🌱" : pctl < 50 ? "🙂" : pctl < 80 ? "😎" : pctl < 95 ? "🚀" : "💎";
+    document.getElementById("fx-res").innerHTML = `
+      <div style="font-size:1.05rem">${emo} Renda por pessoa: <b>${brl(pc)}</b>. Sua casa ganha mais que <b>${nf(pctl, 0)}%</b> da população (${sel.value}, ${d.ano_limites}).</div>
+      <div style="height:14px;border-radius:99px;background:linear-gradient(90deg,#fde68a,#86efac,#60a5fa,#a78bfa);position:relative;margin:12px 0 4px">
+        <div style="position:absolute;left:calc(${Math.min(99, pctl)}% - 9px);top:-5px;width:18px;height:24px;border-radius:6px;background:#1a1d29;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--ink3)"><span>mais pobres</span><span>meio (${brl(lim.v[lim.p.indexOf(50)])})</span><span>mais ricos</span></div>
+      <div class="leitura" style="margin-top:10px">${pctl >= 50 ? `Só ${nf(acima, 0)}% das pessoas moram em casas com renda por pessoa maior que a sua.` : `Metade da população tem renda por pessoa acima de ${brl(lim.v[lim.p.indexOf(50)])}.`} Para entrar nos 10% mais ricos, a renda por pessoa precisa passar de <b>${brl(lim.v[lim.p.indexOf(90)])}</b>. Para o 1% mais rico, de <b>${brl(lim.v[lim.p.indexOf(99)])}</b>.</div>`;
+  };
+  ["fx-renda", "fx-pessoas"].forEach(id => document.getElementById(id).oninput = faixa);
+  sel.onchange = faixa; faixa();
+}
+
+/* ===================== PASSO 4 ===================== */
+let P4 = null;
+async function passo4() {
+  const d = await dados("passo4");
+  const col = Object.fromEntries(d.tabela.colunas.map((c, i) => [c, i]));
+  const linhas = d.tabela.linhas;
+  P4 = {d, col, linhas, porNome: {}};
+  const lista = document.getElementById("p4-lista");
+  lista.innerHTML = linhas.map(l => `<option value="${l[col.municipio]} - ${l[col.uf]}">`).join("");
+  linhas.forEach(l => P4.porNome[`${l[col.municipio]} - ${l[col.uf]}`] = l);
+  const br = d.resumo.brasil;
+  document.getElementById("p4-resposta").innerHTML = `
+    <div class="rot">Resposta curta</div>
+    <p>🏭 <b>A riqueza produzida não fica toda na cidade:</b> no Brasil, a renda das famílias equivale a cerca de ${nf(br.renda_sobre_pib_pct, 0)}% do PIB.</p>
+    <p>🏘️ <b>O interior puxou a melhora:</b> entre os Censos de 2010 e 2022, a renda real por pessoa subiu em ${nf(br.municipios_renda_subiu)} das 5.570 cidades. Mas na média do país foi só +${nf(br.renda_pc_real_var_pct, 0)}%, porque as capitais grandes ficaram para trás.</p>
+    <p>📉 <b>Pobreza:</b> moradores com até ½ salário mínimo por pessoa caíram de ${pct(br.pct_ate_1_2_sm_2010)} para ${pct(br.pct_ate_1_2_sm)}.</p>`;
+  const busca = document.getElementById("p4-busca");
+  busca.onchange = () => { const l = P4.porNome[busca.value]; if (l) mostraCidade(l); };
+  busca.oninput = () => { const l = P4.porNome[busca.value]; if (l) mostraCidade(l); };
+  const ini = P4.porNome[localStorage.getItem("p4-cidade")] || P4.porNome["Iturama - MG"];
+  busca.value = `${ini[col.municipio]} - ${ini[col.uf]}`;
+  mostraCidade(ini);
+
+  // menor renda/PIB
+  const big = linhas.filter(l => l[col.populacao_2022] >= 10000 && l[col.renda_familias_sobre_pib_pct] != null)
+    .sort((x, y) => x[col.renda_familias_sobre_pib_pct] - y[col.renda_familias_sobre_pib_pct]).slice(0, 10);
+  document.getElementById("p4-menor").innerHTML = `<tr><th>Cidade</th><th class="n">🏭 PIB/hab/mês</th><th class="n">🏠 Renda/pessoa</th><th class="n">Renda ÷ PIB</th></tr>` +
+    big.map(l => `<tr><td><b>${l[col.municipio]}</b> <span style="color:var(--ink3)">${l[col.uf]}</span></td><td class="n">${brl(l[col.pib_pc_2022] / 12)}</td><td class="n">${brl(l[col.renda_pc_media_2022])}</td><td class="n">${pct(l[col.renda_familias_sobre_pib_pct], 0)}</td></tr>`).join("");
+}
+
+async function mostraCidade(l) {
+  const {col, linhas} = P4;
+  const g = k => l[col[k]];
+  try { localStorage.setItem("p4-cidade", `${g("municipio")} - ${g("uf")}`); } catch (e) {}
+  const uf = g("uf"), cod = g("cod");
+  const mesmoUF = linhas.filter(x => x[col.uf] === uf);
+  const rank = (k, alto = true) => 1 + mesmoUF.filter(x => x[col[k]] != null && (alto ? x[col[k]] > g(k) : x[col[k]] < g(k))).length;
+  const vizinhos = linhas.filter(x => x[col.regiao_imediata] === g("regiao_imediata") && x[col.uf] === uf);
+  const setores = [["🌾 Agro", "pct_agro_2021", COR.verde], ["🏭 Indústria", "pct_industria_2021", COR.laranja], ["🛍️ Serviços", "pct_servicos_2021", COR.azul], ["🏛️ Governo", "pct_adm_publica_2021", COR.violeta]];
+  const ratio = g("renda_familias_sobre_pib_pct"), brRatio = P4.d.resumo.brasil.renda_sobre_pib_pct;
+  const diag = ratio == null ? "" : ratio < brRatio * 0.6 ? "🏭 <b>Efeito forte:</b> a cidade produz muito mais do que a população recebe. É típico de petróleo, mineração, energia ou grande indústria."
+    : ratio < brRatio * 0.95 ? "🏭 <b>Efeito moderado:</b> parte da riqueza produzida aqui vai para fora (lucro de empresas, impostos, compras)."
+    : "🏘️ <b>A renda acompanha o PIB:</b> boa parte do que a cidade produz vira renda dos moradores (ou entram rendas de fora, como aposentadorias e benefícios).";
+  document.getElementById("p4-cidade").innerHTML = `
+    <h2 style="margin-top:20px">📍 ${g("municipio")} <span style="color:var(--ink3);font-weight:600">· ${uf}</span></h2>
+    <div class="grade g4">
+      ${kpi("👥", "População (Censo 2022)", nf(g("populacao_2022")), `região de ${g("regiao_imediata")}`)}
+      ${kpi("🏭", "PIB por habitante/mês (2023)", brl(g("pib_pc_2023") / 12), `${rank("pib_pc_2023")}º de ${mesmoUF.length} em ${uf}`)}
+      ${kpi("🏠", "Renda das famílias/pessoa", brl(g("renda_pc_media_2022")), `mediana ${brl(g("renda_pc_mediana_2022"))} · ${rank("renda_pc_media_2022")}º em ${uf}`)}
+      ${kpi("💧", "Renda ÷ PIB", pct(ratio, 0), `Brasil: ${pct(brRatio, 0)}`)}
+      ${kpi(g("renda_pc_real_var_2010_2022_pct") >= 0 ? "📈" : "📉", "Renda real 2010 → 2022", (g("renda_pc_real_var_2010_2022_pct") >= 0 ? "+" : "") + pct(g("renda_pc_real_var_2010_2022_pct"), 0), `mediana: ${g("mediana_real_var_2010_2022_pct") >= 0 ? "+" : ""}${pct(g("mediana_real_var_2010_2022_pct"), 0)}`)}
+      ${kpi("🪙", "Até ½ salário mínimo/pessoa", pct(g("pct_ate_1_2_sm_2022")), `2010: ${pct(g("pct_ate_1_2_sm_2010"))}`)}
+      ${kpi("💼", "Empregos formais (2021)", nf(g("assalariados_2021")), `salário médio ${brl(g("salario_medio_2021"))}`)}
+      ${kpi("🎨", "Pretos e pardos", pct(g("pct_pretos_pardos_2022"), 0), `renda: brancos ${brl(g("renda_pc_branca_2022"))} · pardos ${brl(g("renda_pc_parda_2022"))}`)}
+    </div>
+    <div class="leitura" style="margin-top:12px">${diag}</div>
+    <div class="card">
+      <h3>🧩 Do que vive a cidade (valor adicionado, 2021)</h3>
+      <div style="display:flex;height:34px;border-radius:10px;overflow:hidden;margin:10px 0 8px;gap:2px">
+        ${setores.map(([n, k, c]) => `<div title="${n}: ${pct(g(k))}" style="flex:${g(k) || 0};background:${c}"></div>`).join("")}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem">${setores.map(([n, k, c]) => `<span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c};margin-right:5px"></span>${n} <b>${pct(g(k), 0)}</b></span>`).join("")}</div>
+    </div>
+    <div class="grade g2">
+      <div class="card"><h3>📈 PIB por habitante (real)</h3><div class="graf" id="g-p4-pib"></div></div>
+      <div class="card"><h3>💼 Empregos formais (assalariados)</h3><div class="graf" id="g-p4-emp"></div></div>
+    </div>
+    <div class="card"><h3>🏘️ Comparando com a região (${g("regiao_imediata")})</h3><div class="graf" id="g-p4-viz" style="height:${Math.max(260, vizinhos.length * 34 + 80)}px"></div></div>`;
+
+  // séries do estado
+  const ser = (await fetch(`dados/site/municipios/${uf}.json`).then(x => x.json()))[cod] || {};
+  if (ser.pib_ano) plot("g-p4-pib", [{x: ser.pib_ano, y: ser.pib_pc_real.map(v => v / 12), mode: "lines+markers", line: {color: COR.laranja, width: 2.5}, marker: {size: 5},
+    hovertemplate: "%{x}: <b>R$ %{y:,.0f}</b> por mês<extra></extra>"}], {yaxis: {tickprefix: "R$ ", tickformat: ",.0f", rangemode: "tozero"}, hovermode: "closest", showlegend: false});
+  if (ser.emp_ano) plot("g-p4-emp", [{x: ser.emp_ano, y: ser.assalariados, type: "bar", marker: {color: COR.azul, cornerradius: 4},
+    hovertemplate: "%{x}: <b>%{y:,.0f}</b> assalariados<extra></extra>"}], {hovermode: "closest", showlegend: false});
+
+  // vizinhos
+  const vz = vizinhos.filter(x => x[col.renda_pc_media_2022] != null).sort((x, y) => x[col.renda_pc_media_2022] - y[col.renda_pc_media_2022]);
+  plot("g-p4-viz", [
+    {y: vz.map(x => x[col.municipio]), x: vz.map(x => x[col.pib_pc_2022] / 12), name: "🏭 PIB por habitante/mês", type: "bar", orientation: "h", marker: {color: "#d5d9e4", cornerradius: 4}, hovertemplate: "R$ %{x:,.0f}"},
+    {y: vz.map(x => x[col.municipio]), x: vz.map(x => x[col.renda_pc_media_2022]), name: "🏠 Renda das famílias por pessoa", type: "bar", orientation: "h",
+     marker: {color: vz.map(x => x[col.cod] === cod ? COR.laranja : COR.azul), cornerradius: 4}, hovertemplate: "R$ %{x:,.0f}"},
+  ], {barmode: "group", margin: {l: 140, r: 20, t: 10, b: 40}, xaxis: {tickprefix: "R$ "}, hovermode: "y unified", legend: {y: -0.12}});
+
+  // dispersão
+  const ok = linhas.filter(x => x[col.pib_pc_2022] > 0 && x[col.renda_pc_media_2022] > 0);
+  plot("g-p4-disp", [
+    {x: ok.map(x => x[col.pib_pc_2022] / 12), y: ok.map(x => x[col.renda_pc_media_2022]), text: ok.map(x => `${x[col.municipio]} - ${x[col.uf]}`),
+     type: "scattergl", mode: "markers", marker: {size: 4, color: "rgba(37,125,224,.28)"}, name: "municípios",
+     hovertemplate: "<b>%{text}</b><br>PIB/hab/mês: R$ %{x:,.0f}<br>Renda/pessoa: R$ %{y:,.0f}<extra></extra>"},
+    {x: [g("pib_pc_2022") / 12], y: [g("renda_pc_media_2022")], text: [g("municipio")], type: "scatter", mode: "markers+text", textposition: "top center",
+     textfont: {color: COR.laranja, size: 13}, marker: {size: 14, color: COR.laranja, line: {color: "#fff", width: 2}}, name: g("municipio"),
+     hovertemplate: "<b>%{text}</b><br>PIB/hab/mês: R$ %{x:,.0f}<br>Renda/pessoa: R$ %{y:,.0f}<extra></extra>"},
+  ], {xaxis: {type: "log", title: {text: "PIB por habitante, por mês (escala log)", font: {size: 11}},
+             tickvals: [500, 1000, 2000, 5000, 10000, 20000, 50000], ticktext: ["R$ 500", "R$ 1 mil", "R$ 2 mil", "R$ 5 mil", "R$ 10 mil", "R$ 20 mil", "R$ 50 mil"]},
+      yaxis: {type: "log", title: {text: "Renda por pessoa/mês", font: {size: 11}},
+             tickvals: [300, 500, 1000, 2000, 3000, 5000], ticktext: ["R$ 300", "R$ 500", "R$ 1 mil", "R$ 2 mil", "R$ 3 mil", "R$ 5 mil"]},
+      margin: {l: 78, b: 50}, hovermode: "closest", showlegend: false});
+}
+
 /* ===================== rotas ===================== */
 const FEITO = {};
-const RENDER = {inicio, passo2};
+const RENDER = {inicio, passo2, passo3, passo4};
 function rota() {
   const id = (location.hash || "#inicio").slice(1);
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + id));
