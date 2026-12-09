@@ -250,9 +250,10 @@ for c in ("Branca", "Parda", "Preta", "Total"):
                    f"{100 * (pc.loc[ANO_FIM, c] / pc.loc[ANO_INI, c] - 1):+.1f}% | {100 * pc.loc[ANO_FIM, c] / pc.loc[ANO_FIM, 'Branca']:.0f}% |")
 
 tab_ins = ["| Instrução | " + f"{ANO_INI} | {ANO_FIM} | Variação |", "|---|---|---|---|"]
-for c in pi.columns:
-    if c == "Total":
-        continue
+ORDEM = ["Sem instrução", "Ensino fundamental incompleto ou equivalente", "Ensino fundamental completo ou equivalente",
+         "Ensino médio incompleto ou equivalente", "Ensino médio completo ou equivalente",
+         "Ensino superior incompleto ou equivalente", "Superior completo"]
+for c in [o for o in ORDEM if o in pi.columns]:
     tab_ins.append(f"| {c} | {brl(pi.loc[ANO_INI, c])} | {brl(pi.loc[ANO_FIM, c])} | {100 * (pi.loc[ANO_FIM, c] / pi.loc[ANO_INI, c] - 1):+.1f}% |")
 
 mg = estados.loc["Minas Gerais"]

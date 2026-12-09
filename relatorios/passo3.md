@@ -45,12 +45,12 @@ Cuidado ao ler: 2020 e 2021 têm a pandemia e o Auxílio Emergencial, que mexera
 
 | Instrução | 2012 | 2025 | Variação |
 |---|---|---|---|
-| Ensino fundamental completo ou equivalente | R$ 2.149 | R$ 2.228 | +3.7% |
-| Ensino fundamental incompleto ou equivalente | R$ 1.787 | R$ 1.915 | +7.2% |
-| Ensino médio completo ou equivalente | R$ 2.738 | R$ 2.640 | -3.6% |
-| Ensino médio incompleto ou equivalente | R$ 1.938 | R$ 2.154 | +11.1% |
-| Ensino superior incompleto ou equivalente | R$ 3.662 | R$ 3.186 | -13.0% |
 | Sem instrução | R$ 1.225 | R$ 1.518 | +23.9% |
+| Ensino fundamental incompleto ou equivalente | R$ 1.787 | R$ 1.915 | +7.2% |
+| Ensino fundamental completo ou equivalente | R$ 2.149 | R$ 2.228 | +3.7% |
+| Ensino médio incompleto ou equivalente | R$ 1.938 | R$ 2.154 | +11.1% |
+| Ensino médio completo ou equivalente | R$ 2.738 | R$ 2.640 | -3.6% |
+| Ensino superior incompleto ou equivalente | R$ 3.662 | R$ 3.186 | -13.0% |
 | Superior completo | R$ 7.765 | R$ 6.947 | -10.5% |
 
 ## Programas sociais
