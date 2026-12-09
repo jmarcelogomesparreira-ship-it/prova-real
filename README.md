@@ -6,6 +6,10 @@ Projeto pessoal para conferir, com dados públicos e fontes independentes, se a 
 
 A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, DIEESE, Banco Central, Banco Mundial, CAGED, CadÚnico) e fazer a conta por conta própria. Se todas contam a mesma história, ela se sustenta. Se um número destoa, aí tem assunto.
 
+## 🌐 Site
+
+**[jmarcelogomesparreira-ship-it.github.io/prova-real](https://jmarcelogomesparreira-ship-it.github.io/prova-real/)**: tudo em gráficos interativos, explicado para qualquer pessoa.
+
 ## Perguntas
 
 1. **O salário compra mais ou menos comida?** Cesta básica × salário mínimo × inflação

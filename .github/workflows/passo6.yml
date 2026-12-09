@@ -29,6 +29,9 @@ jobs:
       - name: Montar análise
         run: |
           if [ -f src/passo6b_analise.py ]; then python src/passo6b_analise.py; fi
+      - name: Atualizar dados do site
+        if: always()
+        run: python src/site_dados.py || true
       - name: Salvar no repositório
         if: always()
         run: |

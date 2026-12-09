@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova Real · O governo diz. Os dados confirmam?</title>
+<meta name="description" content="Conferindo com dados públicos e fontes independentes se a vida do brasileiro está melhorando: comida, renda, cidades, benefícios e pobreza.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1a1d29; --ink2:#5b6275; --ink3:#8a90a2; --line:#e6e9f2;
+  --azul:#257de0; --laranja:#f47230; --aqua:#00b894; --amarelo:#f2a600; --verde:#008a17; --violeta:#6a4ce2; --vermelho:#ec4647;
+  --grad:linear-gradient(135deg,#1f3fbf 0%,#5b3fd6 55%,#9b3fc9 100%);
+  --raio:18px; --sombra:0 2px 10px rgba(30,40,90,.06),0 1px 2px rgba(30,40,90,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--azul)}
+/* ---------- topo ---------- */
+.topo{background:var(--grad);color:#fff;padding:22px 0 0;position:relative;overflow:hidden}
+.topo::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;letter-spacing:-.01em}
+.marca small{font-weight:500;opacity:.8;font-size:.85rem;margin-left:4px}
+@media (max-width:560px){.marca{flex-direction:column;align-items:flex-start;gap:0}.marca small{margin-left:0}}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:18px 0 0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;color:#fff;text-decoration:none;padding:9px 14px;border-radius:12px 12px 0 0;font-size:.92rem;font-weight:600;opacity:.82;white-space:nowrap}
+.nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.nav a.ativo{background:var(--bg);color:var(--ink);opacity:1}
+/* ---------- páginas ---------- */
+main{padding:30px 0 60px}
+.pagina{display:none;animation:entra .35s ease}
+.pagina.ativa{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:1.25rem;margin:34px 0 10px;letter-spacing:-.01em}
+h3{font-size:1.02rem;margin:0 0 6px}
+.sub{color:var(--ink2);font-size:1.02rem;margin:0 0 18px;max-width:760px}
+.card{background:var(--card);border-radius:var(--raio);box-shadow:var(--sombra);padding:18px 18px 14px;margin:14px 0}
+.grade{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+/* resposta curta */
+.resposta{background:linear-gradient(135deg,#eef3ff,#f6efff);border:1px solid #dfe5fb;border-radius:var(--raio);padding:18px 20px;margin:12px 0 6px}
+.resposta .rot{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--violeta)}
+.resposta p{margin:6px 0 0;font-size:1.06rem}
+/* KPIs */
+.kpi{background:var(--card);border-radius:16px;box-shadow:var(--sombra);padding:14px 16px}
+.kpi .emo{font-size:1.4rem}
+.kpi .rot{color:var(--ink2);font-size:.82rem;margin-top:2px}
+.kpi .val{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .det{color:var(--ink3);font-size:.78rem}
+/* caixas didáticas */
+.caixa{border-radius:16px;padding:14px 16px 12px;margin:14px 0;border-left:5px solid}
+.caixa h3{display:flex;gap:8px;align-items:center}
+.caixa p{margin:4px 0 6px;color:#2b3042}
+.caixa ul{margin:4px 0 6px;padding-left:20px;color:#2b3042}
+.aprenda{background:#eef6ff;border-color:var(--azul)}
+.prova{background:#ecfbf5;border-color:var(--aqua)}
+.cuidado{background:#fff7e8;border-color:var(--amarelo)}
+details.caixa summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:8px;align-items:center}
+details.caixa summary::-webkit-details-marker{display:none}
+details.caixa summary::after{content:"＋";margin-left:auto;color:var(--ink3)}
+details.caixa[open] summary::after{content:"－"}
+/* gráficos */
+.graf{width:100%;height:340px}
+.graf.alto{height:620px}
+.graf-tit{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.graf-tit h3{margin:0}
+.graf-tit p{margin:2px 0 0;color:var(--ink2);font-size:.88rem}
+.leitura{margin:8px 0 2px;font-size:.92rem;color:#2b3042;background:#f6f7fb;border-radius:10px;padding:8px 12px}
+.leitura b{color:var(--ink)}
+.botoes{display:flex;gap:4px;background:#eef0f6;border-radius:10px;padding:3px}
+.botoes button{border:0;background:transparent;padding:6px 10px;border-radius:8px;font:inherit;font-size:.82rem;font-weight:600;color:var(--ink2);cursor:pointer}
+.botoes button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+/* tabela */
+.tabela{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.tabela th{text-align:left;color:var(--ink2);font-weight:600;font-size:.8rem;border-bottom:1px solid var(--line);padding:8px 8px}
+.tabela td{border-bottom:1px solid var(--line);padding:9px 8px}
+.tabela td.n{text-align:right;white-space:nowrap}
+.tabela tr:hover td{background:#fafbff}
+.rolar{overflow-x:auto}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:.84rem}
+.chip.sobe{background:#e3f6e7;color:#0b6b1d}
+.chip.desce{background:#fde8e8;color:#b42324}
+/* calculadora */
+.calc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.calc input{width:120px}
+.calc .res{font-size:1.15rem;font-weight:800}
+/* início */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.hero-num{background:var(--card);border-radius:var(--raio);box-shadow:var(--sombra);padding:20px}
+.hero-num .big{font-size:2.6rem;font-weight:900;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.passo{background:var(--card);border-radius:var(--raio);box-shadow:var(--sombra);padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s;border:1px solid transparent}
+.passo:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,40,90,.10);border-color:#dfe5fb}
+.passo .num{font-size:.75rem;font-weight:800;color:var(--violeta);letter-spacing:.05em;text-transform:uppercase}
+.passo .emo{font-size:2rem;line-height:1}
+.passo .q{font-weight:750;font-size:1.05rem}
+.passo .a{color:var(--ink2);font-size:.9rem}
+.passo .tag{margin-top:auto;font-size:.78rem;font-weight:700;color:var(--azul)}
+.passo .tag.breve{color:var(--ink3)}
+.comoler{display:flex;gap:12px;align-items:flex-start}
+.comoler .emo{font-size:1.6rem}
+.fontes{display:flex;flex-wrap:wrap;gap:6px}
+.fontes span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.8rem;color:var(--ink2)}
+footer{color:var(--ink3);font-size:.82rem;text-align:center;padding:30px 0 40px}
+.carregando{color:var(--ink3);padding:40px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="marca">🔎 Prova Real <small>O governo diz. Os dados confirmam?</small></div>
+    <nav class="nav" id="nav">
+      <a href="#inicio">🏠 Início</a>
+      <a href="#passo2">🛒 Cesta básica</a>
+      <a href="#passo3">💰 Renda</a>
+      <a href="#passo4">🏙️ Cidades</a>
+      <a href="#passo5">🤝 Benefícios</a>
+      <a href="#passo6">🍽️ Comida</a>
+      <a href="#passo7">📏 Pobreza</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================== INÍCIO ===================== -->
+<section class="pagina" id="pg-inicio">
+  <div class="hero">
+    <div>
+      <h1>O governo diz.<br>Os dados confirmam? 🤔</h1>
+      <p class="sub">Um projeto pessoal para tirar a prova real: o brasileiro está vivendo melhor ou pior? Aqui cada número oficial é <b>conferido com fontes que não dependem do governo</b> (DIEESE, Banco Mundial, pesquisadores de universidades), e as contas são feitas do zero, por robôs que baixam os dados direto da fonte todo mês.</p>
+    </div>
+    <div class="hero-num" id="hero-num"><div class="carregando">carregando…</div></div>
+  </div>
+
+  <h2>🧭 Como ler este site</h2>
+  <div class="grade g3">
+    <div class="card comoler"><div class="emo">👆</div><div><h3>Passe o dedo nos gráficos</h3><p class="sub" style="margin:0;font-size:.9rem">No celular ou no mouse, cada ponto mostra o valor exato.</p></div></div>
+    <div class="card comoler"><div class="emo">📚</div><div><h3>Caixas "Aprenda"</h3><p class="sub" style="margin:0;font-size:.9rem">Explicam em português claro o que é inflação, mediana, salário real…</p></div></div>
+    <div class="card comoler"><div class="emo">🔍</div><div><h3>Caixas "Prova real"</h3><p class="sub" style="margin:0;font-size:.9rem">Mostram onde as fontes batem e onde não batem, sem esconder nada.</p></div></div>
+  </div>
+
+  <h2>🗺️ As 6 perguntas</h2>
+  <div class="grade g3" id="cards-passos"></div>
+
+  <div class="caixa cuidado">
+    <h3>⚠️ A regra do projeto</h3>
+    <p>Número sozinho engana. Por isso aqui todo valor em reais de anos diferentes é <b>corrigido pela inflação</b>, a gente olha a <b>mediana</b> (o brasileiro do meio) além da média, e cada conclusão vem com a fonte e os limites dela. Se os dados mostrarem que o governo exagerou, está exposto. Se mostrarem que é verdade, está provado.</p>
+  </div>
+
+  <h2>📦 De onde vêm os dados</h2>
+  <div class="fontes">
+    <span>IBGE · PNAD Contínua</span><span>IBGE · Censo 2010 e 2022</span><span>IBGE · POF</span><span>IBGE · PIB dos Municípios</span><span>IBGE · IPCA</span><span>DIEESE · Cesta básica</span><span>Banco Central</span><span>Portal da Transparência</span><span>Banco Mundial</span><span>Rede PENSSAN</span>
+  </div>
+</section>
+
+<!-- ===================== PASSO 2 ===================== -->
+<section class="pagina" id="pg-passo2">
+  <h1>🛒 O salário compra mais ou menos comida?</h1>
+  <p class="sub">Comparando o salário mínimo com o preço da cesta básica e com a inflação, mês a mês, desde 1995.</p>
+  <div class="resposta" id="p2-resposta"><div class="carregando">carregando…</div></div>
+  <div class="grade g4" id="p2-kpis"></div>
+
+  <div class="card">
+    <div class="graf-tit">
+      <div><h3>🧺 Quantas cestas básicas o salário mínimo compra</h3><p>Cesta mais cara do país (normalmente a de São Paulo). Faixas = mandatos presidenciais.</p></div>
+      <div class="botoes" id="p2-modo"><button class="on" data-m="anual">Média do ano</button><button data-m="mensal">Mês a mês</button></div>
+    </div>
+    <div class="graf" id="g-cestas"></div>
+    <div class="leitura" id="p2-leitura-cestas"></div>
+  </div>
+
+  <details class="caixa aprenda" open>
+    <summary>📚 Aprenda: o que é a cesta básica?</summary>
+    <p>É uma lista de <b>13 alimentos</b> (carne, leite, feijão, arroz, farinha, batata, tomate, pão, café, banana, açúcar, óleo e manteiga) definida por lei em <b>1938</b>, na mesma época em que foi criado o salário mínimo. A quantidade é a que um trabalhador adulto precisaria para se alimentar por um mês.</p>
+    <p>O <b>DIEESE</b> (departamento de estatística ligado aos sindicatos, não ao governo) vai aos mercados de 27 capitais todo mês e anota os preços. Por isso é uma ótima fonte para conferir o governo.</p>
+  </details>
+
+  <div class="grade g2">
+    <div class="card">
+      <h3>💵 Salário mínimo "de verdade"</h3>
+      <p class="sub" style="font-size:.88rem;margin:2px 0 0">Em reais de hoje, já descontada a inflação.</p>
+      <div class="graf" id="g-smreal"></div>
+    </div>
+    <div class="card">
+      <h3>🥩 Comida × inflação geral</h3>
+      <p class="sub" style="font-size:.88rem;margin:2px 0 0">Quanto cada coisa subiu desde dez/2011 (começa em 100).</p>
+      <div class="graf" id="g-comida"></div>
+    </div>
+  </div>
+
+  <details class="caixa aprenda" open>
+    <summary>📚 Aprenda: valor nominal × valor real</summary>
+    <p>Em 1995 o salário mínimo era R$ 70. Hoje é mais de R$ 1.600. Mas isso não quer dizer que ficou 23 vezes melhor, porque os preços também subiram. <b>Valor real</b> é o valor corrigido pela inflação (IPCA), para comparar coisas de épocas diferentes na mesma régua. Teste:</p>
+    <div class="calc">
+      <span>💰 R$</span><input id="calc-valor" type="number" value="100" min="0" step="1">
+      <span>em</span><select id="calc-ano"></select>
+      <span>valeriam hoje</span><span class="res" id="calc-res">…</span>
+    </div>
+  </details>
+
+  <div class="card">
+    <h3>👨‍👩‍👧‍👦 Quantos salários mínimos uma família de 4 precisaria</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 0">Cálculo do DIEESE: o "salário mínimo necessário" para cobrir comida, moradia, saúde, educação, transporte, roupa, lazer e previdência, como manda a Constituição.</p>
+    <div class="graf" id="g-necessario"></div>
+    <div class="leitura" id="p2-leitura-nec"></div>
+  </div>
+
+  <h2>🏛️ Por governo</h2>
+  <p class="sub">Comparação do dezembro antes da posse (o que o governo herdou) com o fim do mandato.</p>
+  <div class="card rolar">
+    <table class="tabela" id="p2-mandatos"></table>
+  </div>
+  <div class="caixa cuidado">
+    <h3>⚠️ Antes de culpar ou elogiar um governo</h3>
+    <p>O <b>reajuste do salário mínimo</b> é decisão do governo. Já o <b>preço da comida</b> depende também de safra, seca, dólar, preço internacional e pandemia, que nenhum presidente controla sozinho. Por exemplo, a cesta disparou em 2020-22 no mundo todo. Olhe as duas colunas separadas.</p>
+  </div>
+
+  <div class="card">
+    <h3>📍 Cesta básica em cada capital</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 0" id="p2-cap-sub"></p>
+    <div class="graf alto" id="g-capitais"></div>
+  </div>
+
+  <div class="caixa prova" id="p2-prova"></div>
+
+  <div class="caixa" style="background:#f3f4f8;border-color:#c9cedb">
+    <h3>📦 Fontes</h3>
+    <p>Salário mínimo e IPCA: Banco Central (séries 1619 e 433) e IBGE (tabelas 1737, 1419 e 7060). Cesta básica e salário necessário: DIEESE/Conab, Pesquisa Nacional da Cesta Básica. <a href="https://github.com/jmarcelogomesparreira-ship-it/prova-real/blob/main/relatorios/passo2.md" target="_blank">Relatório completo e código →</a></p>
+  </div>
+</section>
+
+<!-- ===================== PASSOS EM CONSTRUÇÃO ===================== -->
+<section class="pagina" id="pg-breve">
+  <h1 id="breve-tit"></h1>
+  <p class="sub">Esta página ainda está sendo montada no site. A análise já está pronta e atualizada no relatório:</p>
+  <p><a id="breve-link" class="chip sobe" style="font-size:1rem;padding:8px 14px;text-decoration:none" href="#">📄 Abrir o relatório</a></p>
+</section>
+
+</main>
+<footer>Prova Real · projeto pessoal de Marcelo Parreira · dados atualizados automaticamente por robôs no GitHub Actions · <a href="https://github.com/jmarcelogomesparreira-ship-it/prova-real">código aberto</a></footer>
+
+<script>
+/* ===================== utilidades ===================== */
+const COR = {azul:"#257de0", laranja:"#f47230", aqua:"#00b894", amarelo:"#f2a600", verde:"#008a17", violeta:"#6a4ce2", vermelho:"#ec4647", cinza:"#8a90a2"};
+const nf = (v, c = 0) => v == null ? "–" : v.toLocaleString("pt-BR", {minimumFractionDigits: c, maximumFractionDigits: c});
+const brl = (v, c = 0) => v == null ? "–" : "R$ " + nf(v, c);
+const pct = (v, c = 1) => v == null ? "–" : nf(v, c) + "%";
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const mesTxt = d => `${MESES[+d.slice(5, 7) - 1]}/${d.slice(0, 4)}`;
+const cache = {};
+async function dados(nome) {
+  if (!cache[nome]) cache[nome] = fetch(`dados/site/${nome}.json`, {cache: "no-cache"}).then(r => r.json());
+  return cache[nome];
+}
+const BASE = {
+  font: {family: "system-ui,-apple-system,Segoe UI,Roboto,sans-serif", size: 12, color: "#1a1d29"},
+  paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+  margin: {l: 52, r: 14, t: 26, b: 40}, separators: ",.",
+  hoverlabel: {bgcolor: "#fff", bordercolor: "#e6e9f2", font: {color: "#1a1d29", size: 12}},
+  xaxis: {gridcolor: "#eef0f6", zeroline: false, linecolor: "#d5d9e4", tickfont: {color: "#5b6275"}},
+  yaxis: {gridcolor: "#eef0f6", zeroline: false, linecolor: "#d5d9e4", tickfont: {color: "#5b6275"}},
+  legend: {orientation: "h", y: -0.18, font: {size: 11}},
+  hovermode: "x unified",
+};
+const CFG = {displayModeBar: false, responsive: true, locale: "pt-BR"};
+function plot(id, traces, layout = {}) {
+  const l = structuredClone(BASE);
+  for (const k in layout) l[k] = (typeof layout[k] === "object" && !Array.isArray(layout[k]) && l[k]) ? {...l[k], ...layout[k]} : layout[k];
+  Plotly.react(id, traces, l, CFG);
+}
+function kpi(emo, rot, val, det = "") {
+  return `<div class="kpi"><div class="emo">${emo}</div><div class="rot">${rot}</div><div class="val">${val}</div><div class="det">${det}</div></div>`;
+}
+const MANDATOS = [
+  ["FHC", 1995, 2002.99], ["Lula", 2003, 2010.99], ["Dilma", 2011, 2016.66], ["Temer", 2016.67, 2018.99],
+  ["Bolsonaro", 2019, 2022.99], ["Lula", 2023, 2026.99],
+];
+function faixasGoverno(x0min, x1max) {
+  const shapes = [], ann = [];
+  MANDATOS.forEach(([n, a, b], i) => {
+    const x0 = Math.max(a, x0min), x1 = Math.min(b + 0.01, x1max);
+    if (x1 <= x0) return;
+    if (i % 2 === 0) shapes.push({type: "rect", xref: "x", yref: "paper", x0, x1, y0: 0, y1: 1, fillcolor: "rgba(106,76,226,.06)", line: {width: 0}, layer: "below"});
+    const curto = {Temer: "Tem.", Bolsonaro: "Bols."};
+    const nome = window.innerWidth < 600 ? (curto[n] || n) : n;
+    ann.push({x: (x0 + x1) / 2, y: 1.02, xref: "x", yref: "paper", text: nome, showarrow: false, font: {size: window.innerWidth < 600 ? 9 : 10, color: "#8a90a2"}, yanchor: "bottom"});
+  });
+  return {shapes, annotations: ann};
+}
+const anoDec = d => +d.slice(0, 4) + (+d.slice(5, 7) - 0.5) / 12;
+
+/* ===================== INÍCIO ===================== */
+const PASSOS = [
+  {n: 2, emo: "🛒", q: "O salário compra mais ou menos comida?", id: "passo2"},
+  {n: 3, emo: "💰", q: "A renda real do brasileiro está subindo?", id: "passo3", a: "Mediana por pessoa +41% de 2012 a 2025, com quase todo o ganho depois de 2022."},
+  {n: 4, emo: "🏙️", q: "Quanto cada cidade movimenta, e quanto fica no bolso?", id: "passo4", a: "Só ~39% do PIB vira renda das famílias. Em Iturama, ~34%."},
+  {n: 5, emo: "🤝", q: "Quem depende de benefício?", id: "passo5", a: "18,8 milhões de famílias no Bolsa Família; 6,4% da renda do país."},
+  {n: 6, emo: "🍽️", q: "O povo está comendo mais e melhor?", id: "passo6", a: "Fome em 3,1% em 2024, a menor da série. Ultraprocessados em alta."},
+  {n: 7, emo: "📏", q: "Quantos são pobres? Depende da régua", id: "passo7", a: "De 3,6% (linha do Bolsa Família) a 62% (régua dos EUA)."},
+];
+const PRONTOS = new Set(["passo2"]);
+async function inicio() {
+  const d2 = await dados("passo2");
+  const r = d2.resumo;
+  document.getElementById("hero-num").innerHTML = `
+    <div style="color:var(--ink2);font-size:.9rem">🧺 Hoje o salário mínimo compra</div>
+    <div class="big">${nf(r.cestas_por_sm_ultimo_ano, 2)} cestas</div>
+    <div style="color:var(--ink2);font-size:.9rem">básicas por mês. Em 1995 comprava <b>${nf(r.cestas_por_sm_1995, 2)}</b>. O melhor ano foi <b>${r.melhor_ano.ano}</b> (${nf(r.melhor_ano.cestas, 2)}).</div>
+    <a href="#passo2" style="display:inline-block;margin-top:10px;font-weight:700;text-decoration:none">Ver a análise →</a>`;
+  PASSOS[0].a = `${nf(r.cestas_por_sm_1995, 2)} cesta em 1995 → ${nf(r.cestas_por_sm_ultimo_ano, 2)} hoje. Pico em ${r.melhor_ano.ano}.`;
+  document.getElementById("cards-passos").innerHTML = PASSOS.map(p => `
+    <a class="passo" href="#${p.id}">
+      <div class="emo">${p.emo}</div><div class="num">Passo ${p.n}</div>
+      <div class="q">${p.q}</div><div class="a">${p.a}</div>
+      <div class="tag ${PRONTOS.has(p.id) ? "" : "breve"}">${PRONTOS.has(p.id) ? "Explorar →" : "Relatório pronto · página em breve"}</div>
+    </a>`).join("");
+}
+
+/* ===================== PASSO 2 ===================== */
+let p2modo = "anual";
+async function passo2() {
+  const d = await dados("passo2");
+  const r = d.resumo, m = d.mensal, a = d.anual;
+  const ultAno = a.ano[a.ano.length - 1];
+  document.getElementById("p2-resposta").innerHTML = `
+    <div class="rot">Resposta curta</div>
+    <p>📈 <b>No longo prazo, sim, o salário compra mais comida:</b> eram ${nf(r.cestas_por_sm_1995, 2)} cestas em 1995 e são ${nf(r.cestas_por_sm_ultimo_ano, 2)} em ${ultAno}.</p>
+    <p>📉 <b>Mas o melhor momento já passou:</b> o pico foi em ${r.melhor_ano.ano} (${nf(r.melhor_ano.cestas, 2)} cestas). Depois caiu até 2022 e vem se recuperando devagar.</p>
+    <p>🥩 <b>Comida sobe mais que o resto:</b> desde 2012, alimentos subiram ${pct(r.comida_desde_2012_pct, 0)} e a inflação geral ${pct(r.inflacao_desde_2012_pct, 0)}.</p>`;
+  document.getElementById("p2-kpis").innerHTML =
+    kpi("💵", "Salário mínimo hoje", brl(r.salario_minimo_hoje), `dado até ${mesTxt(r.mes_ultimo_ipca)}`) +
+    kpi("🧺", `Cestas por mínimo (${ultAno})`, nf(r.cestas_por_sm_ultimo_ano, 2), `1995: ${nf(r.cestas_por_sm_1995, 2)}`) +
+    kpi("🏆", "Melhor ano", r.melhor_ano.ano, `${nf(r.melhor_ano.cestas, 2)} cestas por mínimo`) +
+    kpi("🥩", "Comida desde 2012", "+" + pct(r.comida_desde_2012_pct, 0), `inflação geral: +${pct(r.inflacao_desde_2012_pct, 0)}`) +
+    kpi("👨‍👩‍👧‍👦", "Mínimo necessário (DIEESE)", brl(r.necessario_ultimo), `${nf(r.necessario_ultimo / r.sm_nominal_ultimo_dieese, 1)}× o mínimo atual`);
+
+  desenhaCestas(d);
+  document.getElementById("p2-leitura-cestas").innerHTML =
+    `👉 <b>Como ler:</b> se a linha sobe, o salário mínimo compra mais comida. Em 1995 mal dava para <b>uma</b> cesta. Hoje dá para quase <b>duas</b>. A queda de 2019 a 2022 junta salário mínimo sem ganho real e comida disparando na pandemia.`;
+
+  // salário real
+  plot("g-smreal", [{x: a.ano, y: a.sm_real, type: "scatter", mode: "lines+markers", line: {color: COR.azul, width: 2.5}, marker: {size: 6},
+    hovertemplate: "%{x}: <b>R$ %{y:,.0f}</b><extra></extra>"}], {yaxis: {tickprefix: "R$ ", tickformat: ",.0f"}, hovermode: "closest", showlegend: false});
+
+  // comida x inflação
+  const ci = d.comida_x_inflacao;
+  plot("g-comida", [
+    {x: ci.data, y: ci.comida, name: "🥩 Alimentação e bebidas", type: "scatter", mode: "lines", line: {color: COR.laranja, width: 2.5}, hovertemplate: "%{y:,.0f}"},
+    {x: ci.data, y: ci.geral, name: "📊 IPCA geral", type: "scatter", mode: "lines", line: {color: COR.azul, width: 2.5}, hovertemplate: "%{y:,.0f}"},
+  ], {yaxis: {title: {text: ""}}});
+
+  // necessário
+  plot("g-necessario", [{x: a.ano, y: a.necessario_x, type: "bar", marker: {color: COR.violeta, cornerradius: 4},
+    hovertemplate: "%{x}: <b>%{y:.1f}×</b> o salário mínimo<extra></extra>"}], {yaxis: {ticksuffix: "×"}, hovermode: "closest", showlegend: false});
+  const i95 = a.ano.indexOf("1995");
+  document.getElementById("p2-leitura-nec").innerHTML =
+    `👉 Em 1995 uma família precisaria de <b>${nf(a.necessario_x[i95], 1)} salários mínimos</b>. Hoje precisaria de <b>${nf(a.necessario_x[a.ano.length - 1], 1)}</b>. A distância diminuiu muito, mas o mínimo ainda cobre só uma parte do que a Constituição promete.`;
+
+  // mandatos
+  const chip = v => `<span class="chip ${v >= 0 ? "sobe" : "desce"}">${v >= 0 ? "▲" : "▼"} ${nf(Math.abs(v), 1)}%</span>`;
+  document.getElementById("p2-mandatos").innerHTML = `
+    <tr><th>Governo</th><th class="n">💵 Mínimo real</th><th class="n">Variação</th><th class="n">🧺 Cestas por mínimo</th><th class="n">Variação</th><th class="n">🥩 Cesta acima da inflação</th></tr>
+    ${d.mandatos.map(x => `<tr><td><b>${x.mandato}</b></td><td class="n">${brl(x.sm_real_inicio)} → ${brl(x.sm_real_fim)}</td><td class="n">${chip(x.sm_real_var_pct)}</td>
+      <td class="n">${nf(x.cestas_inicio, 2)} → ${nf(x.cestas_fim, 2)}</td><td class="n">${chip(x.cestas_var_pct)}</td>
+      <td class="n">${x.cesta_real_var_pct >= 0 ? "🔺" : "🔻"} ${nf(x.cesta_real_var_pct, 1)}%</td></tr>`).join("")}`;
+
+  // capitais
+  const c = d.capitais;
+  const ord = c.cidade.map((n, i) => i).sort((i, j) => c.cesta[i] - c.cesta[j]);
+  document.getElementById("p2-cap-sub").textContent = `Preço da cesta em ${mesTxt(c.mes)} e quantas cestas o salário mínimo compra em cada uma.`;
+  plot("g-capitais", [{
+    y: ord.map(i => c.cidade[i]), x: ord.map(i => c.cesta[i]), type: "bar", orientation: "h",
+    marker: {color: ord.map(i => c.cesta[i]), colorscale: [[0, "#cfe3fb"], [1, "#1f5fb0"]], cornerradius: 4},
+    customdata: ord.map(i => c.cestas_por_sm[i]),
+    text: ord.map(i => brl(c.cesta[i])), textposition: "outside", textfont: {size: 10, color: "#5b6275"}, cliponaxis: false,
+    hovertemplate: "<b>%{y}</b><br>Cesta: R$ %{x:,.2f}<br>O mínimo compra %{customdata:.2f} cestas<extra></extra>",
+  }], {margin: {l: 110, r: 50, t: 10, b: 30}, xaxis: {tickprefix: "R$ ", range: [0, Math.max(...c.cesta) * 1.15]}, hovermode: "closest", showlegend: false});
+
+  // prova real
+  const p = r.prova_real;
+  document.getElementById("p2-prova").innerHTML = `
+    <h3>🔍 Prova real: as fontes batem?</h3>
+    <ul>
+      <li>O "salário necessário" do DIEESE é calculado com a cesta mais cara × 3 ÷ 0,3571. Refiz a conta mês a mês desde 2010: <b>${p.batem_ate_1_real} de ${p.meses_comparados} meses batem (${nf(p.pct_batem, 1)}%)</b>.</li>
+      <li>O salário mínimo que o DIEESE usa é igual ao do Banco Central em <b>${nf(p.sm_dieese_igual_bcb_pct, 0)}%</b> dos meses.</li>
+      <li>Conclusão: <b>governo (Banco Central, IBGE) e DIEESE contam a mesma história</b>. Ninguém está maquiando esses números.</li>
+    </ul>`;
+
+  // calculadora
+  const sel = document.getElementById("calc-ano");
+  const anos = [...new Set(m.data.map(x => x.slice(0, 4)))];
+  sel.innerHTML = anos.map(y => `<option ${y === "2010" ? "selected" : ""}>${y}</option>`).join("");
+  const fator = ano => {  // média do ano de sm_real / salario_minimo
+    const idx = m.data.map((x, i) => x.startsWith(ano) ? i : -1).filter(i => i >= 0 && m.sm_real[i] && m.salario_minimo[i]);
+    return idx.reduce((s, i) => s + m.sm_real[i] / m.salario_minimo[i], 0) / idx.length;
+  };
+  const calc = () => {
+    const v = +document.getElementById("calc-valor").value || 0;
+    document.getElementById("calc-res").textContent = brl(v * fator(sel.value), 2);
+  };
+  sel.onchange = calc; document.getElementById("calc-valor").oninput = calc; calc();
+}
+
+function desenhaCestas(d) {
+  const a = d.anual, m = d.mensal;
+  let x, y, txt;
+  if (p2modo === "anual") {
+    x = a.ano.map(Number); y = a.cestas_por_sm;
+    txt = "%{x}: <b>%{y:.2f} cestas</b><extra></extra>";
+  } else {
+    x = m.data.map(anoDec); y = m.cestas_por_sm;
+    txt = "%{customdata}: <b>%{y:.2f} cestas</b><extra></extra>";
+  }
+  const f = faixasGoverno(x[0], x[x.length - 1] + 0.5);
+  plot("g-cestas", [{x, y, type: "scatter", mode: p2modo === "anual" ? "lines+markers" : "lines",
+    customdata: p2modo === "anual" ? null : m.data.map(mesTxt),
+    line: {color: COR.azul, width: p2modo === "anual" ? 2.8 : 1.6, shape: "spline", smoothing: 0.4}, marker: {size: 6},
+    fill: "tozeroy", fillcolor: "rgba(37,125,224,.08)", hovertemplate: txt}],
+    {shapes: f.shapes, annotations: f.annotations, hovermode: "closest", showlegend: false, margin: {t: 34},
+     yaxis: {rangemode: "tozero", ticksuffix: " "}, xaxis: {dtick: 5}});
+}
+document.querySelectorAll("#p2-modo button").forEach(b => b.onclick = async () => {
+  document.querySelectorAll("#p2-modo button").forEach(x => x.classList.toggle("on", x === b));
+  p2modo = b.dataset.m; desenhaCestas(await dados("passo2"));
+});
+
+/* ===================== rotas ===================== */
+const FEITO = {};
+const RENDER = {inicio, passo2};
+function rota() {
+  const id = (location.hash || "#inicio").slice(1);
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + id));
+  document.querySelectorAll(".pagina").forEach(p => p.classList.remove("ativa"));
+  let pg = document.getElementById("pg-" + id);
+  if (!pg) {
+    const p = PASSOS.find(x => x.id === id);
+    if (!p) { location.hash = "#inicio"; return; }
+    pg = document.getElementById("pg-breve");
+    document.getElementById("breve-tit").textContent = `${p.emo} ${p.q}`;
+    document.getElementById("breve-link").href = `https://github.com/jmarcelogomesparreira-ship-it/prova-real/blob/main/relatorios/${id}.md`;
+  }
+  pg.classList.add("ativa");
+  window.scrollTo({top: 0});
+  if (RENDER[id] && !FEITO[id]) { FEITO[id] = true; RENDER[id]().catch(e => console.error(e)); }
+  else if (RENDER[id]) setTimeout(() => pg.querySelectorAll(".js-plotly-plot").forEach(g => Plotly.Plots.resize(g)), 50);
+}
+window.addEventListener("hashchange", rota);
+rota();
+</script>
+</body>
+</html>

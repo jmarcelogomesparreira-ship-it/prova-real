@@ -28,6 +28,9 @@ jobs:
       - name: Montar análise
         run: |
           if [ -f src/passo2b_analise.py ]; then python src/passo2b_analise.py; fi
+      - name: Atualizar dados do site
+        if: always()
+        run: python src/site_dados.py || true
       - name: Salvar no repositório
         run: |
           git config user.name "github-actions[bot]"
