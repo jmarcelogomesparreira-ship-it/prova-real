@@ -1,0 +1,35 @@
+name: Passo 2 - Cesta x salário x inflação
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 15 * *"   # todo dia 15, depois que DIEESE e IBGE divulgam
+  push:
+    paths:
+      - "src/passo2*.py"
+      - ".github/workflows/passo2.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixar dados brutos
+        run: python src/passo2a_baixar.py
+      - name: Montar análise
+        run: |
+          if [ -f src/passo2b_analise.py ]; then python src/passo2b_analise.py; fi
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados
+          git diff --cached --quiet || git commit -m "Passo 2: dados atualizados"
+          git pull --rebase -q
+          git push
