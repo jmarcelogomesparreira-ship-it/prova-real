@@ -1,0 +1,39 @@
+name: Passo 4 - Cidades (PIB, renda, empregos)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 14 1 2 *"   # 1º de fevereiro (PIB e CEMPRE saem uma vez por ano)
+  push:
+    paths:
+      - "src/passo4[ab]*.py"
+      - "requirements.txt"
+      - ".github/workflows/passo4.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar bibliotecas
+        run: pip install -r requirements.txt
+      - name: Baixar dados brutos
+        run: python src/passo4a_baixar.py
+      - name: Montar análise
+        run: |
+          if [ -f src/passo4b_analise.py ]; then python src/passo4b_analise.py; fi
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados graficos relatorios
+          git diff --cached --quiet || git commit -m "Passo 4: dados atualizados"
+          git pull --rebase -q
+          git push
