@@ -49,6 +49,19 @@ def get(url):
     raise RuntimeError(url)
 
 
+# Lista oficial de municípios (nome, UF, microrregião)
+mun = get("https://servicodados.ibge.gov.br/api/v1/localidades/municipios")
+with gzip.open(OUT / "municipios_lista.csv.gz", "wt", encoding="utf-8", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["cod", "municipio", "uf", "microrregiao", "regiao_imediata"])
+    for m in mun:
+        micro = m.get("microrregiao") or {}
+        uf = (micro.get("mesorregiao") or {}).get("UF") or (m.get("regiao-imediata") or {}).get(
+            "regiao-intermediaria", {}).get("UF", {})
+        w.writerow([m["id"], m["nome"], uf.get("sigla", ""), micro.get("nome", ""),
+                    (m.get("regiao-imediata") or {}).get("nome", "")])
+print(len(mun), "municípios na lista")
+
 # python passo4a_baixar.py 10295 3563  -> baixa só essas tabelas
 escolhidas = {int(a) for a in sys.argv[1:] if a.isdigit()}
 resumo = {}
