@@ -1,0 +1,15 @@
+name: Utilitário - tabelas por município
+
+on:
+  workflow_dispatch:
+    inputs:
+      tabelas:
+        description: "códigos separados por espaço"
+        required: true
+
+jobs:
+  niveis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u src/util_niveis.py ${{ inputs.tabelas }}
