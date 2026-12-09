@@ -1,0 +1,30 @@
+{
+ "id": 10301,
+ "nome": "Índice de Gini da distribuição do rendimento domiciliar per capita mensal dos moradores em domicílios particulares permanentes ocupados, exclusive os cuja condição no domicílio era pensionista, empregado(a) doméstico(a) ou parente do(a) empregado(a) doméstico(a)",
+ "URL": "https://sidra.ibge.gov.br/tabela/10301",
+ "pesquisa": "Censo Demográfico",
+ "assunto": "Rendimento",
+ "periodicidade": {
+  "frequencia": "anual",
+  "inicio": 2022,
+  "fim": 2022
+ },
+ "nivelTerritorial": {
+  "Administrativo": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "Especial": [],
+  "IBGE": []
+ },
+ "variaveis": [
+  {
+   "id": 13418,
+   "nome": "Índice de Gini da distribuição do rendimento mensal domiciliar per capita dos moradores em domicílios particulares permanentes ocupados, exclusive os cuja condição no domicílio era pensionista, empregado(a) doméstico(a) ou parente do(a) empregado(a) doméstico(a)",
+   "unidade": "Índice",
+   "sumarizacao": []
+  }
+ ],
+ "classificacoes": []
+}
