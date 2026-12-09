@@ -99,9 +99,14 @@ r22 = ler(10295)
 renda22 = r22[(r22["D5C"] == "95251")].pivot_table(index="cod", columns="D2C", values="V")
 renda22.columns = ["renda_pc_media_2022" if c == "13431" else "renda_pc_mediana_2022" for c in renda22.columns]
 renda_cor = r22[(r22["D2C"] == "13431")].pivot_table(index="cod", columns="D5C", values="V")
-r10 = ler(3563)
-renda10 = r10.pivot_table(index="cod", columns="D2C", values="V")
-renda10.columns = ["renda_pc_media_2010" if c == "2010" else "renda_pc_mediana_2010" for c in renda10.columns]
+r10 = ler(3578)
+renda10 = r10[r10["D5C"] == "9680"].pivot_table(index="cod", columns="D2C", values="V")
+renda10 = renda10.rename(columns={"2012": "renda_pc_media_2010", "2013": "renda_pc_mediana_2010"})
+renda10 = renda10[["renda_pc_media_2010", "renda_pc_mediana_2010"]]
+faixa10 = r10[r10["D2C"] == "2035"].pivot_table(index="cod", columns="D5C", values="V")
+mor10 = faixa10["9680"]
+pobres10_14 = (faixa10["12009"] + faixa10["12010"]) / mor10 * 100
+pobres10_12 = (faixa10["12009"] + faixa10["12010"] + faixa10["9682"]) / mor10 * 100
 
 faixa = ler(10296).pivot_table(index="cod", columns="D6C", values="V")
 moradores = faixa["9680"]
@@ -151,6 +156,8 @@ t["mediana_real_var_2010_2022_pct"] = (t["renda_pc_mediana_2022"] / (t["renda_pc
 t["renda_familias_sobre_pib_pct"] = t["renda_pc_media_2022"] * 12 * moradores / p22["pib"] * 100
 t["pct_ate_1_4_sm_2022"] = pobres_14
 t["pct_ate_1_2_sm_2022"] = pobres_12
+t["pct_ate_1_4_sm_2010"] = pobres10_14
+t["pct_ate_1_2_sm_2010"] = pobres10_12
 t["pct_pretos_pardos_2022"] = pct_negros_22
 t["renda_pc_branca_2022"] = renda_cor.get("2776")
 t["renda_pc_preta_2022"] = renda_cor.get("2777")
@@ -179,6 +186,11 @@ pct_pop_renda_subiu = float(t.loc[t["renda_pc_real_var_2010_2022_pct"] > 0, "pop
 n_renda_subiu = int((t["renda_pc_real_var_2010_2022_pct"] > 0).sum())
 br_pobres14 = float(faixa["9681"].sum() / moradores.sum() * 100)
 br_pobres12 = float((faixa["9681"] + faixa["9682"]).sum() / moradores.sum() * 100)
+br10_14 = float((faixa10["12009"] + faixa10["12010"]).sum() / mor10.sum() * 100)
+br10_12 = float((faixa10["12009"] + faixa10["12010"] + faixa10["9682"]).sum() / mor10.sum() * 100)
+br_renda10 = float((t["renda_pc_media_2010"] * mor10.reindex(t.index)).sum() / mor10.reindex(t.index)[t["renda_pc_media_2010"].notna()].sum())
+br_renda22 = float((t["renda_pc_media_2022"] * moradores.reindex(t.index)).sum() / moradores.reindex(t.index)[t["renda_pc_media_2022"].notna()].sum())
+br_renda_var = (br_renda22 / (br_renda10 * fator_censo) - 1) * 100
 
 # ---------- foco: Iturama e vizinhos ----------
 grupo = [FOCO] + list(VIZINHOS)
@@ -278,7 +290,9 @@ e0, e1 = it_emp.loc[ANO_EMP_INI], it_emp.loc[ANO_EMP]
 resumo = {
     "brasil": {"renda_sobre_pib_pct": round(br_ratio, 1), "pct_pop_cidades_renda_subiu": round(pct_pop_renda_subiu, 1),
                "municipios_renda_subiu": n_renda_subiu, "pct_ate_1_4_sm": round(br_pobres14, 1),
-               "pct_ate_1_2_sm": round(br_pobres12, 1)},
+               "pct_ate_1_2_sm": round(br_pobres12, 1), "pct_ate_1_4_sm_2010": round(br10_14, 1),
+               "pct_ate_1_2_sm_2010": round(br10_12, 1), "renda_pc_2010": round(br_renda10), "renda_pc_2022": round(br_renda22),
+               "renda_pc_real_var_pct": round(br_renda_var, 1)},
     "iturama": {k: (None if pd.isna(v_) else (round(float(v_), 2) if isinstance(v_, (int, float, np.floating)) else v_))
                 for k, v_ in it.items()},
     "iturama_rank_mg": {"renda_pc": rank_mg_renda, "pib_pc": rank_mg_pib, "de": int(len(mg))},
@@ -293,7 +307,8 @@ rel = f"""# Passo 4 · Quanto cada cidade movimenta, e quanto fica no bolso do p
 
 - No Brasil todo, a renda que as famílias declararam no Censo 2022 equivale a **{br_ratio:.0f}% do PIB**. O resto é lucro de empresas, impostos, depreciação e renda que sai da cidade.
 - Entre os Censos de 2010 e 2022, a renda real por pessoa **subiu em {n_renda_subiu:,} de {len(t):,} municípios**, onde moram **{pct_pop_renda_subiu:.0f}%** dos brasileiros.
-- Em 2022, **{br_pobres14:.1f}%** dos brasileiros viviam com até ¼ de salário mínimo por pessoa (R$ 303) e **{br_pobres12:.1f}%** com até ½ salário mínimo (R$ 606).
+- Renda média por pessoa no Brasil (Censo): {brl(br_renda10)} em 2010 → {brl(br_renda22)} em 2022, ou **{br_renda_var:+.0f}% acima da inflação**.
+- Moradores com até ¼ de salário mínimo por pessoa: **{br10_14:.1f}% em 2010 → {br_pobres14:.1f}% em 2022**. Até ½ salário mínimo: **{br10_12:.1f}% → {br_pobres12:.1f}%**. Cuidado: o salário mínimo também subiu acima da inflação no período, então a régua ficou mais alta.
 
 ![PIB x renda](../graficos/passo4_pib_x_renda.png)
 
@@ -303,7 +318,7 @@ rel = f"""# Passo 4 · Quanto cada cidade movimenta, e quanto fica no bolso do p
 - Mas a **renda das famílias por pessoa (Censo 2022) foi de {brl(it['renda_pc_media_2022'])}/mês** (mediana {brl(it['renda_pc_mediana_2022'])}). Só **{it['renda_familias_sobre_pib_pct']:.0f}%** do PIB vira renda de quem mora na cidade (Brasil: {br_ratio:.0f}%).
 - A indústria respondia por **{it[f'pct_industria_{ANO_VAB}']:.0f}%** do valor adicionado em {ANO_VAB}. Esse é o efeito usina: o PIB é alto porque a produção é contada onde a usina está, mas o lucro vai para a empresa, os impostos para o governo e boa parte das compras para fora.
 - Ranking em Minas ({len(mg)} cidades): **{rank_mg_pib}º em PIB por habitante**, mas **{rank_mg_renda}º em renda das famílias por pessoa**.
-- Renda real por pessoa entre 2010 e 2022: **{it['renda_pc_real_var_2010_2022_pct']:+.0f}%**. Moradores com até ½ salário mínimo por pessoa: **{it['pct_ate_1_2_sm_2022']:.1f}%**.
+- Renda real por pessoa entre 2010 e 2022: **{it['renda_pc_real_var_2010_2022_pct']:+.0f}%** (mediana: {it['mediana_real_var_2010_2022_pct']:+.0f}%). Moradores com até ½ salário mínimo por pessoa: **{it['pct_ate_1_2_sm_2010']:.1f}% em 2010 → {it['pct_ate_1_2_sm_2022']:.1f}% em 2022**.
 - Empregos formais (assalariados): **{e0['assalariados']:,.0f}** em {ANO_EMP_INI} → **{e1['assalariados']:,.0f}** em {ANO_EMP}. Salário médio real: **{(e1['salario_real'] / e0['salario_real'] - 1) * 100:+.0f}%** no período.
 - Pretos e pardos: **{it['pct_pretos_pardos_2022']:.0f}%** da população. Renda por pessoa em 2022: brancos {brl(it['renda_pc_branca_2022'])}, pardos {brl(it['renda_pc_parda_2022'])}, pretos {brl(it['renda_pc_preta_2022'])}.
 
@@ -331,7 +346,7 @@ São cidades de mineração, petróleo, hidrelétrica ou grande indústria: prod
 
 ## Fontes
 
-IBGE/SIDRA: PIB dos Municípios (tabela 5938), Estimativas de População (6579), Censo 2010 (3563) e 2022 (10295, 10296, 9605), Cadastro Central de Empresas (1685). IPCA: tabela 1737.
+IBGE/SIDRA: PIB dos Municípios (tabela 5938), Estimativas de População (6579), Censo 2010 (3578) e 2022 (10295, 10296, 9605), Cadastro Central de Empresas (1685). IPCA: tabela 1737.
 """
 (REL / "passo4.md").write_text(rel, encoding="utf-8")
 print(json.dumps(resumo["brasil"], indent=2))

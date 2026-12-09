@@ -35,6 +35,7 @@ jobs:
         run: |
           if [ -f src/passo4b_analise.py ]; then python -u src/passo4b_analise.py; fi
       - name: Salvar no repositório
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
