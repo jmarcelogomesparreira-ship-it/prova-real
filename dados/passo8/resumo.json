@@ -1,0 +1,36 @@
+{
+ "trimestre": "202603",
+ "trimestre_txt": "3º trimestre de 2026",
+ "ano_pnad": 2025,
+ "mes_portal": "202610",
+ "grupos": {
+  "formal_privado": 51657.0,
+  "setor_publico": 13162.0,
+  "informais": 38819.0,
+  "desocupados": 5628.0,
+  "fora_da_forca": 66463.0,
+  "criancas_0_13": 37977.0
+ },
+ "populacao": 213706.0,
+ "ocupados": 103638.0,
+ "detalhe_formal": {
+  "privado_clt": 39413.0,
+  "domestico_clt": 1292.0,
+  "cnpj": 10952.0
+ },
+ "servidores_estatutarios_militares": 7887.0,
+ "contribuintes_previdencia": 68715.0,
+ "recebem": {
+  "familias_bf_portal": 18764.944,
+  "pessoas_bpc_portal": 6702.396,
+  "pessoas_em_lares_bf": 46369.2,
+  "recebem_programa_social": 19447.0,
+  "aposentadoria_pensao": 29300.0
+ },
+ "razoes": {
+  "familias_bf_por_100_formais": 36.326042937065644,
+  "pessoas_lares_bf_por_100_formais": 91.37553391170688,
+  "nao_trabalham_por_formal": 2.130747042995141,
+  "pop_por_formal_privado": 4.13701918423447
+ }
+}

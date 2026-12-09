@@ -252,6 +252,20 @@ def passo7():
     })
 
 
+# ---------- Passo 8: quem trabalha, quem paga, quem recebe ----------
+def passo8():
+    p = RAIZ / "dados" / "passo8"
+    if not (p / "resumo.json").exists():
+        return
+    resumo = json.loads((p / "resumo.json").read_text(encoding="utf-8"))
+    a = pd.read_csv(p / "beneficios_x_trabalho_anual.csv").rename(columns={"D3N": "ano"})
+    a = a.rename(columns={a.columns[0]: "ano"})
+    salvar("passo8.json", {
+        "resumo": resumo,
+        "anual": {c: (a[c].tolist() if c == "ano" else [r(v, 0) for v in a[c]]) for c in a.columns},
+    })
+
+
 if __name__ == "__main__":
     passo2()
     passo3()
@@ -259,3 +273,4 @@ if __name__ == "__main__":
     passo5()
     passo6()
     passo7()
+    passo8()

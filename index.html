@@ -21,13 +21,14 @@ a{color:var(--azul)}
 /* ---------- topo ---------- */
 .topo{background:var(--grad);color:#fff;padding:22px 0 0;position:relative;overflow:hidden}
 .topo::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;letter-spacing:-.01em}
 .marca small{font-weight:500;opacity:.8;font-size:.85rem;margin-left:4px}
 @media (max-width:560px){.marca{flex-direction:column;align-items:flex-start;gap:0}.marca small{margin-left:0}}
-.nav{display:flex;gap:6px;overflow-x:auto;padding:18px 0 0;scrollbar-width:none}
+.nav{display:flex;gap:2px;overflow-x:auto;padding:18px 0 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+@media (min-width:1000px){.nav{flex-wrap:wrap;-webkit-mask-image:none;mask-image:none}}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex:0 0 auto;color:#fff;text-decoration:none;padding:9px 14px;border-radius:12px 12px 0 0;font-size:.92rem;font-weight:600;opacity:.82;white-space:nowrap}
+.nav a{flex:0 0 auto;color:#fff;text-decoration:none;padding:9px 11px;border-radius:12px 12px 0 0;font-size:.88rem;font-weight:600;opacity:.82;white-space:nowrap}
 .nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
 .nav a.ativo{background:var(--bg);color:var(--ink);opacity:1}
 /* ---------- páginas ---------- */
@@ -111,6 +112,24 @@ details.caixa[open] summary::after{content:"－"}
 .fontes span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.8rem;color:var(--ink2)}
 footer{color:var(--ink3);font-size:.82rem;text-align:center;padding:30px 0 40px}
 .carregando{color:var(--ink3);padding:40px;text-align:center}
+/* passo 8 */
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:640px}
+.waffle span{aspect-ratio:1;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:clamp(.6rem,1.6vw,1rem);transition:transform .15s}
+.waffle span:hover{transform:scale(1.25)}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:.88rem}
+.legenda span{display:flex;align-items:center;gap:6px}
+.legenda i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.bar-demo{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;min-height:96px;align-items:flex-end}
+.pessoa{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center;min-width:92px;animation:entra .3s ease}
+.pessoa .e{font-size:2rem;line-height:1.1}
+.pessoa .s{font-size:.75rem;color:var(--ink2);font-weight:600}
+.medidas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.medida{border-radius:14px;padding:12px 14px}
+.medida .t{font-size:.82rem;font-weight:700}
+.medida .v{font-size:clamp(1.2rem,3.4vw,1.9rem);font-weight:900;letter-spacing:-.02em;word-break:break-word}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{font:inherit;font-size:.9rem;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;cursor:pointer}
+.btns button:hover{border-color:var(--violeta);color:var(--violeta)}
 /* glossário */
 .busca-g{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:6px 0 14px}
 .termo{background:var(--card);border-radius:16px;box-shadow:var(--sombra);padding:14px 16px}
@@ -162,6 +181,7 @@ mark{background:#fde68a;border-radius:3px;padding:0 2px}
       <a href="#passo5">🤝 Benefícios</a>
       <a href="#passo6">🍽️ Comida</a>
       <a href="#passo7">📏 Pobreza</a>
+      <a href="#passo8">⚖️ Quem paga</a>
       <a href="#glossario">📖 Glossário</a>
     </nav>
   </div>
@@ -190,7 +210,7 @@ mark{background:#fde68a;border-radius:3px;padding:0 2px}
   <p class="sub">O resumo de tudo, para quem tem 1 minuto. Toque em cada frase para ver a análise.</p>
   <div class="grade g2" id="veredito"></div>
 
-  <h2>🗺️ As 6 perguntas</h2>
+  <h2>🗺️ As 7 perguntas</h2>
   <div class="grade g3" id="cards-passos"></div>
 
   <div class="caixa cuidado">
@@ -543,6 +563,71 @@ mark{background:#fde68a;border-radius:3px;padding:0 2px}
   </div>
 </section>
 
+
+<!-- ===================== PASSO 8 ===================== -->
+<section class="pagina" id="pg-passo8">
+  <h1>⚖️ Quem trabalha, quem paga, quem recebe?</h1>
+  <p class="sub">Quantos brasileiros trabalham formalmente no setor privado, quantos estão no setor público, quantos estão na informalidade e quantos recebem dinheiro do governo.</p>
+  <div class="resposta" id="p8-resposta"><div class="carregando">carregando…</div></div>
+
+  <div class="card">
+    <h3>👥 O Brasil em 100 pessoas</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 10px" id="p8-sub-waffle"></p>
+    <div class="waffle" id="p8-waffle"></div>
+    <div class="legenda" id="p8-legenda"></div>
+  </div>
+
+  <h2>📊 Para cada 100 trabalhadores formais do setor privado…</h2>
+  <div class="grade g4" id="p8-razoes"></div>
+
+  <div class="card">
+    <h3>📈 Formais × casas com Bolsa Família, ao longo do tempo</h3>
+    <p class="sub" style="font-size:.88rem;margin:2px 0 0">Milhões de pessoas, média de cada ano.</p>
+    <div class="graf" id="g-p8-serie" style="height:380px"></div>
+    <div class="leitura">👉 Em 2020-21 as casas com Bolsa Família caem porque o <b>Auxílio Emergencial</b> substituiu o programa. Desde 2022 o número de pessoas em casas com Bolsa Família ficou perto do número de trabalhadores formais do setor privado.</div>
+  </div>
+
+  <div class="grade g2">
+    <div class="card"><h3>👷 Quem é o "formal do setor privado"</h3><div class="graf" id="g-p8-formal" style="height:300px"></div></div>
+    <div class="card"><h3>💸 Quem recebe dinheiro do governo</h3><div class="graf" id="g-p8-recebem" style="height:300px"></div></div>
+  </div>
+
+  <div class="caixa cuidado">
+    <h3>⚠️ Antes de concluir "quem recebe benefício não trabalha"</h3>
+    <ul>
+      <li><b>Muita gente que recebe Bolsa Família trabalha</b>, na maioria das vezes como informal. E pela <b>regra de proteção</b>, quem arruma emprego com carteira e passa da linha de entrada continua recebendo metade do benefício por até 2 anos. Os dados publicados do IBGE não cruzam "recebe Bolsa Família" com "tem carteira", então não dá para separar com precisão.</li>
+      <li><b>Todo mundo paga imposto no consumo:</b> ICMS, PIS/Cofins e outros vêm embutidos no preço do arroz, da luz e do gás, inclusive para informais e beneficiários. O que o trabalhador formal paga a mais é o <b>INSS e o Imposto de Renda descontados na folha</b>.</li>
+      <li><b>Servidores públicos</b> recebem salário pago com o dinheiro dos impostos, e por isso aparecem num grupo separado. Eles também pagam IR e previdência, e prestam serviços (escola, posto de saúde, polícia).</li>
+      <li><b>Aposentadoria não é programa social:</b> o aposentado do INSS contribuiu por anos para ter o benefício.</li>
+    </ul>
+  </div>
+
+  <h2>🍺 Por que a gente não confia na média</h2>
+  <div class="card" style="background:linear-gradient(135deg,#fff,#fff8e8)">
+    <p style="margin:0 0 6px">Três amigos num bar, cada um ganhando <b>um salário mínimo</b>. Agora aperte os botões e veja o que acontece com a <b>média</b> e com a <b>mediana</b>.</p>
+    <div class="btns">
+      <button data-a="musk">🚀 Elon Musk entra no bar</button>
+      <button data-a="neymar">⚽ Entra um jogador de futebol</button>
+      <button data-a="sm">👷 Entra mais um trabalhador</button>
+      <button data-a="bf">🧡 Entra alguém que vive do Bolsa Família</button>
+      <button data-a="reset">🔄 Recomeçar</button>
+    </div>
+    <div class="bar-demo" id="bar-pessoas"></div>
+    <div class="medidas">
+      <div class="medida" style="background:#eef3ff"><div class="t">📊 MÉDIA (soma ÷ pessoas)</div><div class="v" id="bar-media"></div></div>
+      <div class="medida" style="background:#fff1e8"><div class="t">🧍 MEDIANA (quem está no meio)</div><div class="v" id="bar-mediana"></div></div>
+    </div>
+    <div class="leitura" id="bar-msg" style="margin-top:10px"></div>
+  </div>
+  <div class="caixa aprenda" id="p8-br-media"></div>
+
+  <div class="caixa prova" id="p8-prova"></div>
+  <div class="caixa" style="background:#f3f4f8;border-color:#c9cedb">
+    <h3>📦 Fontes</h3>
+    <p>IBGE, PNAD Contínua trimestral (tabelas 4097, 4093, 5947, 6462) e anual (7456, 7457, 7426). Portal da Transparência (Bolsa Família e BPC). <a href="https://github.com/jmarcelogomesparreira-ship-it/prova-real/blob/main/relatorios/passo8.md" target="_blank">Relatório completo e código →</a></p>
+  </div>
+</section>
+
 <!-- ===================== GLOSSÁRIO ===================== -->
 <section class="pagina" id="pg-glossario">
   <h1>📖 Glossário</h1>
@@ -635,8 +720,9 @@ const PASSOS = [
   {n: 5, emo: "🤝", q: "Quem depende de benefício?", id: "passo5", a: "18,8 milhões de famílias no Bolsa Família; 6,4% da renda do país."},
   {n: 6, emo: "🍽️", q: "O povo está comendo mais e melhor?", id: "passo6", a: "Fome em 3,1% em 2024, a menor da série. Ultraprocessados em alta."},
   {n: 7, emo: "📏", q: "Quantos são pobres? Depende da régua", id: "passo7", a: "De 3,6% (linha do Bolsa Família) a 62% (régua dos EUA)."},
+  {n: 8, emo: "⚖️", q: "Quem trabalha, quem paga, quem recebe?", id: "passo8", a: "52 milhões de formais no setor privado × 46 milhões de pessoas em casas com Bolsa Família."},
 ];
-const PRONTOS = new Set(["passo2", "passo3", "passo4", "passo5", "passo6", "passo7"]);
+const PRONTOS = new Set(["passo2", "passo3", "passo4", "passo5", "passo6", "passo7", "passo8"]);
 async function inicio() {
   const d2 = await dados("passo2");
   const r = d2.resumo;
@@ -1222,6 +1308,108 @@ async function veredito() {
     `<div class="caixa prova" style="grid-column:1/-1;margin:0"><h3>🔍 E o governo fala a verdade?</h3><p>Nas contas, sim: <b>em todas as conferências, IBGE e Banco Central bateram com fontes independentes</b> (DIEESE, Banco Mundial, Rede PENSSAN, Portal da Transparência). Onde dá para discutir é na <b>escolha de qual número mostrar</b>: média ou mediana, qual régua de pobreza, a partir de qual ano comparar. Escolhendo bem, dá para pintar o mesmo país de melhor ou de pior. Por isso aqui todos aparecem.</p></div>`;
 }
 
+
+/* ===================== PASSO 8 ===================== */
+async function passo8() {
+  const [d, d3] = await Promise.all([dados("passo8"), dados("passo3")]);
+  const r = d.resumo, g = r.grupos, rc = r.recebem, rz = r.razoes;
+  const mi = v => nf(v / 1000, 1) + " mi";
+  document.getElementById("p8-resposta").innerHTML = `
+    <div class="rot">Resposta curta</div>
+    <p>👷 <b>${mi(g.formal_privado)}</b> de brasileiros trabalham formalmente no setor privado (com carteira ou com CNPJ). É <b>1 em cada ${nf(rz.pop_por_formal_privado, 1)}</b> brasileiros.</p>
+    <p>🧡 Ao mesmo tempo, <b>${mi(rc.pessoas_em_lares_bf)}</b> de pessoas moram em casas que recebem Bolsa Família, quase o mesmo tanto. São <b>${nf(rz.familias_bf_por_100_formais, 0)} famílias</b> no programa para cada 100 formais do setor privado.</p>
+    <p>🏛️ Outros <b>${mi(g.setor_publico)}</b> estão no setor público e <b>${mi(g.informais)}</b> trabalham na informalidade (${r.trimestre_txt}).</p>`;
+
+  // waffle
+  const GR = [
+    ["formal_privado", "👷", "Formal no setor privado", COR.azul],
+    ["setor_publico", "🏛️", "Setor público", COR.violeta],
+    ["informais", "🛠️", "Informal", COR.amarelo],
+    ["desocupados", "🔎", "Desempregado", COR.vermelho],
+    ["fora_da_forca", "🏠", "Fora da força de trabalho (14+)", "#9aa3b5"],
+    ["criancas_0_13", "🧒", "Criança (até 13 anos)", "#cfd5e2"],
+  ];
+  const tot = r.populacao;
+  let quotas = GR.map(([k]) => g[k] / tot * 100);
+  let inteiros = quotas.map(Math.floor);
+  let falta = 100 - inteiros.reduce((a, b) => a + b, 0);
+  quotas.map((q, i) => [q - Math.floor(q), i]).sort((a, b) => b[0] - a[0]).slice(0, falta).forEach(([, i]) => inteiros[i]++);
+  const cel = [];
+  GR.forEach(([k, e, n, c], i) => { for (let j = 0; j < inteiros[i]; j++) cel.push(`<span title="${n}: ${mi(g[k])}" style="background:${c}">${e}</span>`); });
+  document.getElementById("p8-waffle").innerHTML = cel.join("");
+  document.getElementById("p8-legenda").innerHTML = GR.map(([k, e, n, c], i) => `<span><i style="background:${c}"></i>${e} ${n}: <b>${inteiros[i]}</b> (${mi(g[k])})</span>`).join("");
+  document.getElementById("p8-sub-waffle").textContent = `Cada quadrado é 1% dos ${nf(tot / 1000, 1)} milhões de brasileiros (${r.trimestre_txt}). Passe o dedo nos quadrados.`;
+
+  // razões
+  const f = g.formal_privado;
+  document.getElementById("p8-razoes").innerHTML =
+    kpi("🧡", "famílias no Bolsa Família", nf(rc.familias_bf_portal / f * 100, 0), `${mi(rc.familias_bf_portal)} de famílias`) +
+    kpi("👨‍👩‍👧", "pessoas em casas com Bolsa Família", nf(rc.pessoas_em_lares_bf / f * 100, 0), `${mi(rc.pessoas_em_lares_bf)} de pessoas`) +
+    kpi("💙", "pessoas no BPC", nf(rc.pessoas_bpc_portal / f * 100, 0), `${mi(rc.pessoas_bpc_portal)} de idosos e pessoas com deficiência`) +
+    kpi("👴", "aposentados e pensionistas", nf(rc.aposentadoria_pensao / f * 100, 0), `${mi(rc.aposentadoria_pensao)} (contribuíram para isso)`) +
+    kpi("🏛️", "no setor público", nf(g.setor_publico / f * 100, 0), `${mi(g.setor_publico)} · ${mi(r.servidores_estatutarios_militares)} estatutários e militares`) +
+    kpi("🛠️", "trabalhando informal", nf(g.informais / f * 100, 0), `${mi(g.informais)} sem carteira e sem CNPJ`);
+
+  // série
+  const a = d.anual, k = a.ano.map((_, i) => i).filter(i => a.formal_privado[i] != null);
+  const X = k.map(i => a.ano[i]);
+  plot("g-p8-serie", [
+    {x: X, y: k.map(i => a.formal_privado[i] / 1000), name: "👷 Formal no setor privado", mode: "lines+markers", line: {color: COR.azul, width: 2.8}, marker: {size: 6}, hovertemplate: "%{y:.1f} mi"},
+    {x: X, y: k.map(i => a.pessoas_em_lares_bf[i] / 1000), name: "🧡 Pessoas em casas com Bolsa Família", mode: "lines+markers", line: {color: COR.laranja, width: 2.8}, marker: {size: 6}, hovertemplate: "%{y:.1f} mi"},
+    {x: X, y: k.map(i => a.informais[i] / 1000), name: "🛠️ Informais", mode: "lines+markers", line: {color: COR.amarelo, width: 2}, marker: {size: 5}, hovertemplate: "%{y:.1f} mi"},
+    {x: X, y: k.map(i => a.aposentadoria_pensao[i] / 1000), name: "👴 Aposentados e pensionistas", mode: "lines+markers", line: {color: "#8a90a2", width: 2, dash: "dot"}, marker: {size: 5}, hovertemplate: "%{y:.1f} mi"},
+    {x: X, y: k.map(i => a.setor_publico[i] / 1000), name: "🏛️ Setor público", mode: "lines+markers", line: {color: COR.violeta, width: 2}, marker: {size: 5}, hovertemplate: "%{y:.1f} mi"},
+  ], {yaxis: {ticksuffix: " mi", rangemode: "tozero"}, legend: {y: -0.2}});
+
+  const df = r.detalhe_formal;
+  plot("g-p8-formal", [{x: [df.privado_clt / 1000, df.domestico_clt / 1000, df.cnpj / 1000], y: ["Empregado com carteira", "Doméstico com carteira", "Patrão ou autônomo com CNPJ"],
+    type: "bar", orientation: "h", marker: {color: [COR.azul, "#6fa8ef", "#a9c9f5"], cornerradius: 4},
+    text: [df.privado_clt, df.domestico_clt, df.cnpj].map(v => nf(v / 1000, 1) + " mi"), textposition: "outside", cliponaxis: false, hovertemplate: "%{y}: <b>%{x:.1f} milhões</b><extra></extra>"}],
+    {margin: {l: 200, r: 50, t: 10, b: 30}, xaxis: {ticksuffix: " mi"}, yaxis: {autorange: "reversed"}, hovermode: "closest", showlegend: false});
+  const RC = [["🧡 Pessoas em casas c/ Bolsa Família", rc.pessoas_em_lares_bf, COR.laranja], ["👴 Aposentados e pensionistas", rc.aposentadoria_pensao, "#8a90a2"],
+              ["🧡 Famílias no Bolsa Família", rc.familias_bf_portal, "#f9a77a"], ["💙 Pessoas no BPC", rc.pessoas_bpc_portal, COR.azul]];
+  plot("g-p8-recebem", [{x: RC.map(x => x[1] / 1000), y: RC.map(x => x[0]), type: "bar", orientation: "h", marker: {color: RC.map(x => x[2]), cornerradius: 4},
+    text: RC.map(x => nf(x[1] / 1000, 1) + " mi"), textposition: "outside", cliponaxis: false, hovertemplate: "%{y}: <b>%{x:.1f} milhões</b><extra></extra>"}],
+    {margin: {l: 220, r: 50, t: 10, b: 30}, xaxis: {ticksuffix: " mi"}, yaxis: {autorange: "reversed"}, hovermode: "closest", showlegend: false});
+
+  // bar demo
+  const SM = 1621;
+  const TIPOS = {
+    sm: {e: "👷", n: "Trabalhador", v: SM},
+    musk: {e: "🚀", n: "Elon Musk", v: 1e9},
+    neymar: {e: "⚽", n: "Jogador", v: 2e7},
+    bf: {e: "🧡", n: "Bolsa Família", v: 600},
+  };
+  let bar = ["sm", "sm", "sm"];
+  const desenhaBar = () => {
+    const vs = bar.map(t => TIPOS[t].v).sort((x, y) => x - y);
+    const media = vs.reduce((a, b) => a + b, 0) / vs.length;
+    const n = vs.length, mediana = n % 2 ? vs[(n - 1) / 2] : (vs[n / 2 - 1] + vs[n / 2]) / 2;
+    document.getElementById("bar-pessoas").innerHTML = bar.map(t => `<div class="pessoa"><div class="e">${TIPOS[t].e}</div><div class="s">${TIPOS[t].n}</div><div class="s">${brl(TIPOS[t].v)}</div></div>`).join("");
+    document.getElementById("bar-media").textContent = brl(media);
+    document.getElementById("bar-mediana").textContent = brl(mediana);
+    const temMusk = bar.includes("musk"), temRico = temMusk || bar.includes("neymar");
+    document.getElementById("bar-msg").innerHTML = temRico
+      ? `🤯 A média foi para <b>${brl(media)}</b>, ${nf(media / SM, 0)} vezes o salário mínimo. <b>Mas ninguém no bar ficou mais rico!</b> Os trabalhadores continuam ganhando ${brl(SM)}. A mediana (${brl(mediana)}) continua contando a verdade sobre a pessoa comum do bar.`
+      : bar.includes("bf") ? `👀 Quando entra alguém que ganha menos, a média cai um pouco e a mediana pode nem se mexer. A mediana só muda quando muda quem está no meio da fila.`
+      : `✅ Todo mundo ganha igual, então média e mediana são iguais: ${brl(SM)}. Agora faça o Elon Musk entrar.`;
+  };
+  document.querySelectorAll(".btns button").forEach(b => b.onclick = () => {
+    const a = b.dataset.a;
+    if (a === "reset") bar = ["sm", "sm", "sm"]; else if (bar.length < 9) bar.push(a);
+    desenhaBar();
+  });
+  desenhaBar();
+  const r3 = d3.resumo;
+  document.getElementById("p8-br-media").innerHTML = `<h3>📚 E no Brasil de verdade?</h3>
+    <p>Renda por pessoa em ${r3.anos[1]}: <b>média de ${brl(r3.media_fim)}</b> e <b>mediana de ${brl(r3.mediana_fim)}</b>. A média fica ${nf((r3.media_fim / r3.mediana_fim - 1) * 100, 0)}% acima porque o topo puxa para cima, igual ao Elon Musk no bar. Por isso, em todo este site, quando o assunto é o brasileiro comum, a régua é a <b>mediana</b>. <a href="#passo3">Ver a renda →</a></p>`;
+
+  document.getElementById("p8-prova").innerHTML = `<h3>🔍 Prova real: os grupos fecham?</h3><ul>
+    <li>Formal privado + setor público + informal + desempregado + fora da força + crianças = <b>${nf(Object.values(g).reduce((a, b) => a + b, 0) / 1000, 1)} milhões</b>. A população do IBGE no mesmo trimestre: <b>${nf(tot / 1000, 1)} milhões</b>. ✅</li>
+    <li>Contribuem para a previdência: <b>${mi(r.contribuintes_previdencia)}</b> dos ocupados. É mais que os ${mi(g.formal_privado)} formais do setor privado porque inclui os servidores e quem paga INSS por conta própria, como os autônomos. Faz sentido.</li>
+    <li>O Bolsa Família tem ${mi(rc.familias_bf_portal)} de famílias no Portal da Transparência e ${mi(rc.pessoas_em_lares_bf)} de pessoas nessas casas pela PNAD, ou cerca de ${nf(rc.pessoas_em_lares_bf / rc.familias_bf_portal, 1)} pessoas por família. São duas fontes diferentes (pagamentos do governo × entrevista do IBGE) com números coerentes entre si.</li></ul>`;
+}
+
 /* ===================== GLOSSÁRIO ===================== */
 const GLOSSARIO = [
   ["💸", "Inflação", "Preços", "É quando os preços, no geral, sobem. Com a mesma nota de R$ 100 você compra menos coisas que antes.", "Em 2010, R$ 100 enchiam um carrinho que hoje custa uns R$ 250."],
@@ -1314,7 +1502,7 @@ if (!tourVisto && !/[?&]sem-tour/.test(location.search)) setTimeout(tourAbre, 60
 
 /* ===================== rotas ===================== */
 const FEITO = {};
-const RENDER = {inicio: async () => { await inicio(); await veredito(); }, passo2, passo3, passo4, passo5, passo6, passo7, glossario};
+const RENDER = {inicio: async () => { await inicio(); await veredito(); }, passo2, passo3, passo4, passo5, passo6, passo7, passo8, glossario};
 function rota() {
   const id = (location.hash || "#inicio").slice(1);
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("ativo", a.getAttribute("href") === "#" + id));

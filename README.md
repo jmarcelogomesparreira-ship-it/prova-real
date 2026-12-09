@@ -21,7 +21,7 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 | ![Faixa de renda](docs/prints/faixa_renda.jpg) ![Réguas de pobreza](docs/prints/reguas_pobreza.jpg) | ![Celular](docs/prints/celular_tour.jpg) |
 
 **O que tem no site:**
-- 7 abas: cesta básica, renda, cidades, benefícios, comida, pobreza e glossário
+- 9 abas: início, cesta básica, renda, cidades, benefícios, comida, pobreza, quem paga e glossário
 - Busca dos 5.570 municípios (PIB, renda, empregos, benefícios)
 - Calculadoras: inflação ("quanto valeria hoje"), "em qual faixa você está", "crie sua própria linha de pobreza"
 - Caixas 📚 *Aprenda* (conceitos explicados), 🔍 *Prova real* (onde as fontes batem ou não) e ⚠️ *Cuidado*
@@ -38,6 +38,8 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 | ℹ️ | Quem depende de benefício? | 18,8 milhões de famílias no Bolsa Família; benefícios = 6,4% da renda do país. |
 | ✅ | O povo come mais e melhor? | Fome no menor nível já medido (3,1% em 2024), mas ultraprocessados em alta. |
 | ⚠️ | Quantos são pobres? | De 3,6% a 62%, dependendo da régua. Pobreza caiu nas réguas fixas; desigualdade quase parada. |
+
+| ⚖️ | Quem trabalha × quem recebe? | 51,7 milhões de formais no setor privado × 46,4 milhões de pessoas em casas com Bolsa Família; 13,2 milhões no setor público. |
 
 **E o governo fala a verdade?** Nas contas, sim: IBGE e Banco Central bateram com fontes independentes (DIEESE, Banco Mundial, Rede PENSSAN, Portal da Transparência) em todas as conferências. O que dá para discutir é **qual número se escolhe mostrar**.
 
@@ -61,6 +63,7 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 | 5 | [Benefícios sociais](relatorios/passo5.md) | feito |
 | 6 | [Comida: quantidade e qualidade](relatorios/passo6.md) | feito |
 | 7 | [Linhas de pobreza internacionais](relatorios/passo7.md) | feito |
+| 8 | [Quem trabalha, quem paga, quem recebe](relatorios/passo8.md) | feito |
 
 ## Resultados
 
