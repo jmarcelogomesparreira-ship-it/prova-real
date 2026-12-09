@@ -1,0 +1,46 @@
+name: Passo 5 - Benefícios sociais
+
+on:
+  workflow_dispatch:
+    inputs:
+      meses:
+        description: "meses AAAAMM separados por espaço (vazio = padrão)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "0 15 20 * *"   # todo dia 20 (folha do mês já publicada)
+  push:
+    paths:
+      - "src/passo5b*.py"
+      - "requirements.txt"
+      - ".github/workflows/passo5.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar bibliotecas
+        run: pip install -r requirements.txt
+      - name: Baixar dados brutos
+        if: github.event_name != 'push'
+        run: python -u src/passo5a_baixar.py ${{ inputs.meses }}
+      - name: Montar análise
+        run: |
+          if [ -f src/passo5b_analise.py ]; then python -u src/passo5b_analise.py; fi
+      - name: Salvar no repositório
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados graficos relatorios
+          git diff --cached --quiet || git commit -m "Passo 5: dados atualizados"
+          git pull --rebase -q
+          git push
