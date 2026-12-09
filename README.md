@@ -23,7 +23,7 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 | 2 | [Cesta básica × salário mínimo × IPCA](relatorios/passo2.md) | feito |
 | 3 | [Renda real (PNAD)](relatorios/passo3.md) | feito |
 | 4 | [Cidades: PIB, renda, empregos](relatorios/passo4.md) | feito |
-| 5 | Benefícios sociais | a fazer |
+| 5 | [Benefícios sociais](relatorios/passo5.md) | feito |
 | 6 | Comida: quantidade e qualidade | a fazer |
 | 7 | Linhas de pobreza internacionais | a fazer |
 
@@ -40,6 +40,10 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 - **[Passo 4 · Quanto cada cidade movimenta, e quanto fica no bolso do povo?](relatorios/passo4.md)**
 
 ![Iturama e vizinhos](graficos/passo4_iturama_vizinhos.png)
+
+- **[Passo 5 · Quem depende de benefício?](relatorios/passo5.md)**
+
+![Benefícios por estado](graficos/passo5_estados.png)
 
 ## Como funciona
 
