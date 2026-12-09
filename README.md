@@ -25,7 +25,7 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 | 4 | [Cidades: PIB, renda, empregos](relatorios/passo4.md) | feito |
 | 5 | [Benefícios sociais](relatorios/passo5.md) | feito |
 | 6 | [Comida: quantidade e qualidade](relatorios/passo6.md) | feito |
-| 7 | Linhas de pobreza internacionais | a fazer |
+| 7 | [Linhas de pobreza internacionais](relatorios/passo7.md) | feito |
 
 ## Resultados
 
@@ -48,6 +48,10 @@ A regra do projeto: **cruzar fontes que não dependem umas das outras** (IBGE, D
 - **[Passo 6 · O povo está comendo mais e melhor?](relatorios/passo6.md)**
 
 ![Insegurança alimentar](graficos/passo6_inseguranca_serie.png)
+
+- **[Passo 7 · Quantos brasileiros são pobres? Depende da régua](relatorios/passo7.md)**
+
+![Réguas de pobreza](graficos/passo7_reguas.png)
 
 ## Como funciona
 
