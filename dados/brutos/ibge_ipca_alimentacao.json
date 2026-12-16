@@ -1243,5 +1243,20 @@
     "D3N": "outubro 2026",
     "D4C": "7170",
     "D4N": "1.Alimentação e bebidas"
+  },
+  {
+    "NC": "1",
+    "NN": "Brasil",
+    "MC": "2",
+    "MN": "%",
+    "V": "1.70",
+    "D1C": "1",
+    "D1N": "Brasil",
+    "D2C": "63",
+    "D2N": "IPCA - Variação mensal",
+    "D3C": "202611",
+    "D3N": "novembro 2026",
+    "D4C": "7170",
+    "D4N": "1.Alimentação e bebidas"
   }
 ]

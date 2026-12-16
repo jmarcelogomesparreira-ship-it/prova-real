@@ -1,10 +1,10 @@
 {
-  "mes_ultimo_ipca": "2026-10",
+  "mes_ultimo_ipca": "2026-11",
   "mes_ultima_cesta_capitais": "2026-05",
   "mes_ultimo_dieese": "2026-11",
   "salario_minimo_hoje": 1621.0,
   "cestas_por_sm_1995": 1.02,
-  "cestas_por_sm_ultimo_ano": 1.78,
+  "cestas_por_sm_ultimo_ano": 1.77,
   "melhor_ano": {
     "ano": "2018",
     "cestas": 2.14
@@ -13,10 +13,10 @@
     "ano": "1995",
     "cestas": 1.02
   },
-  "sm_real_1995": 605,
-  "sm_real_ultimo_ano": 1643,
-  "comida_desde_2012_pct": 176.2,
-  "inflacao_desde_2012_pct": 126.4,
+  "sm_real_1995": 607,
+  "sm_real_ultimo_ano": 1647,
+  "comida_desde_2012_pct": 180.9,
+  "inflacao_desde_2012_pct": 127.2,
   "necessario_ultimo": 8556.34,
   "sm_nominal_ultimo_dieese": 1621.0,
   "prova_real": {
