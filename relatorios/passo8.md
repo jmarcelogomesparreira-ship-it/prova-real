@@ -1,6 +1,6 @@
 # Passo 8 · Quem trabalha, quem paga, quem recebe?
 
-*Gerado automaticamente. PNAD Contínua trimestral (3º trimestre de 2026) e anual (2025) do IBGE; Portal da Transparência (10/2026). Números em milhões de pessoas.*
+*Gerado automaticamente. PNAD Contínua trimestral (3º trimestre de 2026) e anual (2025) do IBGE; Portal da Transparência (11/2026). Números em milhões de pessoas.*
 
 ## O Brasil dividido em grupos (3º trimestre de 2026)
 
@@ -18,9 +18,9 @@
 
 | Quem | Milhões |
 |---|---|
-| 🧡 Famílias no Bolsa Família (Portal, 10/2026) | 18,8 |
+| 🧡 Famílias no Bolsa Família (Portal, 11/2026) | 18,6 |
 | 👨‍👩‍👧 Pessoas morando em casas com Bolsa Família (PNAD 2025) | 46,4 |
-| 💙 Pessoas no BPC (Portal) | 6,7 |
+| 💙 Pessoas no BPC (Portal) | 6,8 |
 | 👴 Aposentados e pensionistas (INSS e servidores, PNAD 2025) | 29,3 |
 
 ## As contas
